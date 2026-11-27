@@ -5,19 +5,34 @@
  * It does not persist across page reloads or browser sessions.
  * The in-memory cache may remove stale entries through GC.
  *
+ * The returned data includes videoId and these metadata keys:
+ * - title: Video title.
+ * - genre: Video category.
+ * - lengthSeconds: Positive duration in seconds; may be derived from duration.
+ * - duration: ISO 8601 duration such as PT2M5S; may be derived from lengthSeconds.
+ * - keywords: Explicit video keywords as an array. DOM meta keywords are ignored as they may be generic/localized defaults.
+ * - url: Canonical video URL, which may differ from the current page URL.
+ * - channelId: Channel ID.
+ * - channelName: Owner channel name.
+ * - handle: Channel @handle, normally including the leading @.
+ * - author: Video author name.
+ * - publishDate: Publication date string.
+ * - uploadDate: Upload date string.
+ * - mostReplayedMarkers: Array of timed marker data (from ytInitialData).
+ * - heatmapMarkers: Array of heatmap marker data (from ytInitialData).
+ *   Note: For markers, null does not prove absence; data may be unavailable on Shorts.
+ * - amountOfSongs: Heuristic song count from UI (YouTube lacks a stable field); null does not mean zero.
+ *
+ * All metadata keys start as null, and availability varies by video.
+ * getDataAsync() resolves its default subset unless keys are specified;
+ * getAllDataAsync() resolves every key and may do extra work.
+ *
  * The default cache size is tuned for current-video workflows where a few features may reuse
  * the same video metadata. If list or thumbnail workflows start resolving metadata for many
  * visible videos, revisit the entry limit and raw payload retention policy.
  */
 
-// Source names are grouped by where the data comes from. The field table declares
-// which source groups each field can use, and source resolvers prepare source state when needed:
-// - currentPlayerResponse: the active watch or Shorts player response, or current ytInitialPlayerResponse fallback.
-// - currentYtInitialData: live window.ytInitialData, gated by its current video endpoint.
-// - currentDom: live DOM metadata, only when the DOM can prove it belongs to the current video.
-// - fetchedYtInitialPlayerResponse: ytInitialPlayerResponse parsed from a fetched watch page.
-// - fetchedYtInitialData: ytInitialData parsed from a fetched watch page.
-// - fetchedDom: metadata parsed from a fetched watch page.
+// Sources are categorized into 'current' (live/on-page) and 'fetched' (from loaded HTML).
 const SOURCE = {
 	CURRENT_PLAYER_RESPONSE: 'currentPlayerResponse',
 	CURRENT_YT_INITIAL_DATA: 'currentYtInitialData',
@@ -34,25 +49,20 @@ const SOURCE_PRIORITY_YT_INITIAL_DATA = Object.freeze([SOURCE.CURRENT_YT_INITIAL
 // Field-to-source mapping defines the current metadata schema.
 const VIDEO_METADATA_SOURCE_PRIORITY = {
 	title: SOURCE_PRIORITY_PLAYER_AND_DOM,
-	genre: SOURCE_PRIORITY_PLAYER_AND_DOM, // Video category.
+	genre: SOURCE_PRIORITY_PLAYER_AND_DOM,
 	lengthSeconds: SOURCE_PRIORITY_PLAYER_AND_DOM,
 	duration: SOURCE_PRIORITY_PLAYER_AND_DOM,
-	// keywords: Explicit video keywords from player responses. DOM meta keywords
-	// are intentionally ignored because YouTube may auto-fill generic localized
-	// defaults when explicit keywords are missing.
 	keywords: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY,
-	url: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // canonicalUrl -> url, exposed through player microformat.
+	url: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // from canonicalUrl in player microformat
 	channelId: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY,
-	channelName: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // ownerChannelName -> channelName, exposed through player microformat.
-	handle: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // YouTube channel @handle, including the leading "@", extracted from ownerProfileUrl (already URI-decoded).
+	channelName: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // from ownerChannelName in player microformat
+	handle: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY, // derived from ownerProfileUrl in player microformat
 	author: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY,
 	publishDate: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY,
 	uploadDate: SOURCE_PRIORITY_PLAYER_RESPONSE_ONLY,
-	// Marker data and song count come from ytInitialData, not player metadata,
-	// and are not guaranteed to be available on Shorts pages.
 	mostReplayedMarkers: SOURCE_PRIORITY_YT_INITIAL_DATA,
 	heatmapMarkers: SOURCE_PRIORITY_YT_INITIAL_DATA,
-	amountOfSongs: SOURCE_PRIORITY_YT_INITIAL_DATA, // Heuristic song-count field.
+	amountOfSongs: SOURCE_PRIORITY_YT_INITIAL_DATA,
 };
 const ALL_METADATA_KEYS = Object.keys(VIDEO_METADATA_SOURCE_PRIORITY);
 // Fields resolved by getDataAsync() when options.keys is not provided.
@@ -69,7 +79,7 @@ ImprovedTube.VideoMetadata = {
 
 	/**
 	 * Resolves selected metadata fields asynchronously, defaulting to the standard metadata keys.
-	 * 
+	 *
 	 * @param {Object} [options] - Optional configuration object.
 	 * @param {boolean} [options.force] - Whether to recreate the target-video cache entry before resolving.
 	 * @param {string[]} [options.keys] - Optional custom array of metadata field keys to resolve.
@@ -157,16 +167,12 @@ ImprovedTube.VideoMetadata = {
 	getUploadDateAsync: async function (options) {
 		return this._getFieldAsync('uploadDate', options);
 	},
-	// Returns null when marker data is unknown or not found; it does not mean no markers.
 	getMostReplayedMarkersAsync: async function (options) {
 		return this._getFieldAsync('mostReplayedMarkers', options);
 	},
-	// Returns null when marker data is unknown or not found; it does not mean no markers.
 	getHeatmapMarkersAsync: async function (options) {
 		return this._getFieldAsync('heatmapMarkers', options);
 	},
-	// Returns null when the song count is unknown or not found; it does not mean zero songs.
-	// The value is heuristic because YouTube does not expose a stable song-count field.
 	getAmountOfSongsAsync: async function (options) {
 		return this._getFieldAsync('amountOfSongs', options);
 	},
@@ -220,7 +226,6 @@ ImprovedTube.VideoMetadata = {
 		for (const [videoId, entry] of this.entries) {
 			const sourceStatuses = Object.values(entry?.state?.sourceStatus || {});
 			const isPending = Boolean(entry?.fetchPromise)
-				|| entry?.state?.fetchStatus === 'pending'
 				|| sourceStatuses.includes('pending');
 			if (isPending) {
 				result.skipped.pending.push(videoId);
@@ -330,7 +335,6 @@ ImprovedTube.VideoMetadata = {
 		const {state} = entry;
 		if (state.sourceStatus.fetchedWatchPage === 'failed'
 			|| (state.sourceStatus[SOURCE.FETCHED_DOM] === 'failed' && !entry.rawFetchedWatchPageHtml)) {
-			state.fetchStatus = 'idle';
 			state.sourceStatus.fetchedWatchPage = 'idle';
 			state.sourceStatus[SOURCE.FETCHED_DOM] = 'idle';
 			state.sources[SOURCE.FETCHED_PLAYER_RESPONSE] = null;
@@ -393,7 +397,6 @@ ImprovedTube.VideoMetadata = {
 		return {
 			data,
 			state: {
-				fetchStatus: 'idle',
 				lastFetchReason: null,
 				lastAccessedAt: now,
 				lastUpdate: 0,
@@ -404,7 +407,8 @@ ImprovedTube.VideoMetadata = {
 					[SOURCE.FETCHED_PLAYER_RESPONSE]: null,
 					[SOURCE.FETCHED_DOM]: null,
 				},
-				// fetchedWatchPage prepares fetchedYtInitialPlayerResponse and fetchedYtInitialData.
+				// fetchedWatchPage is a shared fetch step, not a field-value source;
+				// it prepares fetchedYtInitialPlayerResponse and fetchedYtInitialData.
 				// fetchedDom is prepared alongside fetched player data.
 				// currentYtInitialData and fetchedYtInitialData are read from live/raw payloads.
 				sourceStatus: {
@@ -477,7 +481,7 @@ ImprovedTube.VideoMetadata = {
 				);
 				if (hasOtherMetadata) {
 					this._log.debug?.(`resolveField skippedWatchPageFetch ${this._formatDebugFields({key, videoId, reason: 'currentPlayerResponseHasOtherMetadata'})}`);
-					break;
+					return;
 				}
 			}
 
@@ -486,21 +490,16 @@ ImprovedTube.VideoMetadata = {
 				continue;
 			}
 			const value = this._getFieldFromSource(entry, key, sourceName);
-			this._log.debug?.(`resolveField tryingSource ${this._formatDebugFields({source: sourceName, key, value})}`);
 			if (this._setValue(entry, key, value, sourceName)) {
-				this._syncDurationFields(entry);
-				this._log.debug?.(`resolveField filled ${this._formatDebugFields({key, source: sourceName})}`);
 				return;
 			}
 		}
 
-		this._syncDurationFields(entry);
 		this._log.debug?.(`resolveField noValueSet ${this._formatDebugFields({
 			key,
 			videoId,
 			resolved: this._isFieldResolved(entry, key),
 			source: entry.state.source[key] || '',
-			value: entry.data[key],
 		})}`);
 	},
 
@@ -601,7 +600,9 @@ ImprovedTube.VideoMetadata = {
 			return;
 		}
 
-		entry.state.sources[SOURCE.CURRENT_DOM] = this._readCurrentDomSource(videoId);
+		const metadata = this._buildDomMetadata(document, videoId, false);
+		this._log.debug?.(`ensureCurrentDomSource read ${this._formatDebugFields({videoId, verified: Boolean(metadata), keys: this._formatDebugKeys(metadata)})}`);
+		entry.state.sources[SOURCE.CURRENT_DOM] = metadata ? {metadata} : null;
 		entry.state.sourceStatus[SOURCE.CURRENT_DOM] = 'done';
 		entry.state.lastUpdate = Date.now();
 		this._log.debug?.(
@@ -634,7 +635,6 @@ ImprovedTube.VideoMetadata = {
 			return entry.fetchPromise;
 		}
 
-		entry.state.fetchStatus = 'pending';
 		entry.state.sourceStatus.fetchedWatchPage = 'pending';
 		entry.state.lastFetchReason = reason;
 		this._log.debug?.(`ensureFetchedWatchPage fetching ${this._formatDebugFields({videoId, reason: reason || ''})}`);
@@ -668,7 +668,6 @@ ImprovedTube.VideoMetadata = {
 					entry.rawFetchedWatchPageHtml = null;
 				}
 
-				entry.state.fetchStatus = 'done';
 				entry.state.sourceStatus.fetchedWatchPage = 'done';
 				entry.state.lastUpdate = Date.now();
 				const fetchDebugFields = {
@@ -688,7 +687,6 @@ ImprovedTube.VideoMetadata = {
 				);
 				return entry.data;
 			}).catch(error => {
-				entry.state.fetchStatus = 'failed';
 				entry.state.sourceStatus.fetchedWatchPage = 'failed';
 				if (!this.debugKeepFetchedWatchPageHtml) {
 					entry.rawFetchedWatchPageHtml = null;
@@ -812,12 +810,6 @@ ImprovedTube.VideoMetadata = {
 		}
 	},
 
-	_readCurrentDomSource: function (videoId) {
-		const metadata = this._buildDomMetadata(document, videoId, false);
-		this._log.debug?.(`readCurrentDomSource ${this._formatDebugFields({videoId, verified: Boolean(metadata), keys: this._formatDebugKeys(metadata)})}`);
-		return metadata ? {metadata} : null;
-	},
-
 	_getFieldFromSource: function (entry, key, sourceName) {
 		if (this._isCurrentSource(sourceName) && !this._isCurrentVideoId(entry.data.videoId)) {
 			this._log.debug?.(`getFieldFromSource skipped ${this._formatDebugFields({source: sourceName, key, videoId: entry.data.videoId, reason: 'notCurrentVideo'})}`);
@@ -872,7 +864,8 @@ ImprovedTube.VideoMetadata = {
 			|| playerResponse?.microformat?.playerMicroformatRenderer?.lengthSeconds
 		);
 
-		let handle =this._normalizeText(playerResponse?.microformat?.playerMicroformatRenderer?.ownerProfileUrl)?.replace(/^https?:\/\/[^\/]+\//, '');
+		// ownerProfileUrl may contain a URI-encoded @handle.
+		let handle =this._normalizeText(playerResponse?.microformat?.playerMicroformatRenderer?.ownerProfileUrl)?.replace(/^https?:\/\/[^/]+\//, '');
 		try { handle = decodeURIComponent(handle); } catch {}
 		const keywords = this._normalizeKeywords(playerResponse?.videoDetails?.keywords);
 
@@ -1224,12 +1217,17 @@ ImprovedTube.VideoMetadata = {
 
 	_setValue: function (entry, key, value, sourceName) {
 		// Keep the first resolved value because source priority already encodes trust order.
-		if (!this._hasValue(value) || this._hasValue(entry.data[key])) {
+		const hasCandidateValue = this._hasValue(value);
+		if (!hasCandidateValue || this._hasValue(entry.data[key])) {
+			this._log.debug?.(`setValue skipped ${this._formatDebugFields({source: sourceName, key, value, reason: hasCandidateValue ? 'alreadySet' : 'emptyValue'})}`);
 			return false;
 		}
 
 		entry.data[key] = value;
 		entry.state.source[key] = sourceName;
+		if (key === 'duration' || key === 'lengthSeconds') {
+			this._syncDurationFields(entry);
+		}
 		this._log.debug?.(`setValue ${this._formatDebugFields({key, source: sourceName, value})}`);
 		return true;
 	},
@@ -1318,7 +1316,7 @@ ImprovedTube.VideoMetadata = {
 	// Debug output is controlled by "Video Metadata Debug Log" in "Settings > Developer options".
 	_log: {
 		_debug: console.debug.bind(console, '[ImprovedTube:Metadata]'),
-		get debug() {
+		get debug () {
 			return ImprovedTube.storage?.video_metadata_debug === true
 				? this._debug
 				: undefined;

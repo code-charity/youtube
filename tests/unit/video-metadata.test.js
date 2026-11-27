@@ -319,7 +319,7 @@ describe('VideoMetadata in a vm context', () => {
 		expect(data.lengthSeconds).toBe(90);
 		expect(data.duration).toBe('PT1M30S');
 		expect(entry.state.source.title).toBe('fetchedYtInitialPlayerResponse');
-		expect(entry.state.fetchStatus).toBe('done');
+		expect(entry.state.sourceStatus.fetchedWatchPage).toBe('done');
 	});
 
 	test('getDataAsync resolves only the keys requested by the caller', async () => {
@@ -556,7 +556,7 @@ describe('VideoMetadata in a vm context', () => {
 		const staleEntry = videoMetadata._getEntry(staleVideoId);
 		currentEntry.state.lastAccessedAt = 3;
 		pendingEntry.state.lastAccessedAt = 2;
-		pendingEntry.state.fetchStatus = 'pending';
+		pendingEntry.state.sourceStatus.fetchedWatchPage = 'pending';
 		staleEntry.state.lastAccessedAt = 1;
 
 		const result = videoMetadata.gc({maxEntries: 1, maxAgeMs: null});
@@ -620,7 +620,6 @@ describe('VideoMetadata in a vm context', () => {
 		expect(title).toBeNull();
 		expect(fetchImpl).toHaveBeenCalledTimes(1);
 		expect(response.text).not.toHaveBeenCalled();
-		expect(entry.state.fetchStatus).toBe('failed');
 		expect(entry.state.sourceStatus.fetchedWatchPage).toBe('failed');
 		expect(entry.state.source.title).toBeUndefined();
 	});
@@ -640,7 +639,6 @@ describe('VideoMetadata in a vm context', () => {
 
 		const entry = videoMetadata.entries.get(VIDEO_ID);
 		expect(fetchImpl).toHaveBeenCalledTimes(2);
-		expect(entry.state.fetchStatus).toBe('done');
 		expect(entry.state.sourceStatus.fetchedWatchPage).toBe('done');
 	});
 
@@ -662,7 +660,7 @@ describe('VideoMetadata in a vm context', () => {
 
 		const entry = videoMetadata.entries.get(VIDEO_ID);
 		expect(parseDocument).toHaveBeenCalledTimes(1);
-		expect(entry.state.fetchStatus).toBe('done');
+		expect(entry.state.sourceStatus.fetchedWatchPage).toBe('done');
 		expect(entry.state.sourceStatus.fetchedDom).toBe('done');
 		expect(entry.state.sources.fetchedDom.metadata.lengthSeconds).toBe(62);
 		expect(entry.rawFetchedWatchPageHtml).toBeNull();
@@ -703,7 +701,7 @@ describe('VideoMetadata in a vm context', () => {
 		const entry = videoMetadata.entries.get(VIDEO_ID);
 
 		expect(title).toBeNull();
-		expect(entry.state.fetchStatus).toBe('done');
+		expect(entry.state.sourceStatus.fetchedWatchPage).toBe('done');
 		expect(entry.state.sourceStatus.fetchedDom).toBe('failed');
 		expect(entry.state.source.title).toBeUndefined();
 	});
