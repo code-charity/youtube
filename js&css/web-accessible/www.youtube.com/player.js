@@ -311,27 +311,38 @@ window.addEventListener('load', () => {  setTimeout(() => { clearInterval(waitFo
 /*------------------------------------------------------------------------------
 SUBTITLES
 ------------------------------------------------------------------------------*/
-ImprovedTube.playerSubtitles = function (attempt = 0) {
-	const player = this.elements.player;
+ImprovedTube.playerSubtitles = function () {
+	const option = this.storage.player_subtitles;
+	if (option === undefined || option === null || option === false) return;
 
-	if (player) {
-		if (player.isSubtitlesOn && player.toggleSubtitles && player.toggleSubtitlesOn) {
-			switch (this.storage.player_subtitles) {
-				case true:
-				case 'enabled':
-					player.toggleSubtitlesOn();
-					break
+	this.retryPlayerAction(() => {
+		// Storage changes call playerSubtitles again. Stop if the setting is no
+		// longer the one this retry started with, so an older request cannot
+		// undo a newer one on the same video.
+		if (this.storage.player_subtitles !== option) return 'stop';
 
-				case 'disabled':
-					if (player.isSubtitlesOn()) { player.toggleSubtitles(); }
-					break
-			}
-		} else if (attempt < 10) {
-			setTimeout(() => {
-				ImprovedTube.playerSubtitles(attempt + 1);
-			}, 200 + 30 * attempt);
+		const player = this.elements.player;
+		if (!player || !player.isSubtitlesOn || !player.toggleSubtitles || !player.toggleSubtitlesOn) return false;
+
+		switch (option) {
+			case true:
+			case 'enabled':
+				if (!player.isSubtitlesOn()) { player.toggleSubtitlesOn(); }
+				return player.isSubtitlesOn() === true;
+
+			case 'disabled':
+				if (player.isSubtitlesOn()) {
+					player.toggleSubtitles();
+					return player.isSubtitlesOn() === false;
+				}
+				// Right after SPA navigation isSubtitlesOn() can read a stale false while
+				// YouTube still turns captions on, so keep checking for the retry window.
+				return false;
+
+			default:
+				return 'stop';
 		}
-	}
+	});
 };
 /*------------------------------------------------------------------------------
 RETRY PLAYER ACTION
