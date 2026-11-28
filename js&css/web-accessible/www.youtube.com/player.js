@@ -316,6 +316,11 @@ ImprovedTube.playerSubtitles = function () {
 	if (option === undefined || option === null || option === false) return;
 
 	this.retryPlayerAction(() => {
+		// Storage changes call playerSubtitles again. Stop if the setting is no
+		// longer the one this retry started with, so an older request cannot
+		// undo a newer one on the same video.
+		if (this.storage.player_subtitles !== option) return 'stop';
+
 		const player = this.elements.player;
 		if (!player || !player.isSubtitlesOn || !player.toggleSubtitles || !player.toggleSubtitlesOn) return false;
 

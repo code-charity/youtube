@@ -136,4 +136,23 @@ describe('playerSubtitles SPA retry (#4455)', () => {
 			expect(pendingRetries).toHaveLength(0);
 		}
 	});
+
+	test('a pending disabled retry does not undo a later enabled setting on the same video', () => {
+		const {context, state, pendingRetries} = createContext('disabled');
+
+		context.ImprovedTube.playerSubtitles();
+		expect(state.toggles).toBe(0);
+		expect(pendingRetries).toHaveLength(1);
+
+		context.ImprovedTube.storage.player_subtitles = 'enabled';
+		context.ImprovedTube.playerSubtitles();
+
+		expect(state.subtitlesOn).toBe(true);
+		expect(pendingRetries).toHaveLength(1);
+
+		runRetries(pendingRetries);
+
+		expect(state.subtitlesOn).toBe(true);
+		expect(pendingRetries).toHaveLength(0);
+	});
 });
