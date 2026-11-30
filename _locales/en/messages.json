@@ -789,6 +789,9 @@
   "hideSponsoredVideosOnHome": {
     "message": "Hide sponsored videos on Home page"
   },
+  "hideSubscriptionDot": {
+    "message": "Hide new content dot on subscriptions"
+  },
   "hidePauseOverlay": {
     "message": "Hide Pause Overlay"
   },
