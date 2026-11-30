@@ -406,6 +406,13 @@ html[it-side-panels='collapsed'] #playlist[it-panel-collapsed] > #title::after {
 }
 
 /*--------------------------------------------------------------
+# HIDE SUBSCRIPTION DOT
+--------------------------------------------------------------*/
+html[it-hide-subscription-dot='true'] ytd-guide-entry-renderer #newness-dot {
+	display: none !important;
+}
+
+/*--------------------------------------------------------------
 # STICKY NAVIGATION
 --------------------------------------------------------------*/
 /* Prevent left navigation from auto-hiding */
