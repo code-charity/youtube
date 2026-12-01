@@ -324,7 +324,13 @@ document.addEventListener('it-message-from-extension', function () {
 					break
 
 				case 'forcedTheaterMode':
-					if (ImprovedTube.storage.forced_theater_mode === false && typeof ImprovedTube.disableForcedTheaterMode === 'function') {
+					if (ImprovedTube.storage.forced_theater_mode === true) {
+						if (typeof ImprovedTube.scheduleForcedTheaterMode === 'function') {
+							ImprovedTube.scheduleForcedTheaterMode();
+						}
+						clearTimeout(ImprovedTube._forcedTheaterDisableTimer);
+						ImprovedTube._forcedTheaterDisableTimer = null;
+					} else if (typeof ImprovedTube.disableForcedTheaterMode === 'function') {
 						ImprovedTube.disableForcedTheaterMode();
 					} else {
 						clearTimeout(ImprovedTube._forcedTheaterDisableTimer);

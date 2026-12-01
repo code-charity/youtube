@@ -100,7 +100,8 @@ ImprovedTube._scheduleTheaterToggle = function (targetTheater) {
 	var timerKey = targetTheater ? '_forcedTheaterTimer' : '_forcedTheaterDisableTimer';
 	ImprovedTube[timerKey] = setTimeout(function () {
 		ImprovedTube[timerKey] = null;
-		if (ImprovedTube.storage.forced_theater_mode !== targetTheater || document.documentElement.dataset.pageType !== 'video') {
+		var isEnabled = ImprovedTube.storage.forced_theater_mode === true;
+		if (isEnabled !== targetTheater || document.documentElement.dataset.pageType !== 'video') {
 			return;
 		}
 		var latest = ImprovedTube._getTheaterContext();
@@ -111,10 +112,12 @@ ImprovedTube._scheduleTheaterToggle = function (targetTheater) {
 };
 
 ImprovedTube.scheduleForcedTheaterMode = function () {
-	ImprovedTube._clearForcedTheaterTimers(false);
 	if (ImprovedTube.storage.forced_theater_mode !== true || document.documentElement.dataset.pageType !== 'video') {
+		ImprovedTube._clearForcedTheaterTimers(false);
 		return;
 	}
+
+	ImprovedTube._clearForcedTheaterTimers(true);
 	ImprovedTube._forcedTheaterTimer = setTimeout(function () {
 		ImprovedTube._forcedTheaterTimer = null;
 		ImprovedTube.forcedTheaterMode();
@@ -122,9 +125,8 @@ ImprovedTube.scheduleForcedTheaterMode = function () {
 };
 
 ImprovedTube.forcedTheaterMode = function (attempt) {
-	ImprovedTube._clearForcedTheaterTimers(false);
-
 	if (ImprovedTube.storage.forced_theater_mode !== true || document.documentElement.dataset.pageType !== 'video') {
+		ImprovedTube._clearForcedTheaterTimers(false);
 		return;
 	}
 
@@ -149,7 +151,7 @@ ImprovedTube.forcedTheaterMode = function (attempt) {
 ImprovedTube.disableForcedTheaterMode = function () {
 	ImprovedTube._clearForcedTheaterTimers(true);
 
-	if (ImprovedTube.storage.forced_theater_mode !== false || document.documentElement.dataset.pageType !== 'video') {
+	if (ImprovedTube.storage.forced_theater_mode === true || document.documentElement.dataset.pageType !== 'video') {
 		return;
 	}
 

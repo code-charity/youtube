@@ -132,9 +132,6 @@ function loadForcedTheaterHarness ({
 		sandbox.ImprovedTube.storage.forced_theater_mode = value;
 		const fn = new vm.Script(`(function (ImprovedTube) { switch ('forcedTheaterMode') { ${caseSlice} } })`);
 		fn.runInContext(sandbox)(sandbox.ImprovedTube);
-		if (sandbox.ImprovedTube.forcedTheaterMode) {
-			sandbox.ImprovedTube.forcedTheaterMode();
-		}
 	}
 
 	return {
@@ -296,6 +293,40 @@ describe('Forced Theater Mode race fixes (issue #4431)', () => {
 		jest.advanceTimersByTime(200);
 
 		expect(watch.getClickCount()).toBe(1);
+		expect(watch.getTheater()).toBe(false);
+	});
+
+	test('enabling forced_theater_mode via storage-changed applies theater mode on current video page', () => {
+		const { watch, dispatchStorageChanged } = loadForcedTheaterHarness({
+			forcedTheaterMode: false,
+			initialTheater: false
+		});
+
+		dispatchStorageChanged(true);
+		jest.advanceTimersByTime(300);
+
+		expect(watch.getClickCount()).toBe(1);
+		expect(watch.getTheater()).toBe(true);
+	});
+
+	test('disabling or resetting forced_theater_mode (undefined/null) exits theater mode', () => {
+		const { ImprovedTube, watch, dispatchStorageChanged } = loadForcedTheaterHarness({
+			forcedTheaterMode: true,
+			initialTheater: true
+		});
+
+		dispatchStorageChanged(undefined);
+		jest.advanceTimersByTime(200);
+
+		expect(watch.getClickCount()).toBe(1);
+		expect(watch.getTheater()).toBe(false);
+
+		watch.setTheater(true);
+		ImprovedTube.storage.forced_theater_mode = null;
+		ImprovedTube.disableForcedTheaterMode();
+		jest.advanceTimersByTime(200);
+
+		expect(watch.getClickCount()).toBe(2);
 		expect(watch.getTheater()).toBe(false);
 	});
 
