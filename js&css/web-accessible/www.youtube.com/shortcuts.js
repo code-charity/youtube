@@ -81,7 +81,9 @@ ImprovedTube.shortcutsInit = function () {
 	}
 };
 
-ImprovedTube.shortcutsHandler = function () {
+ImprovedTube.shortcutsHandler = function (event) {
+	const targetEvent = event || (typeof window !== 'undefined' ? window.event : null);
+
 	check: for (const [key, shortcut] of Object.entries(ImprovedTube.input.listening)) {
 		if (ImprovedTube.input.pressed.keys.size != shortcut.keys.size
 			|| ImprovedTube.input.pressed.wheel != shortcut.wheel
@@ -95,8 +97,10 @@ ImprovedTube.shortcutsHandler = function () {
 
 		// cancel keydown/wheel event before we call target handler
 		// this way crashing handler wont keep 'cancelled' keys stuck
-		event.preventDefault();
-		event.stopPropagation();
+		if (targetEvent) {
+			targetEvent.preventDefault();
+			targetEvent.stopPropagation();
+		}
 		// build 'cancelled' list so we also cancel keyup events
 		for (const pressedKey of ImprovedTube.input.pressed.keys.values()) {
 			ImprovedTube.input.cancelled.add(pressedKey);
@@ -126,14 +130,20 @@ ImprovedTube.shortcutsListeners = {
 		ImprovedTube.input.pressed.ctrl = event.ctrlKey;
 		ImprovedTube.input.pressed.shift = event.shiftKey;
 
-		ImprovedTube.shortcutsHandler();
+		ImprovedTube.shortcutsHandler(event);
 
 		// Issue #4441: YouTube hardcodes a volume step of 5 for its native
 		// ArrowUp/ArrowDown handlers, ignoring the user's shortcuts_volume_step
 		// setting. After our configured shortcuts have had first priority above,
-		// intercept bare (no modifier) arrow keys that weren't already handled
-		// and apply the user-configured step instead.
+		// intercept bare (no modifier) arrow keys on player pages that weren't
+		// already handled and apply the user-configured step instead.
+		const pageType = document.documentElement.dataset.pageType;
+		const activePlayer = ImprovedTube.elements && (pageType === 'shorts' ? ImprovedTube.elements.shorts_player : ImprovedTube.elements.player);
 		if (
+			(pageType === 'video' || pageType === 'shorts') &&
+			activePlayer &&
+			typeof activePlayer.setVolume === 'function' &&
+			typeof activePlayer.getVolume === 'function' &&
 			!event.defaultPrevented &&
 			(event.keyCode === 38 || event.keyCode === 40) &&
 			!event.altKey && !event.ctrlKey && !event.shiftKey && !event.metaKey
@@ -174,7 +184,7 @@ ImprovedTube.shortcutsListeners = {
 	ImprovedTube.input.pressed.ctrl = event.ctrlKey;
 	ImprovedTube.input.pressed.shift = event.shiftKey;
 
-	ImprovedTube.shortcutsHandler();
+	ImprovedTube.shortcutsHandler(event);
 },
 	'improvedtube-blur': function () {
 		ImprovedTube.input.pressed.keys.clear();
@@ -399,12 +409,10 @@ ImprovedTube.shortcutIncreaseVolume = function (decrease) {
 		return;
 	}
 
+	const nextVolume = decrease ? player.getVolume() - value : player.getVolume() + value;
+
 	// universal, goes both ways if you know what I mean
-	if (decrease) {
-		player.setVolume(player.getVolume() - value);
-	} else {
-		player.setVolume(player.getVolume() + value);
-	}
+	player.setVolume(Math.max(0, Math.min(100, nextVolume)));
 
 	localStorage['yt-player-volume'] = JSON.stringify({
 		data: JSON.stringify({
