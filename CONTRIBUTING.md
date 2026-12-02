@@ -75,32 +75,47 @@ When applicable, also test the extension manually in a supported browser.
 
 ## 8. Commit Your Changes
 
-Use a clear and descriptive commit message.
+Use a clear and descriptive commit message that explains the purpose of your changes.
+
+Recommended format:
+
+`<type>: <short description>`
+
+Common types:
+
+- `Fix`: Bug fixes
+- `Feat`: New features
+- `Docs`: Documentation changes
+- `Test`: Test changes
+- `Refactor`: Code improvements without behavior changes
 
 Example:
 
-    git add .
-    git commit -m "Fix: describe the issue addressed"
+```bash
+git add .
+git commit -m "Docs: add developer setup instructions"
+```
 
-Avoid including unrelated files in your commit.
+Avoid including unrelated files in your commit. Review your changes with `git status` before committing.
 
 ## 9. Push and Open a Pull Request
 
-Push your branch to your fork:
+Push your branch to your fork on GitHub:
 
-    git push -u origin fix/short-description
+```bash
+git push -u origin <your-branch-name>
+```
 
-Then open a pull request against the original repository.
+Then:
 
-A good pull request should:
+1. Open your fork on GitHub.
+2. Select your feature branch.
+3. Click **Compare & pull request**.
+4. Set the base repository to `code-charity/youtube` and the base branch to the project's target branch.
+5. Write a clear PR title and description.
+6. Submit your pull request for review.
 
-- Reference the related issue.
-- Explain the problem and the proposed solution.
-- Describe the important changes.
-- Include testing details.
-- Include screenshots when they help explain UI changes.
-
-Be responsive to review feedback and make requested improvements when appropriate.
+Keep your pull request focused on one issue or feature.
 
 ## 10. Keep Your Branch Updated
 
