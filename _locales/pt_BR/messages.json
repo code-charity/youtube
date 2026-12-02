@@ -2,6 +2,9 @@
     "preferredDubbingLanguage": {
         "message": "Idioma de dublagem preferido"
     },
+    "dontShortenTitles": {
+        "message": "Títulos completos dos vídeos (sem encurtar)"
+    },
     "hideSuggestedAction": {
         "message": "Ocultar ação sugerida 'Ver produtos'"
     },
@@ -111,13 +114,16 @@
         "message": "Perguntar"
     },
     "atHistory": {
-        "message": "no Histórico'"
+        "message": "em 'Histórico'"
     },
     "atSubscriptions": {
-        "message": "em Inscrições'"
+        "message": "em 'Inscrições'"
+    },
+    "removeSubscriptionsLiveStreams": {
+        "message": "Ocultar transmissões ao vivo em 'Inscrições'"
     },
     "atTrending": {
-        "message": "no Em Alta'"
+        "message": "em 'Em alta'"
     },
     "audio": {
         "message": "Áudio"
@@ -146,6 +152,9 @@
     "autoplayDisable": {
         "message": "Forçar desativar reprodução automática"
     },
+    "autoContinueWatching": {
+        "message": "Aceitar automaticamente «Continuar assistindo?»"
+    },
     "autoPlayNextShort": {
         "message": "Reprodução automática do próximo Short"
     },
@@ -159,7 +168,7 @@
         "message": "Evitar AV1, VP9"
     },
     "avoidCpuRenderingWhenPossible": {
-        "message": "Evite renderização da CPU quando possível"
+        "message": "Evitar renderização pela CPU quando possível"
     },
     "backgroundColor": {
         "message": "Cor de fundo"
@@ -177,7 +186,7 @@
         "message": "Abaixo do player"
     },
     "bitness": {
-        "message": "Taxa de bits do Sistema"
+        "message": "Arquitetura (bits)"
     },
     "black": {
         "message": "Preto"
@@ -189,7 +198,7 @@
         "message": "Você precisa do H.264 ou VP9 ativado para o YouTube reproduzir os vídeos."
     },
     "blockAll": {
-        "message": "Bloquear tudo"
+        "message": "Desativado (bloquear ou pular)"
     },
     "blockAv1": {
         "message": "Bloquear AV1"
@@ -201,7 +210,10 @@
         "message": "Lista Negra"
     },
     "blockMusic": {
-        "message": "Pule anúncios nos vídeos musicais"
+        "message": "Pular anúncios enquanto ouço música"
+    },
+    "blockOpus": {
+        "message": "Bloquear Opus"
     },
     "blockVp8": {
         "message": "Bloquear VP8"
@@ -266,6 +278,18 @@
     "channel": {
         "message": "Canal"
     },
+    "channelPlaybackSpeed": {
+        "message": "Velocidade de reprodução por canal"
+    },
+    "channelPlaybackSpeedAdd": {
+        "message": "Adicionar canal"
+    },
+    "channelPlaybackSpeedPrompt": {
+        "message": "Digite o nome do canal:"
+    },
+    "channelPlaybackSpeedSpeedPrompt": {
+        "message": "Digite a velocidade de reprodução (ex.: 1.25, 1.5, 2.0):"
+    },
     "channels": {
         "message": "Canais"
     },
@@ -308,6 +332,9 @@
     "comments": {
         "message": "Comentários"
     },
+    "community": {
+        "message": "Comunidade"
+    },
     "compact_spacing": {
         "message": "Espaçamento compacto"
     },
@@ -328,6 +355,9 @@
     },
     "copyTranscript": {
         "message": "📋 Copiar Transcrição"
+    },
+    "downloadTranscript": {
+        "message": "📜📥 Baixar transcrição (.txt)"
     },
     "FetchingTranscript": {
         "message": "Buscando..."
@@ -401,8 +431,14 @@
     "defaultContentCountry": {
         "message": "Conteúdo padrão do país "
     },
+    "defaultDubbedLanguage": {
+        "message": "Idioma padrão do áudio dublado"
+    },
     "defaultPlaybackSpeed": {
         "message": "Velocidade padrão de reprodução"
+    },
+    "delete": {
+        "message": "Excluir"
     },
     "deleteWatchedVideos": {
         "message": "Excluir vídeos assistidos"
@@ -440,6 +476,9 @@
     "disableAutoDubbing": {
         "message": "Desabilitar dublagem automática"
     },
+    "hideAutoDubbedOptions": {
+        "message": "Ocultar opções de dublagem automática no menu"
+    },
     "disabled": {
         "message": "Desativado"
     },
@@ -447,7 +486,7 @@
         "message": "Desativar animação do Like"
     },
     "disableThumbnailPlayback": {
-        "message": "Desativar rerprodução de vídeo ao passar com o mouse"
+        "message": "Desativar reprodução de vídeo ao passar o mouse"
     },
     "muteThumbnailPreviews": {
         "message": "Silenciar prévias de miniaturas"
@@ -457,6 +496,9 @@
     },
     "dislikingAVideoAddsItToBlocklist": {
         "message": "'Não gostei' adiciona vídeo à lista de bloqueio"
+    },
+    "hideBlockedVideosCompletely": {
+        "message": "Ocultar completamente os vídeos bloqueados"
     },
     "displayDayOfTheWeak": {
         "message": "Mostrar dia da semana"
@@ -558,13 +600,13 @@
         "message": "Rodapé"
     },
     "forcedPlaybackSpeed": {
-        "message": "Velocidade do reprodução forçado"
+        "message": "Assistir acelerado: velocidade permanente"
     },
     "forcedPlaybackSpeedMusic": {
         "message": "(Forçar velocidade de reprodução mesmo para música?)"
     },
     "forcedPlayVideoFromTheBeginning": {
-        "message": "Reprodução do vídeo desde o início forçado"
+        "message": "Forçar a reprodução do vídeo desde o início"
     },
     "forcedTheaterMode": {
         "message": "Modo teatro forçado"
@@ -581,11 +623,14 @@
     "fullScreenQuality": {
         "message": "Qualidade em tela cheia"
     },
+    "playlistQuality": {
+        "message": "Qualidade em playlists"
+    },
     "fullscreenReturn": {
         "message": "Retorno da tela cheia"
     },
     "fullWindow": {
-        "message": "Tela Cheia"
+        "message": "Altura total"
     },
     "general": {
         "message": "Geral"
@@ -629,6 +674,9 @@
     "hdThumbnail": {
         "message": "Miniatura em HD"
     },
+    "hdrBadge": {
+        "message": "Mostrar selo HDR ao lado do título do vídeo"
+    },
     "header": {
         "message": "Cabeçalho"
     },
@@ -641,6 +689,12 @@
     "hide_author_avatars": {
         "message": "Ocultar avatares de autores"
     },
+    "hideCommentImages": {
+        "message": "Ocultar imagens e GIFs nos comentários"
+    },
+    "blurCommentImages": {
+        "message": "Desfocar imagens e GIFs nos comentários"
+    },
     "hide_labels": {
         "message": "Ocultar nomes"
     },
@@ -648,7 +702,7 @@
         "message": "Ocultar Sobreposição de pausa"
     },
     "Hide_Shorts_remixing_this_video": {
-        "message": "Ocultar Shorts remixando alguns videos"
+        "message": "Ocultar Shorts que fazem remix deste vídeo"
     },
     "Hide_sidebar": {
         "message": "Ocultar barra lateral de recomendações "
@@ -660,7 +714,7 @@
         "message": "Ocultar Logo do YouTube"
     },
     "hideAISummary": {
-        "message": "Oculta Resumos por IA"
+        "message": "Ocultar resumos por IA"
     },
     "hideAnimatedThumbnails": {
         "message": "Desativar miniaturas animadas"
@@ -669,7 +723,7 @@
         "message": "Ocultar anotações"
     },
     "hideBannerAds": {
-        "message": "Oculta banner de anúncios (YouTube pode negar)"
+        "message": "Ocultar banners de anúncios (o YouTube pode bloquear)"
     },
     "hideCards": {
         "message": "Ocultar cards"
@@ -695,6 +749,9 @@
     "hideEndscreen": {
         "message": "Ocultar tela final"
     },
+    "hideLastframe": {
+        "message": "Ocultar o vídeo encerrado (último quadro)"
+    },
     "hideFeaturedContent": {
         "message": "Ocultar conteúdo em destaque"
     },
@@ -714,7 +771,7 @@
         "message": "Logotipo: Ocultar!"
     },
     "hideMore": {
-        "message": "Ocultar mais"
+        "message": "Ocultar '...'"
     },
     "hidePlayerControlsBar": {
         "message": "Ocultar a barra de controles do player"
@@ -732,7 +789,7 @@
         "message": "Ocultar prévia da barra de progresso"
     },
     "hideReport": {
-        "message": "Ocultar report"
+        "message": "Ocultar 'Denunciar'"
     },
     "hideRightButtons": {
         "message": "Ocultar botões à direita"
@@ -750,7 +807,7 @@
         "message": "Ocultar sobreposição de pausa"
     },
     "hideThumbnailDots": {
-        "message": "Hide '⫶' (mais ações) em miniaturas"
+        "message": "Ocultar '⫶' (mais ações) nas miniaturas"
     },
     "hideThumbnailIcon": {
         "message": "Ocultar ícone da miniatura"
@@ -825,13 +882,13 @@
         "message": "Versão do ImprovedTube"
     },
     "improveLogo": {
-        "message": "Logo do ImproveTube"
+        "message": "Logotipo: monocromático!"
     },
     "increasePlaybackSpeed": {
         "message": "Aumentar velocidade"
     },
     "increaseVolume": {
-        "message": "Diminuir volume"
+        "message": "Aumentar volume"
     },
     "indigo": {
         "message": "Indigo"
@@ -843,13 +900,13 @@
         "message": "Entrar"
     },
     "keyScene": {
-        "message": "⚡Pula para a(s) cena(s) mais repetida(s)"
+        "message": "⚡Pular para a(s) cena(s) mais repetida(s)"
     },
     "language": {
         "message": "Idioma"
     },
     "language_closed_caption": {
-        "message": "Padrão de Idioma - Legendas de Idioma"
+        "message": "Idioma padrão das legendas"
     },
     "languages": {
         "message": "Idiomas"
@@ -864,7 +921,7 @@
         "message": "Escala de animação"
     },
     "layout": {
-        "message": "Aparência"
+        "message": "Layout"
     },
     "Left_Side_Menu": {
         "message": "Menu do lado esquerdo"
@@ -885,10 +942,10 @@
         "message": "Verde Claro"
     },
     "like": {
-        "message": "Avaliar!"
+        "message": "Gostei"
     },
     "liked": {
-        "message": "Avaliado"
+        "message": "Vídeos marcados com 'Gostei'"
     },
     "likes": {
         "message": "Curtidas"
@@ -920,8 +977,11 @@
     "low": {
         "message": "Baixa"
     },
+    "magenta": {
+        "message": "Magenta"
+    },
     "markWatchedVideos": {
-        "message": "Marca vídeos assistido"
+        "message": "Marcar vídeos assistidos"
     },
     "medium": {
         "message": "Média"
@@ -999,16 +1059,16 @@
         "message": "Pausar enquanto assisto a um 2º vídeo"
     },
     "onSmallCreators": {
-        "message": "Desligado, exceto para canais pequenos"
+        "message": "Desativado, exceto em canais pequenos"
     },
     "onSubscribedChannels": {
-        "message": "Apenas em inscrições"
+        "message": "Desativado, exceto nos canais em que estou inscrito"
     },
     "openNewTab": {
         "message": "Abrir em uma nova aba"
     },
     "openPopupPlayer": {
-        "message": "Abra vídeos/playlist em uma nova janela"
+        "message": "Abrir vídeo/playlist em uma nova janela"
     },
     "Optimal": {
         "message": "Ideal"
@@ -1053,7 +1113,7 @@
         "message": "PiP necessita de interação recente do usuário com a página de origem. Esta é uma limitação da API Picture-in-Picture do Chrome e não podemos fazer nada para passar por ela. Funciona melhor com a reprodução automática desativada e controle manual de reprodução ou clicar deliberadamente em algum lugar da página antes de alternar entre as abas."
     },
     "plain": {
-        "message": "Planície"
+        "message": "Simples"
     },
     "platform": {
         "message": "Plataforma"
@@ -1066,6 +1126,12 @@
     },
     "playbackSpeedButton": {
         "message": "Botão de velocidade de reprodução"
+    },
+    "preferredSpeed": {
+        "message": "Velocidade preferida"
+    },
+    "playbackSpeedStep": {
+        "message": "Incremento da velocidade de reprodução"
     },
     "playbackSpeedHotkey": {
         "message": "Atalhos de velocidade de reprodução"
@@ -1092,19 +1158,22 @@
         "message": "Botões Voltar/Avançar"
     },
     "player_rotate_button": {
-        "message": "Botão pra girar em 90º graus"
+        "message": "Girar vídeo"
+    },
+    "player_volume_boost_button": {
+        "message": "Botão de amplificação de volume"
     },
     "playerAutoPipOutside": {
         "message": "Auto-PiP somente fora da aba de origem"
     },
     "playerColor": {
-        "message": "Cor do player"
+        "message": "Cor da barra de progresso"
     },
     "playerIncreaseDecreaseSpeedButtons": {
         "message": "Botões de Aumentar/Diminuir Velocidade"
     },
     "playerPlaybackSpeedStep": {
-        "message": "Etapa de Velocidade de Reprodução"
+        "message": "Incremento da velocidade de reprodução"
     },
     "playerSize": {
         "message": "Tamanho do player"
@@ -1125,10 +1194,16 @@
         "message": "Player externo"
     },
     "popupWindowButtons": {
-        "message": "Adicione um botão Popup-player para cada miniatura"
+        "message": "Adicionar um botão de player popup a cada miniatura"
+    },
+    "watchLaterButtons": {
+        "message": "Adicionar um botão 'Assistir mais tarde' às miniaturas"
     },
     "position": {
         "message": "Posição"
+    },
+    "posts": {
+        "message": "Postagens"
     },
     "pressAnyKeyOrScroll": {
         "message": "Pressione qualquer tecla ou use a roda do mouse"
@@ -1196,6 +1271,9 @@
     "relative": {
         "message": "Relativo (ex.: '5min atrás')"
     },
+    "releases": {
+        "message": "Lançamentos"
+    },
     "remote": {
         "message": "Assistir na TV"
     },
@@ -1232,6 +1310,9 @@
     "removePlayables": {
         "message": "Ocultar jogos (Playables)"
     },
+    "removeTopLiveGames": {
+        "message": "Ocultar 'Principais jogos ao vivo' na página inicial"
+    },
     "removeRelatedSearchResults": {
         "message": "Remover resultados de pesquisa relacionados"
     },
@@ -1251,7 +1332,7 @@
         "message": "Repetir"
     },
     "report": {
-        "message": "Reportar"
+        "message": "Denunciar"
     },
     "requirePassword": {
         "message": "É necessária a senha para alterar as configurações do ImprovedTube"
@@ -1273,6 +1354,9 @@
     },
     "rotate": {
         "message": "Girar"
+    },
+    "volumeBoost": {
+        "message": "Amplificação de volume"
     },
     "save": {
         "message": "Salvar"
@@ -1332,13 +1416,16 @@
         "message": "Captura de tela"
     },
     "shortcut_transcript": {
-        "message": "Transcrever ligado/desligado (Barra lateral)"
+        "message": "Transcrição (barra lateral): ligar/desligar"
     },
     "shortcuts": {
         "message": "Atalhos"
     },
+    "shorts": {
+        "message": "Shorts"
+    },
     "ShortsForceTheStandardPlayer": {
-        "message": "Shorts: Força o uso do player padrão"
+        "message": "Shorts: forçar o uso do player padrão"
     },
     "shortsAlwaysShowButtons": {
         "message": "Sempre mostrar botões de controle nos Shorts"
@@ -1355,6 +1442,9 @@
     "showChannelVideosCount": {
         "message": "Número de vídeos do canal"
     },
+    "ccIndicator": {
+        "message": "Restaurar o indicador CC (legendas) na aba Vídeos do canal"
+    },
     "showExactDate": {
         "message": "Mostrar data exata"
     },
@@ -1370,6 +1460,9 @@
     "showRemainingDuration": {
         "message": "Mostrar duração restante do vídeo"
     },
+    "showWatchedSectionsOnSeekBar": {
+        "message": "Mostrar trechos já assistidos na barra de progresso"
+    },
     "showVersion": {
         "message": "Mostrar versão"
     },
@@ -1382,6 +1475,12 @@
     "Sidebar_simple_alternative": {
         "message": "Barra lateral (alternativa simples)"
     },
+    "sidePanels": {
+        "message": "Painéis laterais (Assistir mais tarde, Neste vídeo, ...)"
+    },
+    "sidePanelsOnlyOneExpanded": {
+        "message": "Apenas um expandido por vez"
+    },
     "smartSpeed": {
         "message": "Acelerar seções menos assistidas"
     },
@@ -1392,7 +1491,13 @@
         "message": "Espaço"
     },
     "squaredUserImages": {
-        "message": "Imagens do usuário quadrada"
+        "message": "Imagens de usuário quadradas"
+    },
+    "squaredThumbnails": {
+        "message": "Miniaturas quadradas"
+    },
+    "blurThumbnails": {
+        "message": "Desfocar miniaturas"
     },
     "static": {
         "message": "Estático"
@@ -1401,13 +1506,16 @@
         "message": "Mostrar Estatísticas para Nerds"
     },
     "step": {
-        "message": "Avançar"
+        "message": "Incremento"
     },
     "stickyNavigation": {
         "message": "Sticky Navigation (menu fixo)"
     },
     "stop": {
         "message": "Parar"
+    },
+    "streams": {
+        "message": "Ao vivo"
     },
     "style": {
         "message": "Estilo"
@@ -1472,8 +1580,17 @@
     "thumbnails": {
         "message": "Miniaturas"
     },
+    "thumbnailGrayscale": {
+        "message": "Miniaturas em tons de cinza"
+    },
     "thumbnailSize": {
         "message": "Tamanho da miniatura"
+    },
+    "largerThumbnailMetadata": {
+        "message": "Informações maiores nas miniaturas (canal, visualizações, data)"
+    },
+    "classicThumbnailMetadata": {
+        "message": "Informações clássicas nas miniaturas (X visualizações · há Y meses)"
     },
     "thumbnailsQuality": {
         "message": "Qualidade das Miniaturas"
@@ -1533,7 +1650,7 @@
         "message": "Em Alta"
     },
     "tryToReloadThePage": {
-        "message": "Recarregue página"
+        "message": "Tente recarregar a página"
     },
     "type": {
         "message": "Tipo"
@@ -1601,6 +1718,42 @@
     "withoutVideos": {
         "message": "'Vazio', sem prévias de videos"
     },
+    "videoFilters": {
+        "message": "Filtros de vídeo"
+    },
+    "videoFiltersButton": {
+        "message": "Botão de filtros de vídeo"
+    },
+    "preset": {
+        "message": "Predefinição"
+    },
+    "vivid": {
+        "message": "Vívido"
+    },
+    "cinema": {
+        "message": "Cinema"
+    },
+    "warm": {
+        "message": "Quente"
+    },
+    "cool": {
+        "message": "Frio"
+    },
+    "contrast": {
+        "message": "Contraste"
+    },
+    "saturation": {
+        "message": "Saturação"
+    },
+    "hue": {
+        "message": "Matiz"
+    },
+    "sharpness": {
+        "message": "Nitidez"
+    },
+    "gamma": {
+        "message": "Gama"
+    },
     "yellow": {
         "message": "Amarelo"
     },
@@ -1663,5 +1816,161 @@
     },
     "smartSpeedWhitelisted": {
         "message": "Canal na Lista Branca da Velocidade Inteligente!"
+    },
+    "autoVideoRecovery": {
+        "message": "Recuperação automática do vídeo"
+    },
+    "hideWatchLaterVideos": {
+        "message": "Ocultar vídeos de 'Assistir mais tarde'"
+    },
+    "maxWidthWithinPage": {
+        "message": "Largura máxima dentro da página"
+    },
+    "smartSpeedSelectYouTubeCategory": {
+        "message": "1. Selecione a categoria do YouTube"
+    },
+    "smartSpeedSelectCategory": {
+        "message": "Selecione a categoria..."
+    },
+    "categoryEntertainment": {
+        "message": "Entretenimento"
+    },
+    "categoryMusic": {
+        "message": "Música"
+    },
+    "categoryGaming": {
+        "message": "Jogos"
+    },
+    "categoryPeopleBlogs": {
+        "message": "Pessoas e blogs"
+    },
+    "categoryComedy": {
+        "message": "Comédia"
+    },
+    "categoryHowtoStyle": {
+        "message": "Guias e estilo"
+    },
+    "categoryFilmAnimation": {
+        "message": "Filmes e animação"
+    },
+    "categoryEducation": {
+        "message": "Educação"
+    },
+    "categoryScienceTechnology": {
+        "message": "Ciência e tecnologia"
+    },
+    "categorySports": {
+        "message": "Esportes"
+    },
+    "categoryNewsPolitics": {
+        "message": "Notícias e política"
+    },
+    "categoryAutosVehicles": {
+        "message": "Automóveis e veículos"
+    },
+    "categoryTravelEvents": {
+        "message": "Viagens e eventos"
+    },
+    "categoryPetsAnimals": {
+        "message": "Animais de estimação e animais"
+    },
+    "categoryNonprofitsActivism": {
+        "message": "Sem fins lucrativos e ativismo"
+    },
+    "smartSpeedAddSelectedCategory": {
+        "message": "➕ Adicionar categoria selecionada"
+    },
+    "smartSpeedEnterAddChannelName": {
+        "message": "➕ Digitar e adicionar nome do canal"
+    },
+    "smartSpeedChannelPrompt": {
+        "message": "Digite o identificador do canal (ex.: @MrBeast) ou o nome:"
+    },
+    "smartSpeedWhitelistDisable": {
+        "message": "Lista de exceções (sem aceleração)"
+    },
+    "smartSpeedMaxProfileSpeed": {
+        "message": "Velocidade máxima"
+    },
+    "smartSpeedMinProfileSpeed": {
+        "message": "Velocidade mínima"
+    },
+    "smartSpeedDeleteProfile": {
+        "message": "🗑️ Excluir perfil"
+    },
+    "smartSpeedCaptionsEnable": {
+        "message": "Ativar análise da transcrição"
+    },
+    "smartSpeedCaptionWeight": {
+        "message": "Peso das legendas"
+    },
+    "smartSpeedSpeechLeadSeconds": {
+        "message": "Margem antes da fala (segundos)"
+    },
+    "smartSpeedSpeechReleaseSeconds": {
+        "message": "Margem depois da fala (segundos)"
+    },
+    "smartSpeedSponsorBlockEnable": {
+        "message": "Integração com o SponsorBlock"
+    },
+    "smartSpeedIntroOutroEnable": {
+        "message": "Detecção de abertura/encerramento"
+    },
+    "smartSpeedIntroOutroMax": {
+        "message": "Velocidade máxima na abertura/encerramento"
+    },
+    "smartSpeedSkipIntroButton": {
+        "message": "Mostrar botão 'Pular abertura'"
+    },
+    "smartSpeedSkipSponsorButton": {
+        "message": "Mostrar botão 'Pular patrocínio'"
+    },
+    "smartSpeedNoHeatmapFallbackMode": {
+        "message": "Modo alternativo (sem mapa de calor)"
+    },
+    "smartSpeedFallbackCaptions": {
+        "message": "Transcrição / detecção de fala"
+    },
+    "smartSpeedFallbackDefaultSpeed": {
+        "message": "Velocidade normal (1.0x)"
+    },
+    "smartSpeedFallbackFixedSpeed": {
+        "message": "Velocidade fixa"
+    },
+    "smartSpeedNoHeatmapFixedSpeed": {
+        "message": "Velocidade fixa alternativa"
+    },
+    "smartSpeedWhitelistShorts": {
+        "message": "Desativar nos Shorts"
+    },
+    "smartSpeedShortVideoThreshold": {
+        "message": "Limite para vídeos curtos (segundos)"
+    },
+    "smartSpeedWhitelistLive": {
+        "message": "Desativar em transmissões ao vivo"
+    },
+    "smartSpeedRulePriority": {
+        "message": "Prioridade de avaliação das regras"
+    },
+    "smartSpeedPriorityChannelCategoryLanguage": {
+        "message": "Canal > Categoria > Idioma"
+    },
+    "smartSpeedPriorityChannelLanguageCategory": {
+        "message": "Canal > Idioma > Categoria"
+    },
+    "smartSpeedPriorityLanguageChannelCategory": {
+        "message": "Idioma > Canal > Categoria"
+    },
+    "smartSpeedPriorityCategoryChannelLanguage": {
+        "message": "Categoria > Canal > Idioma"
+    },
+    "smartSpeedSelectLanguage": {
+        "message": "2. Selecione o idioma do áudio"
+    },
+    "smartSpeedSelectLanguagePlaceholder": {
+        "message": "Selecione o idioma..."
+    },
+    "smartSpeedAddSelectedLanguage": {
+        "message": "➕ Adicionar idioma selecionado"
     }
 }
