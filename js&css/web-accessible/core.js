@@ -574,7 +574,7 @@ document.addEventListener('it-message-from-extension', function () {
 				case 'hideAutoDubbedOptions':
 					ImprovedTube.observeAutoDubbedMenu();
 					break
-				case 'player_default_dubbed_language':
+				case 'playerDefaultDubbedLanguage':
 					if (ImprovedTube.storage.player_default_dubbed_language && ImprovedTube.storage.player_default_dubbed_language !== 'disabled') {
 						ImprovedTube.selectDubbedLanguage();
 					}
