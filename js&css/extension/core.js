@@ -202,10 +202,13 @@ extension.messages.create = function () {
 
 extension.messages.listener = function () {
 	document.addEventListener('it-message-from-extension--readed', function () {
-		extension.messages.queue.pop();
+		// FIFO: drop the message that was just read, then deliver the next one.
+		// (The original used pop() and an undefined variable here, so a second
+		// queued message threw an error and everything after it was lost.)
+		extension.messages.queue.shift();
 
 		if (extension.messages.queue.length > 0) {
-			extension.messages.element.textContent = message;
+			extension.messages.element.textContent = extension.messages.queue[0];
 
 			document.dispatchEvent(new CustomEvent('it-message-from-extension'));
 		}
@@ -233,6 +236,13 @@ extension.messages.send = function (message) {
 /*--------------------------------------------------------------
 # STORAGE
 --------------------------------------------------------------*/
+
+// ImprovedTube Fast: keys only the extension side uses. The page world
+// never reads them, so they are not serialised into every YouTube page.
+extension.storage.pageWorldSkip = {
+	analyzer: true,
+	watched: true
+};
 
 /*--------------------------------------------------------------
 # GET
@@ -282,6 +292,10 @@ extension.storage.listener = function () {
 				value
 			});
 
+			if (extension.storage.pageWorldSkip[key] === true) {
+				continue;
+			}
+
 			extension.messages.send({
 				action: 'storage-changed',
 				camelizedKey: camelized_key,
@@ -306,14 +320,22 @@ extension.storage.load = function (callback) {
 			chrome.storage.local.set({ theme: 'dark' });
 		}
 
+		var pageWorldItems = {};
+
 		for (const key in items) {
+			if (extension.storage.pageWorldSkip[key] === true) {
+				continue;
+			}
+
+			pageWorldItems[key] = items[key];
+
 			document.documentElement.setAttribute('it-' + key.replace(/_/g, '-'), items[key]);
 		}
 
 		extension.events.trigger('storage-loaded');
 		extension.messages.send({
 			action: 'storage-loaded',
-			storage: items
+			storage: pageWorldItems
 		});
 
 		if (callback) {
