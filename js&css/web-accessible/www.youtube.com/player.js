@@ -3292,6 +3292,17 @@ ImprovedTube.redirectShortsToWatch = function () {
         const videoId = currentPath.substring('/shorts/'.length);
         if (videoId) {
             const newUrl = `${window.location.origin}/watch?v=${videoId}${window.location.search}`;
+            // YouTube can send /watch back to /shorts/ on its server for some accounts (#4540); redirect each video once so the page doesn't reload forever
+            const redirectKey = 'it-shorts-redirected';
+            try {
+                const last = JSON.parse(sessionStorage.getItem(redirectKey) || 'null');
+                if (last && last.videoId === videoId && Date.now() - last.at < 10000) {
+                    return;
+                }
+                sessionStorage.setItem(redirectKey, JSON.stringify({ videoId: videoId, at: Date.now() }));
+            } catch (error) {
+                // sessionStorage unavailable; redirect as before
+            }
             if (window.location.href !== newUrl) {
                 console.log(`ImprovedTube: Redirecting Shorts to Watch: ${window.location.href} -> ${newUrl}`);
                 window.location.replace(newUrl);
