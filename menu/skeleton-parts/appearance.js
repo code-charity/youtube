@@ -996,6 +996,10 @@ extension.skeleton.main.layers.section.appearance.on.click.comments = {
 				component: "switch",
 				text: 'hide_author_avatars'
 			},
+			hide_author_avatars_except_creator: {
+				component: "switch",
+				text: 'hideAuthorAvatarsExceptCreator'
+			},
 			hide_comment_images: {
 				component: "switch",
 				text: 'hideCommentImages',
@@ -1157,6 +1161,10 @@ extension.skeleton.main.layers.section.appearance.on.click.sidebar = {
 					text: "hidden",
 					value: 'hidden'
 				}],
+			},
+			hide_author_avatars_live_chat: {
+				component: "switch",
+				text: 'hideAuthorAvatarsLiveChat'
 			},
 			hide_playlist: {
 				component: "switch",
