@@ -474,7 +474,9 @@ ImprovedTube.playerOnPlay = function () {
 ImprovedTube.initPlayer = function () {
 	if (ImprovedTube.elements.player && ImprovedTube.video_url !== location.href) {
 		ImprovedTube.video_url = location.href;
-		ImprovedTube.user_interacted = false;
+		// #3718: keep the flag when the user started this navigation; the video may only start after an ad.
+		ImprovedTube.user_interacted = ImprovedTube.navigation_by_user === true;
+		ImprovedTube.navigation_by_user = false;
 		ImprovedTube.played_before_blur = false;
 
 		delete ImprovedTube.elements.player.dataset.defaultQuality;
@@ -623,13 +625,25 @@ ImprovedTube.onkeydown = function () {
 	ImprovedTube.pauseWhileTypingOnYoutube()
 	window.addEventListener('keydown', function () {
 		ImprovedTube.user_interacted = true; // = event.key
+		ImprovedTube.last_user_interaction = Date.now();
 	}, true);
 };
 
 ImprovedTube.onmousedown = function () {
 	window.addEventListener('mousedown', function () {
 		ImprovedTube.user_interacted = true;  // = mousedown
+		ImprovedTube.last_user_interaction = Date.now();
 	}, true);
+};
+
+// #3718: YouTube fires 'yt-navigate-start' right after the click or key press that causes a navigation,
+// and long before 'yt-navigate-finish'. A navigation with no interaction just before it is autoplay,
+// so the flag is dropped at once: the next video can call play() before initPlayer() runs.
+ImprovedTube.onnavigatestart = function () {
+	document.addEventListener('yt-navigate-start', function () {
+		ImprovedTube.navigation_by_user = Date.now() - ImprovedTube.last_user_interaction < 1000;
+		if (!ImprovedTube.navigation_by_user) { ImprovedTube.user_interacted = false; }
+	});
 };
 
 /*
