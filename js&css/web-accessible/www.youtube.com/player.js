@@ -3293,10 +3293,12 @@ ImprovedTube.redirectShortsToWatch = function () {
         if (videoId) {
             const newUrl = `${window.location.origin}/watch?v=${videoId}${window.location.search}`;
             // YouTube can send /watch back to /shorts/ on its server for some accounts (#4540); redirect each video once so the page doesn't reload forever
+            // The guard is per tab (sessionStorage) and per video: only the same video coming back within the window is let through
             const redirectKey = 'it-shorts-redirected';
+            const redirectGuardMs = 10000; // how long YouTube may take to bounce /watch back to /shorts
             try {
                 const last = JSON.parse(sessionStorage.getItem(redirectKey) || 'null');
-                if (last && last.videoId === videoId && Date.now() - last.at < 10000) {
+                if (last && last.videoId === videoId && Date.now() - last.at < redirectGuardMs) {
                     return;
                 }
                 sessionStorage.setItem(redirectKey, JSON.stringify({ videoId: videoId, at: Date.now() }));
