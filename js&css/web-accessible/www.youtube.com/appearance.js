@@ -125,9 +125,13 @@ ImprovedTube.playerHdThumbnail = function (thumbnailElement) {
 ImprovedTube.showProgressBar = function () {
 	const player = ImprovedTube.elements.player;
 
-	if (player && player.className.indexOf("ytp-autohide") !== -1) {
-		const played = (player.getCurrentTime() * 100) / player.getDuration(),
-			loaded = player.getVideoBytesLoaded() * 100,
+	if (player && player.className.indexOf("ytp-autohide") !== -1 && typeof player.getCurrentTime === "function") {
+		const duration = player.getDuration();
+
+		if (!(duration > 0)) { return; }
+
+		const played = (player.getCurrentTime() * 100) / duration,
+			loaded = (player.getVideoBytesLoaded() || 0) * 100,
 			play_bars = player.querySelectorAll(".ytp-play-progress"),
 			load_bars = player.querySelectorAll(".ytp-load-progress");
 		let width = 0,
@@ -137,6 +141,8 @@ ImprovedTube.showProgressBar = function () {
 		for (let i = 0, l = play_bars.length; i < l; i++) {
 			width += play_bars[i].offsetWidth;
 		}
+		if (width === 0) { return; }
+
 		const width_percent = width / 100;
 
 		for (let i = 0, l = play_bars.length; i < l; i++) {
@@ -158,7 +164,7 @@ ImprovedTube.showProgressBar = function () {
 				c = (100 * ((loaded - progress_load) * width_percent)) / play_bars[i].offsetWidth;
 			}
 
-			load_bars[i].style.transform = "scaleX(" + c / 100 + ")";
+			if (load_bars[i]) { load_bars[i].style.transform = "scaleX(" + c / 100 + ")"; }
 
 			progress_play += a;
 			progress_load += a;
