@@ -527,8 +527,14 @@ ImprovedTube.playerOnTimeUpdate = function () {
 			if (ImprovedTube.video_src !== this.src) {
 				ImprovedTube.video_src = this.src;
 
+				/* #3644: after SPA navigation, videoPageUpdate() sets
+				   initialVideoUpdateDone before initPlayer() runs, so the gated
+				   block below never re-checks quality for the new video.
+				   playerQuality() itself is a no-op when the actual quality
+				   already matches, so calling it here is safe. */
+				ImprovedTube.playerQuality();
+
 				if (ImprovedTube.initialVideoUpdateDone !== true) {
-					ImprovedTube.playerQuality();
 					ImprovedTube.playerVolume();
 					ImprovedTube.playerPlaybackSpeed();
 				}
