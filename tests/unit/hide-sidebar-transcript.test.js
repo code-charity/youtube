@@ -15,6 +15,10 @@ describe('Hide Sidebar + Transcript Visibility (#1530)', () => {
 		expect(sidebarCssContent).toContain("html[it-hide-sidebar='true'] div#secondary div#panels");
 	});
 
+	test('should show the panels container when the user opens a side panel', () => {
+		expect(sidebarCssContent).toContain("html[it-hide-sidebar='true'] div#secondary div#panels:has(> [visibility='ENGAGEMENT_PANEL_VISIBILITY_EXPANDED']");
+	});
+
 	test('should include transcript panel styling', () => {
 		expect(sidebarCssContent).toContain("html[data-page-type=video][it-transcript='true'] *[target-id*='transcript']");
 	});
