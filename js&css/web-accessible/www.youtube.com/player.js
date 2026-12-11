@@ -583,7 +583,11 @@ ImprovedTube.playerQuality = function (quality = this.storage.player_quality) {
   let player = this.elements.player;
 	if (quality && quality !== 'disabled'
 		&& player && player.getAvailableQualityLevels
-		&& (!player.dataset.defaultQuality || player.dataset.defaultQuality != quality)) {
+		&& (!player.dataset.defaultQuality || player.dataset.defaultQuality != quality
+		/* #3644: dataset.defaultQuality can be stamped on navigate-finish, before
+		   YouTube finishes loading the new video and resets quality to auto.
+		   Re-apply when the player's actual quality no longer matches. */
+		|| (typeof player.getPlaybackQuality === 'function' && player.getPlaybackQuality() !== quality))) {
 		let available_quality_levels = player.getAvailableQualityLevels();
 		try {
 			const hasTrue1080pOrHigher = available_quality_levels.some(q =>
