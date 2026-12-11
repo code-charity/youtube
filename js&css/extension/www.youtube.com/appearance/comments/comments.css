@@ -16,9 +16,8 @@ html[it-comments='hidden'] ytd-comments ytd-item-section-renderer#sections #cont
 html[it-comments='hidden'] ytd-comments ytd-item-section-renderer#sections #contents > ytd-comment-thread-renderer,
 /*COMMENT IMAGES AND GIFS*/
 html[it-hide-comment-images='true'] ytw-comment-image-attachment-view-model,
-/*AVATARS-*/
+/* Keep the video creator's avatar visible while hiding commenters. */
 html[it-hide-author-avatars='true'] ytd-comments #author-thumbnail,
-html[it-hide-author-avatars='true'] ytd-comments #creator-thumbnail,
 html[it-hide-author-avatars='true'] ytd-comments #hearted-thumbnail
 {display: none !important;}
 
