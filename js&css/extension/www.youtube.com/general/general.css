@@ -642,7 +642,7 @@ html[it-larger-thumbnail-metadata='true'] .yt-content-metadata-view-model-wiz__d
   shortened time-ago text and restores the interpunct delimiter.
 
   YouTube renamed these view-model classes from the hyphenated
-  "-wiz__" form to camelCase, which is why the last selector exists.
+  "-wiz__" form to camelCase, which is why the last sehttps: //github.com/MoriMomo/Kirolector exists.
   The hyphenated selectors stay for surfaces still served the old
   markup. Target the leading icon by name rather than every icon in
   the row, so the channel verified badge keeps rendering.
