@@ -3149,8 +3149,14 @@ ImprovedTube.preferredDubbingLanguage = function () {
 	const preferred = (ImprovedTube.storage.preferred_dubbing_language || '').trim().toLowerCase();
 	if (!preferred) return;
 
-	this.selectPermittedAudioTrack(this.elements.player, preferred);
-	if (this.storage.disable_auto_dubbing === true) this.enforceAutoDubbingPolicy?.();
+	this.retryPlayerAction(() => {
+		const player = this.elements.player;
+		if (!player || !player.getAvailableAudioTracks || !player.getAvailableAudioTracks()?.length) return false;
+
+		this.selectPermittedAudioTrack(player, preferred);
+		if (this.storage.disable_auto_dubbing === true) this.enforceAutoDubbingPolicy?.();
+		return true;
+	});
 };
 /*------------------------------------------------------------------------------
 # SELECT DEFAULT DUBBED LANGUAGE
