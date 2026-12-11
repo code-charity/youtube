@@ -315,3 +315,33 @@ window.addEventListener('load', function () {
 	}
 	//document.querySelector('#content, #guide[opened]').remove() }
 });
+
+/*--------------------------------------------------------------
+# MAIN-WORLD READY SIGNAL (ImprovedTube Fast)
+----------------------------------------------------------------
+	All page-world files are now declared in manifest.json with
+	"world": "MAIN", so Safari runs them itself at document_start
+	instead of the background page injecting them one by one.
+	Tell the isolated content script we are ready. The attribute
+	covers the case where this runs before that script listens.
+--------------------------------------------------------------*/
+if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+	// We can see extension APIs, so the browser ignored "world": "MAIN" and
+	// ran these files as a normal content script. Ask for the page-world
+	// injection right away instead of waiting for the timeout.
+	document.dispatchEvent(new CustomEvent('it-main-world-unsupported'));
+} else {
+	document.documentElement.setAttribute('it-main-world-ready', '');
+	document.dispatchEvent(new CustomEvent('it-main-world-ready'));
+}
+
+// If this world started before the isolated content script was listening,
+// a message sent during startup would sit in the queue forever. Resend it
+// once the isolated script says it is listening.
+document.addEventListener('it-isolated-world-ready', function () {
+	if (ImprovedTube.messages.queue.length > 0) {
+		ImprovedTube.messages.element.textContent = ImprovedTube.messages.queue[0];
+
+		document.dispatchEvent(new CustomEvent('it-message-from-youtube'));
+	}
+});

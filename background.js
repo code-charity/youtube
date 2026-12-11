@@ -270,15 +270,30 @@ async function injectFilesInMainWorld(tabId, frameId, files) {
 		target.frameIds = [frameId];
 	}
 
+	const cssFiles = [],
+		jsFiles = [];
+
 	for (const originalFile of files) {
 		const file = originalFile.replace(/^\//, '');
 
-		if (file.endsWith('.css')) {
-			await chrome.scripting.insertCSS({
-				target,
-				files: [file]
-			});
-		} else {
+		(file.endsWith('.css') ? cssFiles : jsFiles).push(file);
+	}
+
+	// ImprovedTube Fast: one insertCSS and one executeScript call (run in
+	// parallel) instead of one awaited round trip per file. If the browser
+	// refuses a multi-file call, fall back to the old file-by-file loop.
+	const cssDone = cssFiles.length ? chrome.scripting.insertCSS({ target, files: cssFiles }) : Promise.resolve();
+
+	try {
+		await chrome.scripting.executeScript({
+			target,
+			files: jsFiles,
+			world: 'MAIN'
+		});
+	} catch (error) {
+		console.warn('[ImprovedTube Fast] batched injection failed, retrying file by file', error);
+
+		for (const file of jsFiles) {
 			await chrome.scripting.executeScript({
 				target,
 				files: [file],
@@ -286,6 +301,8 @@ async function injectFilesInMainWorld(tabId, frameId, files) {
 			});
 		}
 	}
+
+	await cssDone;
 }
 
 /*--------------------------------------------------------------

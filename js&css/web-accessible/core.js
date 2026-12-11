@@ -137,6 +137,14 @@ if (localStorage['it-codec'] || localStorage['it-player30fps']) {
 --------------------------------------------------------------*/
 
 ImprovedTube.messages.create = function () {
+	// Reuse the element if a copy of this file already made one, so the
+	// extension side never reads a stale duplicate.
+	this.element = document.getElementById('it-messages-from-youtube');
+
+	if (this.element) {
+		return;
+	}
+
 	this.element = document.createElement('div');
 
 	this.element.id = 'it-messages-from-youtube';
@@ -154,10 +162,11 @@ ImprovedTube.messages.create();
 
 ImprovedTube.messages.listener = function () {
 	document.addEventListener('it-message-from-youtube--readed', function () {
-		ImprovedTube.messages.queue.pop();
+		// FIFO fix (was pop() + an undefined variable, which lost queued messages)
+		ImprovedTube.messages.queue.shift();
 
 		if (ImprovedTube.messages.queue.length > 0) {
-			ImprovedTube.messages.element.textContent = message;
+			ImprovedTube.messages.element.textContent = ImprovedTube.messages.queue[0];
 
 			document.dispatchEvent(new CustomEvent('it-message-from-youtube'));
 		}
