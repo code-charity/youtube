@@ -675,6 +675,9 @@
   "hide_author_avatars": {
     "message": "Hide author avatars"
   },
+  "hide_livechat_author_avatars": {
+    "message": "Hide author avatars in live chat"
+  },
   "hideCommentImages": {
     "message": "Hide images and GIFs in comments"
   },

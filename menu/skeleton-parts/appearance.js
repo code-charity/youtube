@@ -1158,6 +1158,11 @@ extension.skeleton.main.layers.section.appearance.on.click.sidebar = {
 					value: 'hidden'
 				}],
 			},
+			hide_livechat_author_avatars: {
+				component: "switch",
+				text: 'hide_livechat_author_avatars',
+				tags: 'avatar,chat,hide'
+			},
 			hide_playlist: {
 				component: "switch",
 				text: 'hidePlaylist'

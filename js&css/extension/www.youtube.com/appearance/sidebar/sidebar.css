@@ -229,6 +229,19 @@ html[it-livechat='collapsed'] #chat-container[it-activated]::before {
 	cursor: pointer;
 }
 
+/* #4542 - Hide author avatars in live chat. The content script also runs in the
+   live chat iframe, so these rules apply inside it. The channel owner's avatar
+   stays visible, as it does for comments. */
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-text-message-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-paid-message-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-paid-sticker-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-membership-item-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-ticker-paid-message-item-renderer #author-photo,
+html[it-hide-livechat-author-avatars='true'] ytd-sponsorships-live-chat-gift-purchase-announcement-renderer #author-photo,
+html[it-hide-livechat-author-avatars='true'] ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-photo {
+	display: none !important;
+}
+
 
 /*--------------------------------------------------------------
 # HIDE PLAYLIST
