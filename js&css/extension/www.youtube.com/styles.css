@@ -15,6 +15,8 @@ html {overflow-x: hidden !important}
 }
 
 html[it-hide-suggested-action="true"] div.ytp-suggested-action {  display: none;  } /* "View products" button */
+html[it-hide-suggested-action="true"] .ytp-featured-product, /* product popup in the bottom left corner of the player */
+html[it-hide-suggested-action="true"] yt-shorts-suggested-action-view-model { display: none !important; } /* "View products" button on shorts */
 html[it-hide-merch-shelf="true"] div.style-scope.ytd-merch-shelf-renderer {   display: none; } /* product list above comments */
 html[it-remove-subscriptions-most-relevant="true"][it-pathname="/feed/subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer:not([is-shorts])) { display: none !important; } /* "Most relevant" section on subscriptions page */
 
