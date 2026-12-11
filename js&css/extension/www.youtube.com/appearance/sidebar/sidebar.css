@@ -177,6 +177,19 @@ html[it-livechat='collapsed'] ytd-watch-flexy[fixed-panels] #columns.ytd-watch-f
 	padding-right: 0 !important;
 }
 
+/* #2074 - Hiding the header slides the masthead off-screen with a transform,
+   but YouTube pins the fixed live chat with
+   `top: var(--ytd-masthead-height-accounting-for-hidden)` (56px). A transform
+   does not change that variable, so in theatre mode the chat stays 56px down
+   while the player moves to the top, leaving a blank band above the chat.
+   Pull the chat back to the top whenever the header is hidden. */
+html[it-header-position='hidden'] ytd-watch-flexy[fixed-panels] #chat.ytd-watch-flexy,
+html[data-page-type='video'][it-header-position='hidden_on_video_page'] ytd-watch-flexy[fixed-panels] #chat.ytd-watch-flexy,
+html[it-header-position='hidden'] ytd-watch-learning-journey[fixed-panels] #chat.ytd-watch-learning-journey,
+html[data-page-type='video'][it-header-position='hidden_on_video_page'] ytd-watch-learning-journey[fixed-panels] #chat.ytd-watch-learning-journey {
+	top: 0 !important;
+}
+
 html[it-livechat='collapsed'] #chat-container:not([it-activated])::before {
 	content: 'Show live chat' !important;
 }
