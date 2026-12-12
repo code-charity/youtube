@@ -122,24 +122,21 @@ chrome.runtime.onInstalled.addListener(function (installed) {
 /*--------------------------------------------------------------
 # LOCALE
 --------------------------------------------------------------*/
+// Tries the full code (pt_BR), then the language (pt), then English. The callback runs exactly once.
 function getLocale (language, callback) {
-	language = language.replace('-', '_');
-	fetch('_locales/' + language.substring(0, 2) + '/messages.json').then(function (response) {
-		if (response.ok) {
-			response.json().then(callback);
-		} else {
-			fetch('_locales/' + language.substring(0, 2) + '/messages.json').then(function (response) {
-				if (response.ok) {
-					response.json().then(callback);
-				} else {
-					getLocale('en', callback);
-				}
-			}).catch(function () { getLocale('en', callback); });
-			getLocale('en', callback);
+	language = (language || 'en').replace('-', '_');
+	const candidates = [...new Set([language, language.substring(0, 2), 'en'])];
+
+	(function tryNext (index) {
+		if (index >= candidates.length) {
+			return;
 		}
-	}).catch(function () {
-		getLocale('en', callback);
-	});
+		fetch('_locales/' + candidates[index] + '/messages.json').then(function (response) {
+			return response.ok ? response.json() : Promise.reject(new Error(response.status));
+		}).then(callback, function () {
+			tryNext(index + 1);
+		});
+	})(0);
 }
 /*--------------------------------------------------------------
 # CONTEXT MENU
@@ -367,7 +364,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 					chrome.tabs.onUpdated.addListener(function listener (tabId, changeInfo) {
 						if (tabId === tID && changeInfo.status === 'complete' && !message.title.startsWith("undefined")) {
 							chrome.tabs.onUpdated.removeListener(listener);
-							chrome.scripting.executeScript({ target: { tabId: tID }, func: () => { document.title = `${message.title} - ImprovedTube`; } });			//manifest3
+							chrome.scripting.executeScript({ target: { tabId: tID }, args: [message.title], func: (title) => { document.title = `${title} - ImprovedTube`; } });			//manifest3
 							// chrome.tabs.executeScript(tID, {code: `document.title = "${message.title} - ImprovedTube";`});  //manifest2
 						}
 					});
