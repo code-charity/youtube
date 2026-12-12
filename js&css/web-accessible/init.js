@@ -205,6 +205,9 @@ ImprovedTube.init = function () {
 		ImprovedTube.videoPageUpdate();
 		ImprovedTube.initPlayer();
 	}
+	if (typeof ImprovedTube.redirectShortsToWatch === 'function') {
+		ImprovedTube.redirectShortsToWatch();
+	}
 	if (ImprovedTube.elements.shorts_player) {
 		if (ImprovedTube.storage.prevent_shorts_autoloop) {
 			ImprovedTube.stop_shorts_autoloop();
