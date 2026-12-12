@@ -2904,7 +2904,7 @@ satus.user.browser.name = function () {
 		return 'Opera';
 	} else if (user_agent.indexOf('Vivaldi') !== -1) {
 		return 'Vivaldi';
-	} else if (user_agent.indexOf('Edge') !== -1) {
+	} else if (user_agent.indexOf('Edge') !== -1 || user_agent.indexOf('Edg') !== -1 ) {
 		return 'Edge';
 	} else if (user_agent.indexOf('Chrome') !== -1) {
 		return 'Chrome';
@@ -2924,10 +2924,8 @@ satus.user.browser.name = function () {
 --------------------------------------------------------------*/
 
 satus.user.browser.version = function () {
-	var browser_name = satus.user.browser.name(),
-		browser_version = navigator.userAgent.match(new RegExp(browser_name + '/([0-9.]+)'));
-
-	return browser_version[1];
+    var match = navigator.userAgent.match(/(?:MSIE |Trident\/.*rv:|Firefox\/|Version\/|Chrome\/)(\d+(?:\.\d+)+)/);
+    return match ? match[1] : '';
 };
 
 /*--------------------------------------------------------------
