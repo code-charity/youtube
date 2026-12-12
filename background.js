@@ -367,7 +367,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 					chrome.tabs.onUpdated.addListener(function listener (tabId, changeInfo) {
 						if (tabId === tID && changeInfo.status === 'complete' && !message.title.startsWith("undefined")) {
 							chrome.tabs.onUpdated.removeListener(listener);
-							chrome.scripting.executeScript({ target: { tabId: tID }, func: () => { document.title = `${message.title} - ImprovedTube`; } });			//manifest3
+							chrome.scripting.executeScript({ target: { tabId: tID }, args: [message.title], func: (title) => { document.title = `${title} - ImprovedTube`; } });			//manifest3
 							// chrome.tabs.executeScript(tID, {code: `document.title = "${message.title} - ImprovedTube";`});  //manifest2
 						}
 					});
