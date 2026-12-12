@@ -65,12 +65,15 @@
 	],
 	"permissions": [
 		"contextMenus",
+		"declarativeNetRequestWithHostAccess",
+		"scripting",
 		"storage"
 	],
 	"web_accessible_resources": [
 		{
 			"resources": [
 				"menu/index.html",
+				"menu/popup-player.html",
 				"js&css/web-accessible/core.js",
 				"js&css/web-accessible/functions.js",
 				"js&css/web-accessible/www.youtube.com/appearance.js",
