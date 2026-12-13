@@ -1794,6 +1794,24 @@
   "hideWatchLaterVideos": {
     "message": "Hide Watch Later Videos"
   },
+  "feedVideoMaxAge": {
+    "message": "Hide older feed videos (English YouTube)"
+  },
+  "feedVideoAgeShowAll": {
+    "message": "Show all"
+  },
+  "feedVideoAgeWeek": {
+    "message": "Older than 1 week"
+  },
+  "feedVideoAgeMonth": {
+    "message": "Older than 1 month"
+  },
+  "feedVideoAgeSixMonths": {
+    "message": "Older than 6 months"
+  },
+  "feedVideoAgeYear": {
+    "message": "Older than 1 year"
+  },
   "maxWidthWithinPage": {
     "message": "Max. width within the page"
   },

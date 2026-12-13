@@ -635,6 +635,10 @@ html[it-larger-thumbnail-metadata='true'] .yt-content-metadata-view-model-wiz__d
 	line-height: 2rem !important;
 }
 
+.it-feed-video-age-hidden {
+	display: none !important;
+}
+
 /*--------------------------------------------------------------
 # CLASSIC THUMBNAIL METADATA
   Hides the play-triangle icon that YouTube inserted in front of
