@@ -547,6 +547,34 @@ extension.skeleton.main.layers.section.general = {
 					text: 'confirmationBeforeClosing',
 					tags: 'random prevent close exit'
 				},
+				disable_music_close_confirmation: {
+					component: 'switch',
+					text: 'disableMusicCloseConfirmation',
+					tags: 'youtube music tab close leave exit prompt beforeunload',
+					custom: true,
+					on: {
+						click: function () {
+							if (this.dataset.value === 'true') {
+								this.flip(false);
+								return;
+							}
+
+							chrome.permissions.request({ origins: ['https://music.youtube.com/*'] }, granted => {
+								if (!chrome.runtime.lastError && granted) {
+									this.flip(true);
+								}
+							});
+						}
+					}
+				},
+				music_close_confirmation_reload_note: {
+					component: 'span',
+					text: 'musicCloseConfirmationReloadNote',
+					style: {
+						fontSize: '12px',
+						minHeight: 'auto'
+					}
+				},
 				font: {
 					component: 'select',
 					text: 'font',

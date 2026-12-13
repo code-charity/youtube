@@ -336,6 +336,12 @@
   "confirmationBeforeClosing": {
     "message": "Confirmation before closing"
   },
+  "disableMusicCloseConfirmation": {
+    "message": "Disable YouTube Music close prompt"
+  },
+  "musicCloseConfirmationReloadNote": {
+    "message": "After granting access, reload any open YouTube Music tabs once."
+  },
   "cookies": {
     "message": "Cookies"
   },
