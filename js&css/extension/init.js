@@ -92,26 +92,78 @@ const pageWorldFiles = [
 	'/js&css/web-accessible/init.js'
 ];
 
-if ((navigator.userAgent.indexOf('Safari') !== -1
-	|| (typeof browser !== 'undefined' && browser.runtime?.getURL('')?.startsWith('safari-')))
-	&& (!/Chrom|Android|Windows|Linux/.test(navigator.userAgent)
-		|| /iPhone|iPad/.test(navigator.userAgent)
-	)
-) {
+/*--------------------------------------------------------------
+# PAGE-WORLD STARTUP (ImprovedTube Fast)
+----------------------------------------------------------------
+	The page-world files are declared in manifest.json with
+	"world": "MAIN", so the browser runs them at document_start.
+	They announce themselves with the it-main-world-ready
+	attribute and event. Only if that never happens (an older
+	browser that ignores "world" in the manifest) do we fall back
+	to injecting them, in one batch instead of 15 round trips.
+--------------------------------------------------------------*/
+var itMainWorldDone = false;
 
-	chrome.runtime.sendMessage({
-		action: 'inject-main-world',
-		files: pageWorldFiles
-	}, function (response) {
-		if (response && response.ok) {
-			finishPageWorldInit();
-		} else {
-			console.warn('[ImprovedTube] Safari MAIN-world injection failed:', chrome.runtime.lastError?.message || response?.error);
-			finishPageWorldInit();
-		}
-	});
+function itOnMainWorldReady() {
+	if (itMainWorldDone) {
+		return;
+	}
+
+	itMainWorldDone = true;
+
+	document.removeEventListener('it-main-world-ready', itOnMainWorldReady);
+
+	finishPageWorldInit();
+}
+
+function itIsSafari() {
+	return (navigator.userAgent.indexOf('Safari') !== -1
+		|| (typeof browser !== 'undefined' && browser.runtime?.getURL('')?.startsWith('safari-')))
+		&& (!/Chrom|Android|Windows|Linux/.test(navigator.userAgent)
+			|| /iPhone|iPad/.test(navigator.userAgent)
+		);
+}
+
+var itFallbackStarted = false;
+
+function itInjectPageWorldFallback() {
+	if (itMainWorldDone || document.documentElement.hasAttribute('it-main-world-ready')) {
+		itOnMainWorldReady();
+
+		return;
+	}
+
+	if (itFallbackStarted) {
+		return;
+	}
+
+	itFallbackStarted = true;
+
+	console.warn('[ImprovedTube Fast] page-world scripts did not load from the manifest, injecting them instead');
+
+	if (itIsSafari()) {
+		chrome.runtime.sendMessage({
+			action: 'inject-main-world',
+			files: pageWorldFiles
+		}, function (response) {
+			if (!response || !response.ok) {
+				console.warn('[ImprovedTube] Safari MAIN-world injection failed:', chrome.runtime.lastError?.message || response?.error);
+			}
+
+			itOnMainWorldReady();
+		});
+	} else {
+		extension.inject(pageWorldFiles.slice(), itOnMainWorldReady);
+	}
+}
+
+if (document.documentElement.hasAttribute('it-main-world-ready')) {
+	itOnMainWorldReady();
 } else {
-	extension.inject(pageWorldFiles.slice(), finishPageWorldInit);
+	document.addEventListener('it-main-world-ready', itOnMainWorldReady);
+	document.addEventListener('it-main-world-unsupported', itInjectPageWorldFallback);
+
+	setTimeout(itInjectPageWorldFallback, 1500);
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -288,3 +340,7 @@ document.addEventListener('it-play', function () {
 		chrome.runtime.sendMessage({ action: 'play' })
 	} catch (error) { console.log(error); setTimeout(function () { try { chrome.runtime.sendMessage({ action: 'play' }, function (response) { console.log(response) }); } catch { } }, 321) }
 });
+
+// ImprovedTube Fast: all listeners above are attached; let the page world
+// flush anything it queued before we were listening.
+document.dispatchEvent(new CustomEvent('it-isolated-world-ready'));

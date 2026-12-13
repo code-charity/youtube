@@ -39,7 +39,8 @@
         "js&css/extension/www.youtube.com/appearance/player/player.css",
         "js&css/extension/www.youtube.com/appearance/details/details.css",
         "js&css/extension/www.youtube.com/appearance/sidebar/sidebar.css",
-        "js&css/extension/www.youtube.com/appearance/comments/comments.css"
+        "js&css/extension/www.youtube.com/appearance/comments/comments.css",
+        "js&css/web-accessible/www.youtube.com/return-youtube-dislike.css"
       ],
       "exclude_matches": [
         "https://www.youtube.com/audiolibrary/*",
@@ -56,6 +57,32 @@
       ],
       "matches": ["https://www.youtube.com/*"],
       "run_at": "document_start"
+    },
+    {
+      "all_frames": true,
+      "exclude_matches": [
+        "https://www.youtube.com/audiolibrary/*",
+        "https://www.youtube.com/tv*"
+      ],
+      "js": [
+        "js&css/web-accessible/core.js",
+        "js&css/web-accessible/functions.js",
+        "js&css/web-accessible/www.youtube.com/appearance.js",
+        "js&css/web-accessible/www.youtube.com/themes.js",
+        "js&css/web-accessible/www.youtube.com/player.js",
+        "js&css/web-accessible/www.youtube.com/playlist.js",
+        "js&css/web-accessible/www.youtube.com/playlist-complete-playlist.js",
+        "js&css/web-accessible/www.youtube.com/channel.js",
+        "js&css/web-accessible/www.youtube.com/shortcuts.js",
+        "js&css/web-accessible/www.youtube.com/blocklist.js",
+        "js&css/web-accessible/www.youtube.com/settings.js",
+        "js&css/web-accessible/www.youtube.com/last-watched-overlay.js",
+        "js&css/web-accessible/www.youtube.com/return-youtube-dislike.js",
+        "js&css/web-accessible/init.js"
+      ],
+      "matches": ["https://www.youtube.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "host_permissions": ["https://www.youtube.com/*"],
