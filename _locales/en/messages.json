@@ -234,6 +234,9 @@
   "bottomRight": {
     "message": "Bottom right"
   },
+  "brightness": {
+    "message": "Brightness"
+  },
   "brown": {
     "message": "Brown"
   },
@@ -326,6 +329,9 @@
   },
   "comments": {
     "message": "Comments"
+  },
+  "community": {
+    "message": "Community"
   },
   "compact_spacing": {
     "message": "Compact Spacing"
@@ -423,8 +429,14 @@
   "defaultContentCountry": {
     "message": "Country (virtual travel)"
   },
+  "defaultDubbedLanguage": {
+    "message": "Default dubbed audio language"
+  },
   "defaultPlaybackSpeed": {
     "message": "Default Playback Speed"
+  },
+  "delete": {
+    "message": "Delete"
   },
   "deleteWatchedVideos": {
     "message": "Delete watched videos"
@@ -963,6 +975,9 @@
   "low": {
     "message": "Low"
   },
+  "magenta": {
+    "message": "Magenta"
+  },
   "markWatchedVideos": {
     "message": "Mark watched videos"
   },
@@ -1185,6 +1200,9 @@
   "position": {
     "message": "Position"
   },
+  "posts": {
+    "message": "Posts"
+  },
   "pressAnyKeyOrScroll": {
     "message": "Press any key or use mouse wheel."
   },
@@ -1250,6 +1268,9 @@
   },
   "relative": {
     "message": "Relative (e.g. 5m ago)"
+  },
+  "releases": {
+    "message": "Releases"
   },
   "remote": {
     "message": "Play on TV"
@@ -1398,6 +1419,9 @@
   "shortcuts": {
     "message": "Shortcuts"
   },
+  "shorts": {
+    "message": "Shorts"
+  },
   "ShortsForceTheStandardPlayer": {
     "message": "Shorts: Force to use the standard player"
   },
@@ -1487,6 +1511,9 @@
   },
   "stop": {
     "message": "Stop"
+  },
+  "streams": {
+    "message": "Live"
   },
   "style": {
     "message": "Style"
