@@ -249,9 +249,8 @@ html[it-hide-sidebar='true'] div#secondary div#panels,
 html[it-hide-sidebar='true'] div#secondary div#donation-shelf {
 	display: none !important
 }
-/* #1530 */
-html[it-hide-sidebar='true'] div#secondary div#panels > *([target-id*='transcript']),
-html[it-hide-sidebar='true'] div#secondary div#panels > *([target-id*='chapters']) {
+/* #1530: keep a side panel the user opened (transcript, chapters...) visible */
+html[it-hide-sidebar='true'] div#secondary div#panels:has(> [visibility='ENGAGEMENT_PANEL_VISIBILITY_EXPANDED']:not([target-id*='panel-ads'])) {
 	display: block !important
 }
 /* Ensure secondary has enough width for the transcript panel */
