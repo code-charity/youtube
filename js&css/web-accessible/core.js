@@ -58,6 +58,8 @@ var ImprovedTube = {
 	played_before_blur: false,
 	played_time: 0,
 	user_interacted: false,
+	navigation_by_user: false,
+	last_user_interaction: 0,
 	input: {
 		listening: {},
 		listeners: {},
