@@ -85,4 +85,30 @@ describe('redirectShortsToWatch', () => {
 
 		expect(replaced).toHaveLength(2);
 	});
+
+	test('redirects a different Short inside the guard window', () => {
+		const now = { value: 1000 };
+		const { context, replaced } = createContext(now);
+
+		context.ImprovedTube.redirectShortsToWatch();
+		now.value = 2500;
+		context.window.location.pathname = '/shorts/bcdefghijkl';
+		context.window.location.href = 'https://www.youtube.com/shorts/bcdefghijkl';
+		context.ImprovedTube.redirectShortsToWatch();
+
+		expect(replaced).toEqual([
+			'https://www.youtube.com/watch?v=abcdefghijk',
+			'https://www.youtube.com/watch?v=bcdefghijkl'
+		]);
+	});
+
+	test('still redirects when sessionStorage cannot be written', () => {
+		const now = { value: 1000 };
+		const { context, replaced } = createContext(now);
+
+		context.sessionStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+		context.ImprovedTube.redirectShortsToWatch();
+
+		expect(replaced).toEqual(['https://www.youtube.com/watch?v=abcdefghijk']);
+	});
 });
