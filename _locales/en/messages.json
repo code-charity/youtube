@@ -675,6 +675,12 @@
   "hide_author_avatars": {
     "message": "Hide author avatars"
   },
+  "hideAuthorAvatarsExceptCreator": {
+    "message": "Show the video uploader's avatar"
+  },
+  "hideAuthorAvatarsLiveChat": {
+    "message": "Hide author avatars in live chat"
+  },
   "hideCommentImages": {
     "message": "Hide images and GIFs in comments"
   },
