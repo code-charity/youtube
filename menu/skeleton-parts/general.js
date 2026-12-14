@@ -91,6 +91,10 @@ extension.skeleton.main.layers.section.general = {
 					component: 'switch',
 					text: 'atHistory'
 				},
+				hide_community_posts_home: {
+					component: 'switch',
+					text: 'hideCommunityPostsOnHome'
+				},
 				remove_playables: {
 					component: 'switch',
 					text: 'removePlayables',
