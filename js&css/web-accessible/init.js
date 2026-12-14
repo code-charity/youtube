@@ -201,6 +201,8 @@ ImprovedTube.init = function () {
 	this.YouTubeExperiments();
 	this.channelCompactTheme();
 	this.categoryRefreshButton();
+	// the settings can arrive after 'load', which then could not place the icon yet
+	if (document.readyState === 'complete') { this.improvedtubeYoutubeIcon(); }
 	if (ImprovedTube.elements.player && ImprovedTube.elements.player.setPlaybackRate) {
 		ImprovedTube.videoPageUpdate();
 		ImprovedTube.initPlayer();
