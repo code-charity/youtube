@@ -13,6 +13,18 @@
 /*--------------------------------------------------------------
 # SIDEBAR AUTO SIZING
 --------------------------------------------------------------*/
+html:is([it-hide-sidebar='true'], [it-related-videos='hidden']):not([it-transcript='true']) ytd-watch-flexy[is-two-columns_] #columns > #secondary:not(:has(
+	#playlist:not([hidden]):not(html[it-hide-playlist='true'] *),
+	ytd-live-chat-frame:not([hidden]):not(html[it-livechat='hidden'] *),
+	#comments,
+	[visibility='ENGAGEMENT_PANEL_VISIBILITY_EXPANDED'],
+	#inline-panels:not([hidden]) > *,
+	#persistent-panel-container > *,
+	#donation-shelf > :not(html[it-hide-sidebar='true'] *)
+)) {
+	display: none !important;
+}
+
 html[it-hide-sidebar='true'] ytd-watch-flexy[flexy] #secondary.ytd-watch-flexy {
 	width: auto !important;
 	min-width: unset !important;
