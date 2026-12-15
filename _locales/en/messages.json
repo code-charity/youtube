@@ -1896,6 +1896,9 @@
   "smartSpeedSkipSponsorButton": {
     "message": "Show 'Skip Sponsor' Button"
   },
+  "skipSponsorIntro": {
+    "message": "Skip sponsor / intro (Smart Speed + SponsorBlock)"
+  },
   "smartSpeedNoHeatmapFallbackMode": {
     "message": "Fallback Mode (No Heatmap)"
   },

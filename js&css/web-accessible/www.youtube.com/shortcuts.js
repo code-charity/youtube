@@ -725,3 +725,34 @@ ImprovedTube.shortcutSmartSpeed = function () {
 	}
 };
 
+/*------------------------------------------------------------------------------
+4.7.34 SKIP SPONSOR / INTRO
+Keyboard version of Smart Speed's "Skip Sponsor" / "Skip Intro" buttons: seeks
+past the SponsorBlock segment under the playhead. Uses the same categories and
+the same 0.5 s margins as the buttons. Segments are only loaded while Smart
+Speed runs with its SponsorBlock integration, so without them this does nothing.
+------------------------------------------------------------------------------*/
+ImprovedTube.shortcutSkipSegment = function () {
+	const engine = ImprovedTube.smartSpeed,
+		segments = engine?.session?.sponsorSegments,
+		video = engine?._getVideo?.() || document.querySelector('video');
+	if (!segments?.length || !video) return;
+
+	// keep going while the target lands inside another skippable segment, so
+	// back-to-back or overlapping segments (sponsor read + selfpromo) take one press.
+	// Each step moves the target forward by more than 0.5 s, so this always ends.
+	let target = video.currentTime,
+		moved = true;
+	while (moved) {
+		moved = false;
+		for (const s of segments) {
+			if (['sponsor', 'intro', 'selfpromo', 'preview'].includes(s.category)
+				&& target >= Math.max(0, s.segment[0] - 0.5) && target < s.segment[1] - 0.5) {
+				target = s.segment[1];
+				moved = true;
+			}
+		}
+	}
+	if (target > video.currentTime) video.currentTime = target;
+};
+

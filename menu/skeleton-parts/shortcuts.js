@@ -216,6 +216,11 @@ extension.skeleton.main.layers.section.shortcuts = {
 					component: 'shortcut',
 					text: 'smartSpeed'
 				},
+				shortcut_skip_segment: {
+					component: 'shortcut',
+					text: 'skipSponsorIntro',
+					tags: 'sponsorblock sponsor sponsored ad intro opening selfpromo self-promotion preview recap segment skip jump smart speed'
+				},
 				shortcut_play_pause: {
 					component: 'shortcut',
 					text: 'playPause',
