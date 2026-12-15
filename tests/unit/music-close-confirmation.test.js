@@ -113,10 +113,10 @@ test.each([
 	}
 });
 
-function loadBackground (value, granted) {
+function loadBackground (value, granted, scheme = 'chrome-extension') {
 	const event = () => ({ addListener: jest.fn() });
 	const chrome = {
-		runtime: { onInstalled: event(), onStartup: event(), onMessage: event(), setUninstallURL: jest.fn() },
+		runtime: { getURL: () => `${scheme}://test/`, onInstalled: event(), onStartup: event(), onMessage: event(), setUninstallURL: jest.fn() },
 		i18n: { getUILanguage: () => 'en' },
 		contextMenus: { onClicked: event() },
 		storage: {
@@ -128,7 +128,7 @@ function loadBackground (value, granted) {
 			},
 			onChanged: event()
 		},
-		permissions: { contains: jest.fn().mockResolvedValue(granted), onRemoved: event() },
+		permissions: { contains: jest.fn().mockResolvedValue(granted), onAdded: event(), onRemoved: event() },
 		scripting: {
 			getRegisteredContentScripts: jest.fn().mockResolvedValue([]),
 			registerContentScripts: jest.fn()
@@ -143,6 +143,7 @@ function loadBackground (value, granted) {
 		start: () => emit(chrome.runtime.onStartup),
 		install: () => emit(chrome.runtime.onInstalled, { reason: 'update' }),
 		change: (changes, area) => emit(chrome.storage.onChanged, changes, area),
+		grant: origins => emit(chrome.permissions.onAdded, { origins }),
 		revoke: origins => emit(chrome.permissions.onRemoved, { origins })
 	};
 }
@@ -176,6 +177,21 @@ test.each(['start', 'install'])('registers a stored opt-in with access granted o
 	const background = loadBackground(true, true);
 	await background[event]();
 	expect(background.chrome.scripting.registerContentScripts).toHaveBeenCalledTimes(1);
+});
+
+test('saves a Music grant even when the popup closes before the request callback', async () => {
+	const { chrome, grant } = loadBackground(false, true, 'moz-extension');
+	await grant(['https://returnyoutubedislikeapi.com/*']);
+	expect(chrome.storage.local.set).not.toHaveBeenCalled();
+
+	await grant([musicOrigin]);
+	expect(chrome.storage.local.set).toHaveBeenCalledWith({ [musicSetting]: true });
+});
+
+test('leaves the Music grant to the popup callback in Chromium', async () => {
+	const { chrome, grant } = loadBackground(false, true);
+	await grant([musicOrigin]);
+	expect(chrome.storage.local.set).not.toHaveBeenCalled();
 });
 
 test('turns off the stored preference when Music access is revoked or missing', async () => {

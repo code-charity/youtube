@@ -238,6 +238,14 @@ chrome.storage.onChanged.addListener(function (changes, area) {
 		return updateMusicCloseConfirmation();
 	}
 });
+// Firefox can close the popup before the permission request callback runs.
+if (chrome.runtime.getURL('').startsWith('moz-extension://')) {
+	chrome.permissions.onAdded.addListener(function ({ origins }) {
+		if (origins?.includes(musicOrigin)) {
+			return chrome.storage.local.set({ [musicCloseConfirmationKey]: true });
+		}
+	});
+}
 chrome.permissions.onRemoved.addListener(function ({ origins }) {
 	if (origins?.includes(musicOrigin)) {
 		return updateMusicCloseConfirmation();
