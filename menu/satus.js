@@ -2924,7 +2924,8 @@ satus.user.browser.name = function () {
 --------------------------------------------------------------*/
 
 satus.user.browser.version = function () {
-    var match = navigator.userAgent.match(/(?:MSIE |Trident\/.*rv:|Firefox\/|Version\/|Chrome\/)(\d+(?:\.\d+)+)/);
+    var match = navigator.userAgent.match(/Vivaldi\/(\d+(?:\.\d+)+)/)
+        || navigator.userAgent.match(/(?:MSIE |Trident\/.*rv:|Firefox\/|Version\/|Chrome\/)(\d+(?:\.\d+)+)/);
     return match ? match[1] : '';
 };
 
