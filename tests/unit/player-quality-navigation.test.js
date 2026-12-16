@@ -19,6 +19,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// Controllable clock for the debounce window in playerQuality()
+let mockNow = 1000000;
+const advanceTime = (ms) => { mockNow += ms; };
+
 function loadPlayerQuality() {
 	const source = fs.readFileSync(
 		path.join(__dirname, '../../js&css/web-accessible/www.youtube.com/player.js'),
@@ -40,6 +44,7 @@ function loadPlayerQuality() {
 	const context = {
 		console,
 		URLSearchParams,
+		Date: {now: () => mockNow},
 		location: {search: ''},
 		document: {querySelector: () => null},
 	};
@@ -49,17 +54,29 @@ function loadPlayerQuality() {
 	return context.playerQuality;
 }
 
-function createPlayer({actualQuality = 'auto', withGetPlaybackQuality = true} = {}) {
+function createPlayer({actualQuality = 'auto', withGetPlaybackQuality = true, lag = false} = {}) {
 	const calls = [];
 	const player = {
 		dataset: {},
 		calls,
 		actualQuality,
+		pendingQuality: null,
 		getAvailableQualityLevels: () => ['tiny', 'small', 'medium', 'large', 'hd720', 'hd1080'],
 		setPlaybackQualityRange: (q) => calls.push(['range', q]),
 		setPlaybackQuality: (q) => {
 			calls.push(['quality', q]);
-			player.actualQuality = q;
+			// lag: YouTube's reported quality catches up asynchronously
+			if (lag) {
+				player.pendingQuality = q;
+			} else {
+				player.actualQuality = q;
+			}
+		},
+		flushLag: () => {
+			if (player.pendingQuality !== null) {
+				player.actualQuality = player.pendingQuality;
+				player.pendingQuality = null;
+			}
 		},
 	};
 	if (withGetPlaybackQuality) {
@@ -75,49 +92,91 @@ function createContext(player) {
 	};
 }
 
+const qualityCalls = (player) => player.calls.filter(([kind]) => kind === 'quality');
+const rangeCalls = (player) => player.calls.filter(([kind]) => kind === 'range');
+
 describe('playerQuality() after SPA navigation (#3644)', () => {
 	const playerQuality = loadPlayerQuality();
 
 	test('applies the preferred quality on first run', () => {
 		const player = createPlayer();
-		playerQuality.call(createContext(player), 'hd720');
-		expect(player.calls).toContainEqual(['quality', 'hd720']);
+		const ctx = createContext(player);
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+		expect(rangeCalls(player)).toEqual([['range', 'hd720']]);
 		expect(player.dataset.defaultQuality).toBe('hd720');
 	});
 
-	test('reapplies when YouTube reset actual quality to auto, even if dataset already stamps the desired quality', () => {
-		const player = createPlayer({actualQuality: 'auto'});
-		// stamped by the early initPlayer() call on navigate-finish...
-		player.dataset.defaultQuality = 'hd720';
-		// ...but YouTube then reset the actual playback quality to auto
-		playerQuality.call(createContext(player), 'hd720');
-		expect(player.calls).toContainEqual(['quality', 'hd720']);
+	test('reapplies after the stamped-then-reset-by-YouTube sequence on navigation', () => {
+		const player = createPlayer();
+		const ctx = createContext(player);
+		// first video: initPlayer() applies and stamps dataset.defaultQuality
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+		player.calls.length = 0;
+
+		// SPA navigation: YouTube loads the next video and resets actual
+		// quality to auto; the stamped dataset value is left untouched
+		player.actualQuality = 'auto';
+		expect(player.dataset.defaultQuality).toBe('hd720');
+
+		// later re-apply opportunity (timeupdate) after the load settles
+		advanceTime(1500);
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+		expect(player.actualQuality).toBe('hd720');
 	});
 
-	test('does not redundantly reapply when actual quality already matches', () => {
+	test('does not touch setPlaybackQualityRange/setPlaybackQuality when actual quality already matches', () => {
 		const player = createPlayer({actualQuality: 'hd720'});
 		player.dataset.defaultQuality = 'hd720';
-		playerQuality.call(createContext(player), 'hd720');
-		expect(player.calls).toEqual([]);
+		const ctx = createContext(player);
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([]);
+		expect(rangeCalls(player)).toEqual([]);
+	});
+
+	test('does not hammer setPlaybackQuality while getPlaybackQuality lags behind', () => {
+		const player = createPlayer({lag: true});
+		const ctx = createContext(player);
+		// first call applies; reported quality still lags at "auto"
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+		expect(player.getPlaybackQuality()).toBe('auto');
+
+		// immediate re-check (e.g. racing initPlayer + timeupdate) is debounced
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+
+		// once the lag flushes and the debounce window passes, matching
+		// actual quality makes it a no-op in any case
+		player.flushLag();
+		advanceTime(1500);
+		playerQuality.call(ctx, 'hd720');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd720']]);
+		expect(rangeCalls(player)).toEqual([['range', 'hd720']]);
 	});
 
 	test('applies when the desired quality changed', () => {
 		const player = createPlayer({actualQuality: 'hd720'});
 		player.dataset.defaultQuality = 'hd720';
-		playerQuality.call(createContext(player), 'hd1080');
-		expect(player.calls).toContainEqual(['quality', 'hd1080']);
+		const ctx = createContext(player);
+		playerQuality.call(ctx, 'hd1080');
+		expect(qualityCalls(player)).toEqual([['quality', 'hd1080']]);
 	});
 
 	test('falls back to the dataset guard without crashing when getPlaybackQuality is unavailable', () => {
 		const player = createPlayer({withGetPlaybackQuality: false});
 		player.dataset.defaultQuality = 'hd720';
-		expect(() => playerQuality.call(createContext(player), 'hd720')).not.toThrow();
+		const ctx = createContext(player);
+		expect(() => playerQuality.call(ctx, 'hd720')).not.toThrow();
 		expect(player.calls).toEqual([]);
 	});
 
 	test('does nothing when quality is disabled', () => {
 		const player = createPlayer();
-		playerQuality.call(createContext(player), 'disabled');
+		const ctx = createContext(player);
+		playerQuality.call(ctx, 'disabled');
 		expect(player.calls).toEqual([]);
 	});
 

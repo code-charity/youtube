@@ -581,8 +581,16 @@ ImprovedTube.playerQuality = function (quality = this.storage.player_quality) {
   }
 
   let player = this.elements.player;
+	/* Debounce: getPlaybackQuality() can lag behind setPlaybackQuality()
+	   (and returns '' while loading), so back-to-back calls would otherwise
+	   re-apply the same quality repeatedly. Remember the last requested
+	   quality and skip re-applying it within 1s. */
+	const requestedQuality = quality;
+	const recentlyApplied = this._playerQualityLastQuality === requestedQuality
+		&& Date.now() - (this._playerQualityLastAppliedAt || 0) < 1000;
 	if (quality && quality !== 'disabled'
 		&& player && player.getAvailableQualityLevels
+		&& !recentlyApplied
 		&& (!player.dataset.defaultQuality || player.dataset.defaultQuality != quality
 		/* #3644: dataset.defaultQuality can be stamped on navigate-finish, before
 		   YouTube finishes loading the new video and resets quality to auto.
@@ -625,6 +633,8 @@ ImprovedTube.playerQuality = function (quality = this.storage.player_quality) {
 		player.setPlaybackQualityRange(quality);
 		player.setPlaybackQuality(quality);
 		player.dataset.defaultQuality = quality;
+		this._playerQualityLastQuality = requestedQuality;
+		this._playerQualityLastAppliedAt = Date.now();
 	}
 };
 /*------------------------------------------------------------------------------
