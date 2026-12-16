@@ -193,6 +193,38 @@ chrome.storage.onChanged.addListener(function (changes) {
 });
 
 /*--------------------------------------------------------------
+# POPUP PLAYER REFERER
+ menu/popup-player.html hosts youtube.com/embed/ in an iframe, because YouTube refuses many videos ("Error 152-4")
+ when youtube.com itself loads the embed. An extension page sends no Referer, which gives "Error 153"
+ (referrerPolicy on the iframe cannot help: browsers only build a Referer from http(s) pages), and a youtube.com Referer
+ gives 152-4 again, so send our own site as Referer.
+--------------------------------------------------------------*/
+if (chrome.declarativeNetRequest?.updateSessionRules) {
+	chrome.declarativeNetRequest.updateSessionRules({
+		removeRuleIds: [1],
+		addRules: [{
+			id: 1,
+			priority: 1,
+			action: {
+				type: 'modifyHeaders',
+				requestHeaders: [{ header: 'referer', operation: 'set', value: 'https://improvedtube.com/' }]
+			},
+			condition: {
+				// Scope: sub_frame requests to youtube.com/embed/ whose URL carries this marker (menu/popup-player.js adds it).
+				// The marker is NOT a secret and initiatorDomains is left out on purpose: Firefox does not match moz-extension:// pages by
+				// their UUID there (tested, the rule never fired, Error 153), while Chrome does. So any page can opt its own YouTube embeds in
+				// by adding the marker. That is harmless: the only effect is the Referer sent with that embed request. It cannot touch other
+				// users, other URLs or main_frame navigations, and it exposes no extension data.
+				urlFilter: '||www.youtube.com/embed/*improvedtube_popup=1',
+				resourceTypes: ['sub_frame']
+			}
+		}]
+	}).catch(function (error) { console.error('Popup player Referer rule failed', error); });
+} else {
+	console.warn('Popup player: chrome.declarativeNetRequest is missing. Reload the extension so the "declarativeNetRequestWithHostAccess" permission applies.');
+}
+
+/*--------------------------------------------------------------
 # TAB Helper, prune stale connected tabs
 --------------------------------------------------------------*/
 let tabConnected = {},
@@ -362,9 +394,9 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 
 					//append to title?
 					chrome.tabs.onUpdated.addListener(function listener (tabId, changeInfo) {
-						if (tabId === tID && changeInfo.status === 'complete' && !message.title.startsWith("undefined")) {
+						if (tabId === tID && changeInfo.status === 'complete' && message.title && !message.title.startsWith("undefined")) {
 							chrome.tabs.onUpdated.removeListener(listener);
-							chrome.scripting.executeScript({ target: { tabId: tID }, args: [message.title], func: (title) => { document.title = `${title} - ImprovedTube`; } });			//manifest3
+							chrome.scripting.executeScript({ target: { tabId: tID }, args: [message.title], func: (title) => { document.title = `${title} - ImprovedTube`; } }).catch(function (error) { console.warn('Could not set the popup title', error); });			//manifest3
 							// chrome.tabs.executeScript(tID, {code: `document.title = "${message.title} - ImprovedTube";`});  //manifest2
 						}
 					});

@@ -1696,7 +1696,7 @@ ImprovedTube.playerPopupButton = function () {
 					action: 'fixPopup',
 					width: ytPlayer.offsetWidth * 0.75,
 					height: ytPlayer.offsetHeight * 0.75,
-					title: document.title
+					title: hostPage ? '' : document.title
 				});
 			},
 			title: 'Popup'
