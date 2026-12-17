@@ -9,9 +9,10 @@
  * unbound bare ArrowUp/ArrowDown were not intercepted at all.
  *
  * Fix: After shortcutsHandler(event) runs (so configured shortcuts keep
- * priority), intercept unhandled bare ArrowUp/ArrowDown only on video/shorts
- * pages with an active player and call shortcutIncreaseVolume(), which applies
- * shortcuts_volume_step (clamped to 0-100) and syncs storage.
+ * priority), intercept unhandled bare ArrowUp/ArrowDown only on regular video
+ * pages with an active player (leaving Shorts Up/Down navigation intact) and
+ * call shortcutIncreaseVolume(), which applies shortcuts_volume_step (clamped
+ * to 0-100) and syncs storage.
  */
 
 'use strict';
@@ -181,19 +182,24 @@ describe('Issue #4441 — arrow key volume step override', () => {
 		expect(ev.stopPropagation).toHaveBeenCalled();
 	});
 
-	test('works on shorts pages using shorts_player', () => {
+	test('does NOT intercept ArrowUp/ArrowDown on shorts pages (preserves Shorts video navigation)', () => {
 		const shortsPlayer = makePlayer(50);
-		const { keydown } = loadShortcuts({
+		const { improvedTube, keydown } = loadShortcuts({
 			volumeStep: 1,
 			pageType: 'shorts',
 			attachPlayer: false,
 			shortsPlayer,
 		});
-		const ev = syntheticKeydown({ keyCode: 38, code: 'ArrowUp' });
-		keydown(ev);
-		expect(shortsPlayer.setVolume).toHaveBeenCalledWith(51);
-		expect(ev.preventDefault).toHaveBeenCalled();
-		expect(ev.stopPropagation).toHaveBeenCalled();
+		const upEv = syntheticKeydown({ keyCode: 38, code: 'ArrowUp' });
+		const downEv = syntheticKeydown({ keyCode: 40, code: 'ArrowDown' });
+		keydown(upEv);
+		keydown(downEv);
+		expect(improvedTube.shortcutIncreaseVolume).not.toHaveBeenCalled();
+		expect(shortsPlayer.setVolume).not.toHaveBeenCalled();
+		expect(upEv.preventDefault).not.toHaveBeenCalled();
+		expect(upEv.stopPropagation).not.toHaveBeenCalled();
+		expect(downEv.preventDefault).not.toHaveBeenCalled();
+		expect(downEv.stopPropagation).not.toHaveBeenCalled();
 	});
 
 	test.each(['home', 'channel', 'playlist', 'search'])('does NOT intercept ArrowUp/ArrowDown on %s page (preserves page scrolling)', (pageType) => {

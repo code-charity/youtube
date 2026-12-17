@@ -135,12 +135,13 @@ ImprovedTube.shortcutsListeners = {
 		// Issue #4441: YouTube hardcodes a volume step of 5 for its native
 		// ArrowUp/ArrowDown handlers, ignoring the user's shortcuts_volume_step
 		// setting. After our configured shortcuts have had first priority above,
-		// intercept bare (no modifier) arrow keys on player pages that weren't
-		// already handled and apply the user-configured step instead.
+		// intercept bare (no modifier) arrow keys on regular video pages (not
+		// Shorts, where Up/Down navigate between videos) and apply the
+		// user-configured step instead.
 		const pageType = document.documentElement.dataset.pageType;
-		const activePlayer = ImprovedTube.elements && (pageType === 'shorts' ? ImprovedTube.elements.shorts_player : ImprovedTube.elements.player);
+		const activePlayer = ImprovedTube.elements && ImprovedTube.elements.player;
 		if (
-			(pageType === 'video' || pageType === 'shorts') &&
+			pageType === 'video' &&
 			activePlayer &&
 			typeof activePlayer.setVolume === 'function' &&
 			typeof activePlayer.getVolume === 'function' &&
