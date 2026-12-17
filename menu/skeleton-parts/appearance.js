@@ -1178,6 +1178,31 @@ extension.skeleton.main.layers.section.appearance.on.click.sidebar = {
 					value: 'hidden'
 				}],
 			},
+			hide_livechat_author_avatars: {
+				component: "switch",
+				text: 'hide_livechat_author_avatars',
+				tags: 'avatar,chat,hide',
+				on: {
+					click: function () {
+						var keep = document.getElementById('keep-livechat-creator-avatar');
+
+						if (keep) {
+							keep.style.display = satus.storage.get('hide_livechat_author_avatars') === true ? '' : 'none';
+						}
+					}
+				}
+			},
+			keep_livechat_creator_avatar: {
+				component: "switch",
+				text: 'keepCreatorAvatar',
+				id: 'keep-livechat-creator-avatar',
+				tags: 'avatar,chat,creator',
+				on: {
+					render: function () {
+						this.style.display = satus.storage.get('hide_livechat_author_avatars') === true ? '' : 'none';
+					}
+				}
+			},
 			hide_playlist: {
 				component: "switch",
 				text: 'hidePlaylist'
