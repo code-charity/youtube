@@ -37,13 +37,32 @@ describe('Hide author avatars in live chat option (#4542)', () => {
 		});
 	});
 
-	test('keeps the channel owner\'s avatar visible', () => {
-		const rules = sidebarCss.split('\n').filter((line) => line.includes('it-hide-livechat-author-avatars') && line.includes('message-renderer'));
-
-		expect(rules.length).toBeGreaterThan(0);
-		rules.filter((line) => !line.includes('ticker')).forEach((line) => {
-			expect(line).toContain(":not([author-type='owner'])");
+	test('hide avatars on, keep creator avatar off: hides the channel owner\'s avatar too', () => {
+		[
+			'yt-live-chat-text-message-renderer',
+			'yt-live-chat-paid-message-renderer',
+			'yt-live-chat-paid-sticker-renderer',
+			'yt-live-chat-membership-item-renderer'
+		].forEach((renderer) => {
+			expect(sidebarCss).toContain(`html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) ${renderer}[author-type='owner'] #author-photo`);
 		});
+	});
+
+	test('hide avatars on, keep creator avatar on: the owner\'s avatar stays visible', () => {
+		const ownerRules = sidebarCss.split(',').map((s) => s.trim()).filter((s) => s.endsWith("[author-type='owner'] #author-photo") && !s.includes(":not([author-type"));
+
+		expect(ownerRules.length).toBeGreaterThan(0);
+		ownerRules.forEach((rule) => {
+			expect(rule).toContain(":not([it-keep-livechat-creator-avatar='true'])");
+		});
+	});
+
+	test('shows the keep-creator sub option only while the parent switch is on', () => {
+		const start = appearanceMenu.indexOf('keep_livechat_creator_avatar: {');
+		const block = appearanceMenu.slice(start, start + 500);
+
+		expect(start).toBeGreaterThan(appearanceMenu.indexOf('hide_livechat_author_avatars: {'));
+		expect(block).toContain("satus.storage.get('hide_livechat_author_avatars') === true ? '' : 'none'");
 	});
 
 	test('leaves the comments option unchanged', () => {
