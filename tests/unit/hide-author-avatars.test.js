@@ -7,9 +7,23 @@ const commentsCss = fs.readFileSync(
 );
 
 describe('hide author avatars', () => {
-	test('hides commenter and hearted avatars without hiding the video creator avatar', () => {
+	test('hide author avatars on, keep creator avatar off: hides creator, commenter and hearted avatars', () => {
 		expect(commentsCss).toContain("html[it-hide-author-avatars='true'] ytd-comments #author-thumbnail");
 		expect(commentsCss).toContain("html[it-hide-author-avatars='true'] ytd-comments #hearted-thumbnail");
-		expect(commentsCss).not.toContain("html[it-hide-author-avatars='true'] ytd-comments #creator-thumbnail");
+		// The creator rule applies whenever keep-creator-avatar is not 'true'.
+		expect(commentsCss).toContain("html[it-hide-author-avatars='true']:not([it-keep-creator-avatar='true']) ytd-comments #creator-thumbnail");
+	});
+
+	test('hide author avatars on, keep creator avatar on: creator avatar stays visible', () => {
+		// No rule hides #creator-thumbnail without the :not([it-keep-creator-avatar='true']) guard.
+		const creatorSelectors = commentsCss
+			.split(',')
+			.map(selector => selector.trim())
+			.filter(selector => selector.endsWith('#creator-thumbnail') || selector.includes('#creator-thumbnail\n'));
+
+		expect(creatorSelectors.length).toBeGreaterThan(0);
+		creatorSelectors.forEach(selector => {
+			expect(selector).toContain(":not([it-keep-creator-avatar='true'])");
+		});
 	});
 });

@@ -994,7 +994,27 @@ extension.skeleton.main.layers.section.appearance.on.click.comments = {
 			},
 			hide_author_avatars: {
 				component: "switch",
-				text: 'hide_author_avatars'
+				text: 'hide_author_avatars',
+				on: {
+					click: function () {
+						var keep = document.getElementById('keep-creator-avatar');
+
+						if (keep) {
+							keep.style.display = satus.storage.get('hide_author_avatars') === true ? '' : 'none';
+						}
+					}
+				}
+			},
+			keep_creator_avatar: {
+				component: "switch",
+				text: 'keepCreatorAvatar',
+				id: 'keep-creator-avatar',
+				tags: "avatar,creator",
+				on: {
+					render: function () {
+						this.style.display = satus.storage.get('hide_author_avatars') === true ? '' : 'none';
+					}
+				}
 			},
 			hide_comment_images: {
 				component: "switch",
