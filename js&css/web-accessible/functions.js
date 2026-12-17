@@ -504,11 +504,7 @@ ImprovedTube.initPlayer = function () {
 		ImprovedTube.playerHideProgressPreview();
 		ImprovedTube.expandDescription();
 		if (ImprovedTube.storage.player_watched_segments === true) {ImprovedTube.watchedSegments.init();}
-		if (typeof ImprovedTube.scheduleForcedTheaterMode === 'function') {
-			ImprovedTube.scheduleForcedTheaterMode();
-		} else {
-			setTimeout(function () { ImprovedTube.forcedTheaterMode(); }, 150);
-		}
+		ImprovedTube.scheduleForcedTheaterMode();
 		if (location.href.indexOf('/embed/') === -1) { ImprovedTube.miniPlayer(); }
 		if (ImprovedTube.storage.disable_auto_dubbing === true) { ImprovedTube.disableAutoDubbing(); }
 		if (ImprovedTube.storage.hide_auto_dubbed_options === true) { ImprovedTube.observeAutoDubbedMenu(); }
