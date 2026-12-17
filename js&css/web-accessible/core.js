@@ -460,9 +460,9 @@ document.addEventListener('it-message-from-extension', function () {
 					}
 					break
 
-				case 'belowPlayerKeyScene':
+				case 'belowPlayerKeyscene':
 					if (ImprovedTube.storage.below_player_keyscene === false) {
-						document.querySelector('.improvedtube-player-button[data-tooltip="NextKeyScene"]')?.remove();
+						document.querySelector('#it-below-player-keyscene')?.remove();
 					} else if (ImprovedTube.storage.below_player_keyscene === true) {
 						document.querySelectorAll('.improvedtube-player-button').forEach(e => e.remove());
 						ImprovedTube.improvedtubeYoutubeButtonsUnderPlayer();

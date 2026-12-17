@@ -220,6 +220,10 @@ html[it-pathname='/feed/subscriptions'][it-remove-subscriptions-live-streams="tr
 html[it-pathname='/feed/subscriptions'][it-remove-subscriptions-live-streams="true"] yt-lockup-view-model:has(badge-shape.yt-badge-shape--live-now),
 html[it-pathname='/feed/subscriptions'][it-remove-subscriptions-live-streams="true"] yt-lockup-view-model:has(badge-shape.yt-badge-shape--upcoming-event),
 /*--------------------------------------------------------------
+# HIDE COMMUNITY POSTS ON HOME
+--------------------------------------------------------------*/
+html[it-pathname='/'][it-hide-community-posts-home="true"] :is(ytd-rich-item-renderer, ytd-rich-section-renderer):has(ytd-post-renderer, ytd-shared-post-renderer, ytd-backstage-post-thread-renderer),
+/*--------------------------------------------------------------
 # REMOVE PLAYABLES
 --------------------------------------------------------------*/
 html[it-pathname='/'][it-remove-playables="true"] ytd-rich-section-renderer:has(ytd-mini-game-card-view-model) {

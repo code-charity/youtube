@@ -678,6 +678,9 @@
   "hide_livechat_author_avatars": {
     "message": "Hide author avatars in live chat"
   },
+  "keepCreatorAvatar": {
+    "message": "⤷ Keep the creator's avatar visible"
+  },
   "hideCommentImages": {
     "message": "Hide images and GIFs in comments"
   },
@@ -722,6 +725,9 @@
   },
   "hideCommentsCount": {
     "message": "Hide comments count"
+  },
+  "hideCommunityPostsOnHome": {
+    "message": "Hide community posts on Home"
   },
   "hideCountryCode": {
     "message": "Hide country code"
