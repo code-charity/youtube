@@ -522,6 +522,9 @@ var timeUpdateInterval = null;
 var noTimeUpdate = null;
 
 ImprovedTube.playerOnTimeUpdate = function () {
+	// Update on every timeupdate event so the always-visible bar can't get stuck
+	// when the throttled interval below is stopped/restarted (#4477)
+	if (ImprovedTube.storage.always_show_progress_bar === true) { ImprovedTube.showProgressBar(); }
 	if (!timeUpdateInterval) {
 		timeUpdateInterval = setInterval(function () {
 			if (ImprovedTube.video_src !== this.src) {
@@ -540,7 +543,6 @@ ImprovedTube.playerOnTimeUpdate = function () {
 				ImprovedTube.playerPlaybackSpeed();
 			}
 
-			if (ImprovedTube.storage.always_show_progress_bar === true) { ImprovedTube.showProgressBar(); }
 			if (ImprovedTube.storage.player_remaining_duration === true && document.documentElement.dataset.pageType === 'video') { ImprovedTube.playerRemainingDuration(); }
 			ImprovedTube.played_time += .5;
 			//Counting time of the player playing for the analyzer feature. (not equal to video time if playback speed isnt 1.00)
