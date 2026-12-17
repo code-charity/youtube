@@ -720,6 +720,9 @@
   "hideCommentsCount": {
     "message": "Hide comments count"
   },
+  "hideCommunityPostsOnHome": {
+    "message": "Hide community posts on Home"
+  },
   "hideCountryCode": {
     "message": "Hide country code"
   },
