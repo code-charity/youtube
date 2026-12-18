@@ -196,6 +196,63 @@ chrome.storage.onChanged.addListener(function (changes) {
 });
 
 /*--------------------------------------------------------------
+# YOUTUBE MUSIC CLOSE CONFIRMATION
+--------------------------------------------------------------*/
+const musicCloseConfirmationKey = 'disable_music_close_confirmation';
+const musicOrigin = 'https://music.youtube.com/*';
+const musicCloseConfirmationScript = {
+	id: 'music-close-confirmation',
+	matches: [musicOrigin],
+	js: ['js&css/extension/music.youtube.com/close-confirmation.js'],
+	runAt: 'document_start',
+	allFrames: false
+};
+let musicCloseConfirmationUpdate = Promise.resolve();
+
+function updateMusicCloseConfirmation () {
+	// Startup and preference changes can overlap. Check the latest state before each registration.
+	musicCloseConfirmationUpdate = musicCloseConfirmationUpdate.then(async function () {
+		const settings = await chrome.storage.local.get(musicCloseConfirmationKey);
+		if (settings[musicCloseConfirmationKey] !== true) {
+			return;
+		}
+		if (!await chrome.permissions.contains({ origins: [musicOrigin] })) {
+			await chrome.storage.local.set({ [musicCloseConfirmationKey]: false });
+			return;
+		}
+
+		const registrations = await chrome.scripting.getRegisteredContentScripts({ ids: [musicCloseConfirmationScript.id] });
+		if (!registrations.length) {
+			await chrome.scripting.registerContentScripts([musicCloseConfirmationScript]);
+		}
+	}).catch(function (error) {
+		console.error('[ImprovedTube] Could not set up the YouTube Music close prompt option', error);
+	});
+	return musicCloseConfirmationUpdate;
+}
+
+chrome.runtime.onInstalled.addListener(updateMusicCloseConfirmation);
+chrome.runtime.onStartup.addListener(updateMusicCloseConfirmation);
+chrome.storage.onChanged.addListener(function (changes, area) {
+	if (area === 'local' && changes[musicCloseConfirmationKey]?.newValue === true) {
+		return updateMusicCloseConfirmation();
+	}
+});
+// Firefox can close the popup before the permission request callback runs.
+if (chrome.runtime.getURL('').startsWith('moz-extension://')) {
+	chrome.permissions.onAdded.addListener(function ({ origins }) {
+		if (origins?.includes(musicOrigin)) {
+			return chrome.storage.local.set({ [musicCloseConfirmationKey]: true });
+		}
+	});
+}
+chrome.permissions.onRemoved.addListener(function ({ origins }) {
+	if (origins?.includes(musicOrigin)) {
+		return updateMusicCloseConfirmation();
+	}
+});
+
+/*--------------------------------------------------------------
 # TAB Helper, prune stale connected tabs
 --------------------------------------------------------------*/
 let tabConnected = {},
