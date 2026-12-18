@@ -3289,9 +3289,37 @@ ImprovedTube.redirectShortsToWatch = function () {
     }
     const currentPath = window.location.pathname;
     if (currentPath.startsWith('/shorts/')) {
-        const videoId = currentPath.substring('/shorts/'.length);
+        const videoId = currentPath.substring('/shorts/'.length).split('/')[0];
         if (videoId) {
-            const newUrl = `${window.location.origin}/watch?v=${videoId}${window.location.search}`;
+            // YouTube answers /watch?v=... with a redirect back to /shorts/... on
+            // its server for some signed-in accounts (#4560), so redirecting again
+            // would reload the page forever. Remember the last redirect per tab
+            // (sessionStorage) and per video, and let the same Short play instead
+            // if it comes straight back within the guard window. A different
+            // video, or the same one after the window, is still redirected.
+            const redirectKey = 'it-shorts-redirected';
+            const redirectGuardMs = 10000; // how long YouTube may take to bounce /watch back to /shorts
+            const now = Date.now();
+            let guarded = false;
+            try {
+                const store = typeof sessionStorage !== 'undefined' ? sessionStorage : window.sessionStorage;
+                const last = JSON.parse(store.getItem(redirectKey) || 'null');
+                const lastVideoId = last && (last.videoId || last.id);
+                const lastAt = last && (typeof last.at === 'number' ? last.at : last.time);
+                if (lastVideoId === videoId && typeof lastAt === 'number' && now - lastAt < redirectGuardMs) {
+                    guarded = true;
+                } else {
+                    store.setItem(redirectKey, JSON.stringify({ videoId: videoId, at: now }));
+                }
+            } catch (error) {
+                // sessionStorage unavailable; redirect as before
+            }
+            if (guarded) {
+                return;
+            }
+            const search = (window.location.search || '').replace(/^\?/, '');
+            const extraParams = search ? search.split('&').filter(function (param) { return param && param.split('=')[0] !== 'v'; }) : [];
+            const newUrl = `${window.location.origin}/watch?v=${videoId}${extraParams.length ? '&' + extraParams.join('&') : ''}${window.location.hash || ''}`;
             if (window.location.href !== newUrl) {
                 console.log(`ImprovedTube: Redirecting Shorts to Watch: ${window.location.href} -> ${newUrl}`);
                 window.location.replace(newUrl);
