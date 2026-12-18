@@ -60,6 +60,8 @@ extension.events.on('init', function () {
 	bodyReady();
 });
 
+document.documentElement.setAttribute('it-popup-player-url', chrome.runtime.getURL('menu/popup-player.html'));
+
 chrome.runtime.sendMessage({
 	action: 'tab-connected'
 }, function (response) {
