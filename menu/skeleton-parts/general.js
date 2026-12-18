@@ -222,6 +222,18 @@ extension.skeleton.main.layers.section.general = {
 				hide_sponsored_videos_home: {
 					component: 'switch',
 					text: 'hideSponsoredVideosOnHome'
+				},
+				feed_video_max_age: {
+					component: 'select',
+					text: 'feedVideoMaxAge',
+					tags: 'time filter upload date published age old recent recommendations subscriptions',
+					options: [
+						{ text: 'feedVideoAgeShowAll', value: 'all' },
+						{ text: 'feedVideoAgeWeek', value: '7' },
+						{ text: 'feedVideoAgeMonth', value: '30' },
+						{ text: 'feedVideoAgeSixMonths', value: '180' },
+						{ text: 'feedVideoAgeYear', value: '365' }
+					]
 				}
 			},
 			embed: {
