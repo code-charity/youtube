@@ -311,27 +311,36 @@ window.addEventListener('load', () => {  setTimeout(() => { clearInterval(waitFo
 /*------------------------------------------------------------------------------
 SUBTITLES
 ------------------------------------------------------------------------------*/
-ImprovedTube.playerSubtitles = function (attempt = 0) {
-	const player = this.elements.player;
+ImprovedTube.playerSubtitles = function () {
+	const option = this.storage.player_subtitles;
+	if (option !== true && option !== 'enabled' && option !== 'disabled') return;
 
-	if (player) {
-		if (player.isSubtitlesOn && player.toggleSubtitles && player.toggleSubtitlesOn) {
-			switch (this.storage.player_subtitles) {
-				case true:
-				case 'enabled':
-					player.toggleSubtitlesOn();
-					break
+	this.retryPlayerAction(() => {
+		const player = this.elements.player;
+		if (!player || !player.isSubtitlesOn || !player.toggleSubtitles || !player.toggleSubtitlesOn) return false;
 
-				case 'disabled':
-					if (player.isSubtitlesOn()) { player.toggleSubtitles(); }
-					break
-			}
-		} else if (attempt < 10) {
-			setTimeout(() => {
-				ImprovedTube.playerSubtitles(attempt + 1);
-			}, 200 + 30 * attempt);
+		const tracklist = typeof player.getOption === 'function'
+			? player.getOption('captions', 'tracklist', {includeAsr: true})
+			: null;
+
+		if (option === true || option === 'enabled') {
+			player.toggleSubtitlesOn();
+			if (tracklist !== null && !tracklist?.length) return false;
+			return player.isSubtitlesOn() ? true : false;
 		}
-	}
+
+		if (player.isSubtitlesOn()) {
+			player.toggleSubtitles();
+			if (!player.isSubtitlesOn() && (tracklist === null || tracklist?.length)) {
+				return true;
+			}
+			return false;
+		}
+
+		// On SPA navigation isSubtitlesOn() can return false before YouTube
+		// applies captions for the new video; keep checking within retry bounds.
+		return false;
+	});
 };
 /*------------------------------------------------------------------------------
 RETRY PLAYER ACTION
@@ -369,9 +378,12 @@ ImprovedTube.subtitlesLanguage = function () {
 		if (!matchedTrack) return 'stop';
 
 		const subtitlesState = player.isSubtitlesOn();
+		const preference = this.storage.player_subtitles;
+		const shouldDisable = preference === 'disabled' ||
+			(preference !== true && preference !== 'enabled' && !subtitlesState);
 		player.setOption('captions', 'track', matchedTrack);
-		// setOption forces Subtitles ON, restore state from before calling it.
-		if (!subtitlesState) { player.toggleSubtitles(); }
+		// setOption forces Subtitles ON; respect explicit preference or restore prior state.
+		if (shouldDisable && player.isSubtitlesOn()) { player.toggleSubtitles(); }
 		return true;
 	});
 };
@@ -409,14 +421,18 @@ ImprovedTube.subtitlesUserSettings = function () {
 			charEdgeStyle: this.storage.subtitles_character_edge_style,
 			textOpacity: this.storage.subtitles_font_opacity
 		},
-		userSettings = Object.keys(ourSettings).filter(e => ourSettings[e]),
-		player = this.elements.player;
+		userSettings = Object.keys(ourSettings).filter(e => ourSettings[e]);
 
-	if (userSettings.length && player && player.getSubtitlesUserSettings && player.updateSubtitlesUserSettings) {
+	if (!userSettings.length) return;
+
+	this.retryPlayerAction(() => {
+		const player = this.elements.player;
+		if (!player || !player.getSubtitlesUserSettings || !player.updateSubtitlesUserSettings) return false;
+
 		let ytSettings = player.getSubtitlesUserSettings(),
 			setting;
 
-		if (!ytSettings) return; //null SubtitlesUserSettings seem to mean subtitles not available
+		if (!ytSettings) return false; //null SubtitlesUserSettings seem to mean subtitles not available yet
 
 		for (const value of userSettings) {
 			setting = null;
@@ -447,24 +463,36 @@ ImprovedTube.subtitlesUserSettings = function () {
 			}
 		}
 		player.updateSubtitlesUserSettings(ytSettings);
-	}
+		return true;
+	});
 };
 /*------------------------------------------------------------------------------
 SUBTITLES DISABLE SUBTILES FOR LYRICS
 ------------------------------------------------------------------------------*/
 ImprovedTube.subtitlesDisableLyrics = function () {
-	if (this.storage.subtitles_disable_lyrics) {
-		const player = this.elements.player;
+	if (!this.storage.subtitles_disable_lyrics) return;
 
-		if (player && player.isSubtitlesOn && player.isSubtitlesOn() && player.toggleSubtitles) {
-			// Music detection only uses 3 identifiers for Lyrics: lyrics, sing-along, karaoke.
-			// Easier to simply use those here. Can replace with music detection later.
-			const terms = ["sing along", "sing-along", "karaoke", "lyric", "卡拉OK", "卡拉OK", "الكاريوكي", "караоке", "カラオケ", "노래방"];
-			if (terms.some(term => this.videoTitle().toLowerCase().includes(term))) {
-				player.toggleSubtitles();
-			}
+	const terms = ["sing along", "sing-along", "karaoke", "lyric", "卡拉OK", "卡拉OK", "الكاريوكي", "караоке", "カラオケ", "노래방"];
+	this.retryPlayerAction(() => {
+		if (!this.storage.subtitles_disable_lyrics) return 'stop';
+
+		const player = this.elements.player;
+		if (!player || !player.isSubtitlesOn || !player.toggleSubtitles) return false;
+
+		const title = this.videoTitle?.();
+		if (!title) return false;
+
+		// Music detection only uses 3 identifiers for Lyrics: lyrics, sing-along, karaoke.
+		// Easier to simply use those here. Can replace with music detection later.
+		if (!terms.some(term => title.toLowerCase().includes(term))) return false;
+
+		if (player.isSubtitlesOn()) {
+			player.toggleSubtitles();
+			return !player.isSubtitlesOn();
 		}
-	}
+
+		return false;
+	});
 };
 /*------------------------------------------------------------------------------
 UP NEXT AUTOPLAY
@@ -3156,31 +3184,22 @@ ImprovedTube.preferredDubbingLanguage = function () {
 # SELECT DEFAULT DUBBED LANGUAGE
 ------------------------------------------------------------------------------*/
 ImprovedTube.selectDubbedLanguage = function () {
-	const self = this;
 	const selectedLang = this.storage.player_default_dubbed_language;
 	if (!selectedLang || selectedLang === 'disabled') return;
 
-	var tries = 0;
-	var maxTries = 10;
-	var interval = setInterval(function () {
-		tries++;
-		const player = self.elements.player;
-		if (!player || !player.getAvailableAudioTracks) {
-			if (tries >= maxTries) clearInterval(interval);
-			return;
-		}
+	this.retryPlayerAction(() => {
+		const activeLang = this.storage.player_default_dubbed_language;
+		if (!activeLang || activeLang === 'disabled') return 'stop';
+
+		const player = this.elements.player;
+		if (!player || !player.getAvailableAudioTracks) return false;
 
 		const tracks = player.getAvailableAudioTracks();
-		if (!tracks || !tracks.length) {
-			if (tries >= maxTries) clearInterval(interval);
-			return;
-		}
+		if (!tracks || !tracks.length) return false;
 
-		const targetTrack = self.selectPermittedAudioTrack(player, selectedLang);
-		if (targetTrack || tries >= maxTries) {
-			clearInterval(interval);
-		}
-	}, 300);
+		const targetTrack = this.selectPermittedAudioTrack(player, activeLang);
+		return targetTrack ? true : false;
+	}, 10, 300);
 };
 /*------------------------------------------------------------------------------
 # JUMP TO THE NEXT KEY SCENE

@@ -104,4 +104,19 @@ describe('subtitles language', () => {
 
 		expect(attempts).toBe(6);
 	});
+
+	test('respects player_subtitles enabled and disabled preferences', () => {
+		const enabledEnv = createContext([french, english]);
+		enabledEnv.context.ImprovedTube.storage.player_subtitles = 'enabled';
+		enabledEnv.context.ImprovedTube.subtitlesLanguage();
+		expect(enabledEnv.selectedTracks).toEqual([english]);
+		expect(enabledEnv.subtitlesOn()).toBe(true);
+
+		const disabledEnv = createContext([french, english]);
+		disabledEnv.player.toggleSubtitles();
+		disabledEnv.context.ImprovedTube.storage.player_subtitles = 'disabled';
+		disabledEnv.context.ImprovedTube.subtitlesLanguage();
+		expect(disabledEnv.selectedTracks).toEqual([english]);
+		expect(disabledEnv.subtitlesOn()).toBe(false);
+	});
 });
