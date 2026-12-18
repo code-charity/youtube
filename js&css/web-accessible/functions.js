@@ -98,11 +98,16 @@ ImprovedTube.ytElementsHandler = function (node) {
 			this.improvedtubeYoutubeIcon();
 		}
 	} else if (name === 'YTD-VIDEO-PRIMARY-INFO-RENDERER') {
-		this.elements.video_title = node.querySelector('.title.ytd-video-primary-info-renderer');
+		// YouTube still adds this renderer, but hides it when there is a ytd-watch-metadata
+		this.elements.video_title = document.querySelector('ytd-watch-metadata #title') || node.querySelector('.title.ytd-video-primary-info-renderer');
 
 		this.improvedtubeYoutubeIcon();
 		this.improvedtubeYoutubeButtonsUnderPlayer();
 
+	} else if (name === 'YTD-WATCH-METADATA') {
+		this.elements.video_title = node.querySelector('#title');
+
+		this.improvedtubeYoutubeIcon();
 	} else if (name === 'YTD-VIDEO-SECONDARY-INFO-RENDERER') {
 		this.elements.yt_channel_name = node.querySelector('ytd-channel-name');
 		this.elements.yt_channel_link = node.querySelector('ytd-channel-name a');

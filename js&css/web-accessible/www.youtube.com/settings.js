@@ -110,15 +110,20 @@ ImprovedTube.improvedtubeYoutubeIcon = function () {
 	button.style.left = '';
 	button.style.top = '';
 
+	// 'load' can fire before YouTube has rendered its header, so look again if it was missing
+	const headerStart = this.elements.masthead.start || document.querySelector('ytd-masthead #start'),
+		headerEnd = this.elements.masthead.end || document.querySelector('ytd-masthead #end');
+
 	if (option === 'header_left') {
-		if (this.storage.header_position === 'normal' && this.elements.masthead.start) {
-			this.elements.masthead.start.appendChild(button);
+		// header_position is only stored once it was changed
+		if ((this.storage.header_position || 'normal') === 'normal' && headerStart) {
+			headerStart.appendChild(button);
 		} else if (this.elements.app_drawer.start) {
 			this.elements.app_drawer.start.appendChild(button);
 		}
 	} else if (option === 'header_right') {
-		if (this.elements.masthead.end) {
-			this.elements.masthead.end.appendChild(button);
+		if (headerEnd) {
+			headerEnd.appendChild(button);
 		}
 	} else if (option === 'below_player') {
 		if (this.elements.video_title) {
