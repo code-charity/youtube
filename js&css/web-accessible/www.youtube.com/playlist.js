@@ -7,10 +7,10 @@
 ImprovedTube.playlistUpNextAutoplay = function () {
 	if (this.storage.playlist_up_next_autoplay === false) {
 		const playlistData = this.elements.ytd_watch?.playlistData;
+		// currentIndex is 0 on the first video, so check for a number, not a truthy value (#4447)
 		if (this.getParam(location.href, 'list') && playlistData
-			&& playlistData.currentIndex
-			&& playlistData.totalVideos
-			&& playlistData.localCurrentIndex) {
+			&& Number.isInteger(playlistData.currentIndex)
+			&& playlistData.totalVideos > 0) {
 			// Prevent autoplay by telling YouTube we're at the end of the playlist
 			playlistData.currentIndex = playlistData.totalVideos;
 		}
