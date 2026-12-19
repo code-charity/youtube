@@ -3289,9 +3289,23 @@ ImprovedTube.redirectShortsToWatch = function () {
     }
     const currentPath = window.location.pathname;
     if (currentPath.startsWith('/shorts/')) {
-        const videoId = currentPath.substring('/shorts/'.length);
+        const videoId = currentPath.substring('/shorts/'.length).split('/')[0];
         if (videoId) {
-            const newUrl = `${window.location.origin}/watch?v=${videoId}${window.location.search}`;
+            // YouTube may bounce /watch?v= back to /shorts/ (issue #4557).
+            // Remember recent redirect attempts so we don't loop forever.
+            const STORAGE_KEY = 'it-shorts-redirect';
+            const now = Date.now();
+            let last = null;
+            try { last = JSON.parse(sessionStorage.getItem(STORAGE_KEY)); } catch (e) {}
+            if (last && last.id === videoId && now - last.time < 15000) {
+                console.warn(`ImprovedTube: YouTube redirected ${videoId} back to Shorts; skipping redirect to avoid a loop.`);
+                return;
+            }
+            try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ id: videoId, time: now })); } catch (e) {}
+
+            const params = new URLSearchParams(window.location.search);
+            params.set('v', videoId);
+            const newUrl = `${window.location.origin}/watch?${params.toString()}`;
             if (window.location.href !== newUrl) {
                 console.log(`ImprovedTube: Redirecting Shorts to Watch: ${window.location.href} -> ${newUrl}`);
                 window.location.replace(newUrl);
