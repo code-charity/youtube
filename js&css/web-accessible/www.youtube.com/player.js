@@ -469,15 +469,40 @@ ImprovedTube.subtitlesDisableLyrics = function () {
 /*------------------------------------------------------------------------------
 UP NEXT AUTOPLAY
 ------------------------------------------------------------------------------*/
-ImprovedTube.upNextAutoplay = function () {
+ImprovedTube.upNextAutoplay = function (attempt) {
 	var option = this.storage.up_next_autoplay;
+
+	clearTimeout(this.upNextAutoplayTimeout);
+
+	if (!this.upNextAutoplayUserClick) {
+		// a real click that moves the switch away from the setting is the user's choice: stop retrying (#4573)
+		this.upNextAutoplayUserClick = function (event) {
+			var toggle = document.querySelector('.ytp-autonav-toggle-button');
+
+			if (event.isTrusted && toggle && event.target.closest && event.target.closest('.ytp-autonav-toggle, .ytp-autonav-toggle-button-container')
+				&& ImprovedTube.storage.up_next_autoplay === (toggle.getAttribute('aria-checked') === 'true')) {
+				clearTimeout(ImprovedTube.upNextAutoplayTimeout);
+			}
+		};
+
+		document.addEventListener('click', this.upNextAutoplayUserClick, true);
+	}
 
 	if (this.isset(option)) {
 		var toggle = document.querySelector('.ytp-autonav-toggle-button');
 
-		if (toggle) {
-			if (option !== (toggle.getAttribute('aria-checked') === 'true')) {
+		if (!toggle || option !== (toggle.getAttribute('aria-checked') === 'true')) {
+			if (toggle) {
 				toggle.click();
+			}
+
+			// YouTube ignores autonav clicks for a few seconds after load (#4573): re-check and retry
+			attempt = attempt || 0;
+
+			if (attempt < 20) {
+				this.upNextAutoplayTimeout = setTimeout(function () {
+					ImprovedTube.upNextAutoplay(attempt + 1);
+				}, 500);
 			}
 		}
 	}
