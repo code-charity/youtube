@@ -1674,17 +1674,20 @@ satus.components.time = function (component, skeleton) {
 		var hour = i,
 			value = i;
 
-		if (select_skeleton.hour12 === true && i > 12) {
-			hour -= 12;
+		if (select_skeleton.hour12 === true) {
+			hour = i % 12 || 12;
 		}
 
 		if (hour < 10) {
 			hour = '0' + hour;
+		}
+
+		if (value < 10) {
 			value = '0' + value;
 		}
 
 		if (select_skeleton.hour12 === true) {
-			if (i > 12) {
+			if (i >= 12) {
 				hour += ':00 pm';
 			} else {
 				hour += ':00 am';
