@@ -1864,6 +1864,8 @@ satus.components.colorPicker = function (component, skeleton) {
 							window.removeEventListener('mouseup', mouseup);
 						}
 
+						mousemove(event);
+
 						window.addEventListener('mousemove', mousemove);
 						window.addEventListener('mouseup', mouseup);
 					}
