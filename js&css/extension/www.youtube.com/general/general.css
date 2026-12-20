@@ -323,8 +323,10 @@ html[it-pathname='/'][it-youtube-home-page='search'] div[role="listbox"],
 html[it-pathname='/'][it-youtube-home-page='search'] div[role="presentation"] {
 	font-size: calc(12px + 0.2vh + 0.2vw);
 }
-html[it-pathname='/'][it-youtube-home-page='hidecontent'] div #content{
-	display: none! important;
+html[it-pathname='/'][it-youtube-home-page='hidecontent'] div #content,
+html[it-pathname='/'][it-youtube-home-page='hidecontent'] ytd-rich-item-renderer,
+html[it-pathname='/'][it-youtube-home-page='hidecontent'] ytd-rich-section-renderer {
+	display: none !important;
 }
 /*--------------------------------------------------------------
 # COLLAPSE OF SUBSCRIPTION SECTIONS
