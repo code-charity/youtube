@@ -373,6 +373,10 @@ extension.skeleton.main.layers.section.shortcuts = {
 				shortcut_cinema_mode: {
 					component: 'shortcut',
 					text: 'cinemaMode'
+				},
+				shortcut_toggle_fullscreen_clock: {
+					component: 'shortcut',
+					text: 'toggleFullscreenClock'
 				}
 			},
 			section: {

@@ -224,6 +224,35 @@ html[it-hide-video-title-fullScreen='true'] .ytp-title-text > a,
 }
 
 /*--------------------------------------------------------------
+# CLOCK IN FULLSCREEN (#4578)
+--------------------------------------------------------------*/
+#it-fullscreen-clock {
+	position: absolute;
+	top: 20px;
+	right: 24px;
+	z-index: 60;
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, .5);
+	color: #fff;
+	font-size: 20px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+	pointer-events: none;
+	transition: top .25s ease;
+}
+
+/* move below YouTube's top bar while the controls are showing */
+.html5-video-player.ytp-fullscreen:not(.ytp-autohide) #it-fullscreen-clock {
+	top: 72px;
+}
+
+.html5-video-player:not(.ytp-fullscreen) #it-fullscreen-clock,
+#it-fullscreen-clock:empty {
+	display: none;
+}
+
+/*--------------------------------------------------------------
 # SHADOW AROUND PLAYER BAR
 --------------------------------------------------------------*/
 html[it-hide-gradient-bottom='true'] .ytp-gradient-bottom,
