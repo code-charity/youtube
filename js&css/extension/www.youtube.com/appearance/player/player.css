@@ -224,6 +224,28 @@ html[it-hide-video-title-fullScreen='true'] .ytp-title-text > a,
 }
 
 /*--------------------------------------------------------------
+# CLOCK IN FULLSCREEN
+--------------------------------------------------------------*/
+#it-fullscreen-clock {
+	position: absolute !important;
+	top: 20px !important;
+	right: 20px !important;
+	z-index: 9999 !important;
+	background: rgba(0, 0, 0, 0.55) !important;
+	color: #fff !important;
+	border-radius: 4px !important;
+	padding: 6px 10px !important;
+	font-size: 16px !important;
+	line-height: 1.2 !important;
+	pointer-events: none !important;
+	user-select: none !important;
+}
+
+.html5-video-player:not(.ytp-fullscreen) #it-fullscreen-clock {
+	display: none !important;
+}
+
+/*--------------------------------------------------------------
 # SHADOW AROUND PLAYER BAR
 --------------------------------------------------------------*/
 html[it-hide-gradient-bottom='true'] .ytp-gradient-bottom,
