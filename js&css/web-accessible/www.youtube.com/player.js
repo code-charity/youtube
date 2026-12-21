@@ -3391,7 +3391,7 @@ ImprovedTube.fullscreenClock = function () {
 	}
 
 	const update = () => {
-		if (ImprovedTube.storage.fullscreen_clock !== true || ImprovedTube.pageType !== 'video') return;
+		if (ImprovedTube.storage.fullscreen_clock !== true || document.documentElement.dataset.pageType !== 'video') return;
 
 		const player = document.querySelector('.html5-video-player');
 
