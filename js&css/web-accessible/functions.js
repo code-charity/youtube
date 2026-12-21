@@ -378,6 +378,7 @@ ImprovedTube.videoPageUpdate = function () {
 		ImprovedTube.playerPlaybackSpeedButton();
 		ImprovedTube.playerScreenshotButton();
 		ImprovedTube.addYouTubeReturnButton();
+		ImprovedTube.fullscreenClock();
 		ImprovedTube.playerRepeatButton();
 		ImprovedTube.playerRotateButton();
 		ImprovedTube.playerPopupButton();
