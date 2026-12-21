@@ -2470,6 +2470,10 @@ extension.skeleton.main.layers.section.player.on.click = {
 			component: 'switch',
 			text: 'fullscreenReturn',
 		},
+		fullscreen_clock: {
+			component: 'switch',
+			text: 'fullscreenClock',
+		},
 		player_hide_controls_options: {
 			component: "button",
 			text: "hidePlayerControlsBarButtons",

@@ -333,6 +333,10 @@ document.addEventListener('it-message-from-extension', function () {
 					}
 					break
 
+				case 'fullscreenClock':
+					ImprovedTube.fullscreenClock();
+					break
+
 				case 'playerScreenshotButton':
 					if (ImprovedTube.storage.player_screenshot_button === false) {
 						if (ImprovedTube.elements.buttons['it-screenshot-button']) {

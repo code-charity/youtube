@@ -615,6 +615,9 @@
   "fullscreenReturn": {
     "message": "Fullscreen return"
   },
+	"fullscreenClock": {
+		"message": "Show clock in fullscreen"
+	},
   "fullWindow": {
     "message": "Full height"
   },

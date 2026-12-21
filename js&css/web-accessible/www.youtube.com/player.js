@@ -3374,6 +3374,49 @@ ImprovedTube.addYouTubeReturnButton = function () {
 };
 
 /*------------------------------------------------------------------------------
+CLOCK IN FULLSCREEN
+------------------------------------------------------------------------------*/
+ImprovedTube.fullscreenClock = function () {
+	if (this.storage.fullscreen_clock !== true) {
+		if (ImprovedTube.fullscreenClockInterval) {
+			clearInterval(ImprovedTube.fullscreenClockInterval);
+			ImprovedTube.fullscreenClockInterval = null;
+		}
+
+		const clock = document.getElementById('it-fullscreen-clock');
+
+		if (clock) clock.remove();
+
+		return;
+	}
+
+	const update = () => {
+		if (ImprovedTube.storage.fullscreen_clock !== true || document.documentElement.dataset.pageType !== 'video') return;
+
+		const player = document.querySelector('.html5-video-player');
+
+		if (!player) return;
+
+		let clock = document.getElementById('it-fullscreen-clock');
+
+		if (!clock) {
+			clock = document.createElement('div');
+			clock.id = 'it-fullscreen-clock';
+		}
+
+		if (clock.parentNode !== player) player.appendChild(clock);
+
+		clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+	};
+
+	update();
+
+	if (!ImprovedTube.fullscreenClockInterval) {
+		ImprovedTube.fullscreenClockInterval = setInterval(update, 1000);
+	}
+};
+
+/*------------------------------------------------------------------------------
 SHORTS AUTO SCROLL
 ------------------------------------------------------------------------------*/
 ImprovedTube.shortsAutoScroll = function () {
