@@ -8,6 +8,9 @@
 // (chrome.scripting, MAIN world -- the 'inject-main-world' message that
 // background.js already implements for Safari), with the DOM path kept only
 // as a fallback when the scripting injection is unavailable.
+// Engine branch (review on #4449): Chromium-based browsers use the
+// scripting path; Firefox keeps the DOM injection and never messages
+// the background for it.
 
 const fs = require('fs');
 const path = require('path');
@@ -102,6 +105,18 @@ describe('page-world injection (issue #4448)', () => {
 		expect(calls.sendMessage[0].action).toBe('inject-main-world');
 		expect(calls.domInject).toHaveLength(1);
 		expect(calls.domInject[0]).toContain('/js&css/web-accessible/core.js');
+	});
+
+	test('Firefox keeps the existing DOM injection and never uses the scripting path', () => {
+		const {calls} = runInjection({
+			userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0',
+			scriptingResponse: {ok: true}
+		});
+
+		expect(calls.sendMessage).toHaveLength(0);
+		expect(calls.domInject).toHaveLength(1);
+		expect(calls.domInject[0]).toContain('/js&css/web-accessible/core.js');
+		expect(calls.domInject[0]).toContain('/js&css/web-accessible/init.js');
 	});
 
 	test('background.js serves the inject-main-world message with chrome.scripting in the MAIN world', () => {

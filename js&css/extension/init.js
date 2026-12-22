@@ -110,6 +110,12 @@ if ((navigator.userAgent.indexOf('Safari') !== -1
 			finishPageWorldInit();
 		}
 	});
+} else if (navigator.userAgent.indexOf('Firefox') !== -1) {
+	// Firefox: keep the existing DOM injection (extension.inject), as
+	// requested in review on #4449. The page-world files are
+	// web-accessible and load fine as <script> tags here, so Firefox
+	// does not take the background scripting path below.
+	extension.inject(pageWorldFiles.slice(), finishPageWorldInit);
 } else {
 	// Chrome/Chromium: injecting the page-world files as DOM <script> tags
 	// (extension.inject) makes the page load chrome-extension:// URLs, which
