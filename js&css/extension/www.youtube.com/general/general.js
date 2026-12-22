@@ -864,17 +864,118 @@ extension.features.thumbnailsQuality = function (anything) {
 # DISABLE VIDEO PLAYBACK ON HOVER
 --------------------------------------------------------------*/
 extension.features.disableThumbnailPlayback = function (event) {
+	var HOVER_TARGET_SELECTORS = [
+		'#content.ytd-rich-item-renderer',
+		'#contents.ytd-item-section-renderer',
+		'#dismissible.ytd-compact-video-renderer',
+		'yt-lockup-view-model',
+		'yt-thumbnail-view-model',
+		'ytd-rich-grid-media',
+		'ytd-grid-video-renderer',
+		'ytd-video-renderer',
+		'ytd-playlist-video-renderer',
+		'ytm-shorts-lockup-view-model',
+		'ytd-thumbnail',
+		'ytd-video-preview',
+		'#inline-preview-player'
+	].join(', ');
+	var PREVIEW_SELECTORS = '#inline-preview-player, ytd-video-preview, .ytd-video-preview, .ytp-inline-preview';
+	var MAIN_PLAYER_SELECTORS = '#movie_player, #shorts-player';
+
+	function isPreviewVideo (video) {
+		return Boolean(
+			video &&
+			video.nodeName === 'VIDEO' &&
+			typeof video.closest === 'function' &&
+			video.closest(PREVIEW_SELECTORS) &&
+			!video.closest(MAIN_PLAYER_SELECTORS)
+		);
+	}
+
+	function stopPreviewVideo (video) {
+		if (!isPreviewVideo(video)) {
+			return;
+		}
+		video.muted = true;
+		if (typeof video.pause === 'function') {
+			video.pause();
+		}
+	}
+
+	function stopPreviewVideos (root) {
+		if (!root || typeof root.querySelectorAll !== 'function') {
+			return;
+		}
+		var videos = root.querySelectorAll('video');
+		for (var i = 0; i < videos.length; i++) {
+			stopPreviewVideo(videos[i]);
+		}
+	}
+
 	if (event instanceof Event) {
-		if (event.composedPath().some(elem => (elem.matches != null && elem.matches(
-			'#content.ytd-rich-item-renderer, #contents.ytd-item-section-renderer, #dismissible.ytd-compact-video-renderer'
-		)))) {
+		if (event.type === 'play' || event.type === 'playing') {
+			if (isPreviewVideo(event.target)) {
+				stopPreviewVideo(event.target);
+				event.stopImmediatePropagation();
+			}
+			return;
+		}
+
+		var path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+		if (path.some(function (elem) {
+			return elem && typeof elem.matches === 'function' && elem.matches(HOVER_TARGET_SELECTORS);
+		})) {
 			event.stopImmediatePropagation();
 		}
 	} else {
+		var handler = extension.features.disableThumbnailPlayback;
+
+		window.removeEventListener('mouseenter', handler, true);
+		window.removeEventListener('pointerenter', handler, true);
+		window.removeEventListener('pointerover', handler, true);
+		document.removeEventListener('play', handler, true);
+		document.removeEventListener('playing', handler, true);
+
 		if (extension.storage.get('disable_thumbnail_playback') === true) {
-			window.addEventListener('mouseenter', this.disableThumbnailPlayback, true);
-		} else {
-			window.removeEventListener('mouseenter', this.disableThumbnailPlayback, true);
+			window.addEventListener('mouseenter', handler, true);
+			window.addEventListener('pointerenter', handler, true);
+			window.addEventListener('pointerover', handler, true);
+			document.addEventListener('play', handler, true);
+			document.addEventListener('playing', handler, true);
+
+			stopPreviewVideos(document);
+
+			if (!handler.observer) {
+				handler.observer = new MutationObserver(function (mutationList) {
+					for (var i = 0, l = mutationList.length; i < l; i++) {
+						var mutation = mutationList[i];
+
+						for (var j = 0, k = mutation.addedNodes.length; j < k; j++) {
+							var node = mutation.addedNodes[j];
+							if (node && node.nodeType === 1) {
+								if (node.nodeName === 'VIDEO') {
+									stopPreviewVideo(node);
+								}
+								stopPreviewVideos(node);
+							}
+						}
+
+						if (mutation.type === 'attributes' && mutation.target && mutation.target.nodeName === 'VIDEO') {
+							stopPreviewVideo(mutation.target);
+						}
+					}
+				});
+
+				handler.observer.observe(document.documentElement, {
+					childList: true,
+					subtree: true,
+					attributes: true,
+					attributeFilter: ['src']
+				});
+			}
+		} else if (handler.observer) {
+			handler.observer.disconnect();
+			handler.observer = null;
 		}
 	}
 };
