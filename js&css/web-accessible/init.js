@@ -199,6 +199,7 @@ ImprovedTube.init = function () {
 	this.shortcutsInit();
 	this.onkeydown();
 	this.onmousedown();
+	this.onnavigatestart();
 	this.youtubeLanguage();
 	this.myColors();
 	this.YouTubeExperiments();
