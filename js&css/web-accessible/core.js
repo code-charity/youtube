@@ -58,6 +58,7 @@ var ImprovedTube = {
 	played_before_blur: false,
 	played_time: 0,
 	user_interacted: false,
+	manualAudioTrackOverride: false,
 	input: {
 		listening: {},
 		listeners: {},
@@ -562,6 +563,12 @@ document.addEventListener('it-message-from-extension', function () {
 				case 'playlistBulkDeleteByProgress':
 					if (typeof ImprovedTube.playlistBulkDeleteByProgress === 'function') {
 						ImprovedTube.playlistBulkDeleteByProgress();
+					}
+					break
+				case 'keepOriginalAudioTrack':
+					if (ImprovedTube.storage.keep_original_audio_track === true) {
+						ImprovedTube.manualAudioTrackOverride = false;
+						ImprovedTube.keepOriginalAudioTrack();
 					}
 					break
 				case 'disableAutoDubbing':

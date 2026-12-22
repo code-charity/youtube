@@ -475,6 +475,7 @@ ImprovedTube.initPlayer = function () {
 	if (ImprovedTube.elements.player && ImprovedTube.video_url !== location.href) {
 		ImprovedTube.video_url = location.href;
 		ImprovedTube.user_interacted = false;
+		ImprovedTube.manualAudioTrackOverride = false;
 		ImprovedTube.played_before_blur = false;
 
 		delete ImprovedTube.elements.player.dataset.defaultQuality;
@@ -506,6 +507,7 @@ ImprovedTube.initPlayer = function () {
 		if (ImprovedTube.storage.player_watched_segments === true) {ImprovedTube.watchedSegments.init();}
 		ImprovedTube.scheduleForcedTheaterMode();
 		if (location.href.indexOf('/embed/') === -1) { ImprovedTube.miniPlayer(); }
+		if (ImprovedTube.storage.keep_original_audio_track === true) { ImprovedTube.keepOriginalAudioTrack(); }
 		if (ImprovedTube.storage.disable_auto_dubbing === true) { ImprovedTube.disableAutoDubbing(); }
 		if (ImprovedTube.storage.hide_auto_dubbed_options === true) { ImprovedTube.observeAutoDubbedMenu(); }
 		if (ImprovedTube.storage.preferred_dubbing_language) { ImprovedTube.preferredDubbingLanguage(); }
