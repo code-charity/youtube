@@ -165,6 +165,10 @@ extension.skeleton.main.layers.section.general = {
 					collapse_of_subscription_sections: {
 						component: 'switch',
 						text: 'collapseOfSubscriptionSections'
+					},
+					hide_subscription_dot: {
+						component: 'switch',
+						text: 'hideSubscriptionDot'
 					}
 				},
 				ads: {
