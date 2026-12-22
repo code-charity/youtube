@@ -167,6 +167,17 @@ html[it-hide-thumbnail-dots='true'] ytd-compact-video-renderer button-view-model
 	display: none !important;
 }
 
+/*--------------------------------------------------------------
+# DISABLE VIDEO PLAYBACK ON HOVER
+--------------------------------------------------------------*/
+html[it-disable-thumbnail-playback='true'] ytd-video-preview,
+html[it-disable-thumbnail-playback='true'] #video-preview,
+html[it-disable-thumbnail-playback='true'] #inline-preview-player,
+html[it-disable-thumbnail-playback='true'] .ytp-inline-preview {
+	display: none !important;
+	pointer-events: none !important;
+}
+
 /*-------------------------------------------------------------
 # HIDE SPONSORED VIDEOS ON HOME PAGE
 --------------------------------------------------------------*/
