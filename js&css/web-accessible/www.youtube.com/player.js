@@ -1100,10 +1100,8 @@ ImprovedTube.downloadTranscript = function (svg, button) {
 	});
 };
 
-ImprovedTube.renderSubtitle = function (ctx, captionElements) {
-	if (ctx && captionElements) {
-		captionElements.forEach(function (captionElement, index) {
-			var captionText = captionElement.textContent.trim();
+ captionElements.forEach(function (captionElement, index) {
+			var capImprovedTube.enderSubtitle = functiontionText = captionElement.textContent.trim();
 			var captionStyles = window.getComputedStyle(captionElement);
 
 			ctx.fillStyle = captionStyles.color;
@@ -1161,7 +1159,9 @@ ImprovedTube.playerVideoFiltersButton = function () {
 
 		const preset = this.storage.video_filters_preset || 'normal';
 		let b = 100, c = 100, s = 100, h = 0, sh = 0, g = 1;
-
+(ctx, captionElements) {
+	if (ctx && captionElements) {
+		ca
 		if (preset === 'vivid') {
 			b = 105; c = 115; s = 140; h = 0; sh = 1; g = 1;
 		} else if (preset === 'cinema') {
