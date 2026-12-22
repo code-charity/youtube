@@ -192,6 +192,31 @@ describe('dubbing policy', () => {
 		expect(context.ImprovedTube.enforceAutoDubbingPolicy).toBeUndefined();
 	});
 
+	test('retries preferred-language selection until audio tracks are available after SPA navigation (#4308)', () => {
+		const original = audioTrack({id: 'en', languageCode: 'en', name: 'English', isDefault: true});
+		const humanRussian = audioTrack({id: 'ru.1', languageCode: 'ru', name: 'Russian'});
+		const {context, player, selectedTrack} = createContext([original, humanRussian]);
+		const getAvailableAudioTracks = player.getAvailableAudioTracks;
+		const pendingRetries = [];
+		context.setTimeout = callback => {
+			pendingRetries.push(callback);
+			return 1;
+		};
+		context.ImprovedTube.storage.disable_auto_dubbing = false;
+		context.ImprovedTube.storage.preferred_dubbing_language = 'ru';
+		delete player.getAvailableAudioTracks;
+
+		context.ImprovedTube.preferredDubbingLanguage();
+		expect(selectedTrack()).toBe(original);
+		expect(pendingRetries).toHaveLength(1);
+
+		player.getAvailableAudioTracks = getAvailableAudioTracks;
+		pendingRetries.shift()();
+
+		expect(selectedTrack()).toBe(humanRussian);
+		expect(pendingRetries).toHaveLength(0);
+	});
+
 	test('installs the guard once the player exposes audio tracks after SPA navigation (#4407)', () => {
 		const original = audioTrack({id: 'en', languageCode: 'en', name: 'English', isDefault: true});
 		const autoRussian = audioTrack({id: 'ru.2', languageCode: 'ru', name: 'Russian', isAutoDubbed: true});
