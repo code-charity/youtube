@@ -1800,8 +1800,11 @@ ImprovedTube.miniPlayer_scroll = function () {
 
 		ImprovedTube.mini_player__setSize(ImprovedTube.mini_player__width, ImprovedTube.mini_player__height, true, true);
 
-		// Re-apply disableAutoDubbing when entering mini player mode
+		// Re-apply keepOriginalAudioTrack and disableAutoDubbing when entering mini player mode
 		// (YouTube may reset audio track when switching to mini player)
+		if (ImprovedTube.storage.keep_original_audio_track === true) {
+			ImprovedTube.keepOriginalAudioTrack();
+		}
 		if (ImprovedTube.storage.disable_auto_dubbing === true) {
 			ImprovedTube.disableAutoDubbing();
 		}
@@ -1822,8 +1825,11 @@ ImprovedTube.miniPlayer_scroll = function () {
 
 		window.dispatchEvent(new Event('resize'));
 
-		// Re-apply disableAutoDubbing when exiting mini player mode
+		// Re-apply keepOriginalAudioTrack and disableAutoDubbing when exiting mini player mode
 		// (YouTube may reset audio track when switching back to normal player)
+		if (ImprovedTube.storage.keep_original_audio_track === true) {
+			ImprovedTube.keepOriginalAudioTrack();
+		}
 		if (ImprovedTube.storage.disable_auto_dubbing === true) {
 			ImprovedTube.disableAutoDubbing();
 		}
@@ -2464,16 +2470,45 @@ ImprovedTube.audioTrackMatchesLanguage = function (track, language) {
 ImprovedTube.findOriginalAudioTrack = function (audioTracks) {
 	if (!audioTracks?.length) return null;
 
-	const originalWords = ['original', 'originale', 'originalny', 'originalaudio', 'origineel', 'orijinal', 'оригинал', 'оригинальная'];
+	const originalWords = [
+		'original', 'originale', 'originalny', 'oryginalny', 'oryginał',
+		'originalaudio', 'origineel', 'orijinal', 'originalton', 'originalversion',
+		'оригинал', 'оригинальная', 'оригинальный', 'оригінал', 'оригінальний',
+		'оригінальна', 'オリジナル', '원본', '原声', '原始', '原版', 'मूल', 'أصلي'
+	];
 	const isNamedOriginal = track => {
-		const name = this.normalizeAudioTrackText(this.getAudioTrackInfo(track).name);
-		return originalWords.some(word => name.includes(word));
+		const info = this.getAudioTrackInfo(track);
+		const names = [
+			info.name, info.displayName, info.languageName,
+			track?.name, track?.displayName, track?.languageName,
+			track?.audioTrack?.name, track?.audioTrack?.displayName,
+			track?.audioTrackData?.name, track?.audioTrackData?.displayName
+		]
+			.map(this.normalizeAudioTrackText)
+			.filter(Boolean);
+		return names.some(name => originalWords.some(word => name.includes(word)));
 	};
-	const hasAsrCaption = track => Array.isArray(track?.captionTracks) && track.captionTracks.some(caption => caption.kind === 'asr');
-	const isDefault = track => this.getAudioTrackInfo(track).isDefault === true || track?.isDefault === true;
+	const hasAsrCaption = track => {
+		const captions = track?.captionTracks || this.getAudioTrackInfo(track)?.captionTracks || track?.audioTrack?.captionTracks;
+		return Array.isArray(captions) && captions.some(caption => caption.kind === 'asr' || caption.isDefault === true);
+	};
+	const isDefault = track => this.getAudioTrackInfo(track).isDefault === true ||
+		track?.isDefault === true ||
+		track?.audioTrack?.isDefault === true ||
+		track?.audioTrackData?.isDefault === true;
+	const isOriginalFlag = track => track?.isOriginal === true ||
+		this.getAudioTrackInfo(track).isOriginal === true ||
+		track?.audioTrack?.isOriginal === true ||
+		track?.audioTrackData?.isOriginal === true;
 
-	return audioTracks.find(track => track?.isOriginal === true || this.getAudioTrackInfo(track).isOriginal === true) ||
-		audioTracks.find(isNamedOriginal) || audioTracks.find(hasAsrCaption) || audioTracks.find(isDefault) || audioTracks[0];
+	const nonAutoTracks = audioTracks.filter(track => !this.audioTrackIsAutoDubbed(track));
+	const candidates = nonAutoTracks.length ? nonAutoTracks : audioTracks;
+
+	return candidates.find(isOriginalFlag) ||
+		candidates.find(isNamedOriginal) ||
+		candidates.find(hasAsrCaption) ||
+		candidates.find(isDefault) ||
+		candidates[0];
 };
 
 ImprovedTube.getPreferredAudioLanguage = function () {
@@ -2498,13 +2533,20 @@ ImprovedTube.selectPermittedAudioTrack = function (player, preferredLanguage) {
 	const tracks = player?.getAvailableAudioTracks?.();
 	if (!tracks?.length) return null;
 
+	const keepOriginal = this.storage.keep_original_audio_track === true;
 	const blockAutoDubbing = this.storage.disable_auto_dubbing === true;
-	const permittedTracks = blockAutoDubbing ? tracks.filter(track => !this.audioTrackIsAutoDubbed(track)) : tracks;
-	const requestedLanguage = preferredLanguage || this.getPreferredAudioLanguage();
-	let targetTrack = requestedLanguage ? permittedTracks.find(track => this.audioTrackMatchesLanguage(track, requestedLanguage)) : null;
+	const permittedTracks = (blockAutoDubbing || keepOriginal) ? tracks.filter(track => !this.audioTrackIsAutoDubbed(track)) : tracks;
 
-	if (!targetTrack && blockAutoDubbing) {
+	let targetTrack = null;
+	if (keepOriginal && !preferredLanguage) {
 		targetTrack = this.findOriginalAudioTrack(permittedTracks) || this.findOriginalAudioTrack(tracks);
+	} else {
+		const requestedLanguage = preferredLanguage || this.getPreferredAudioLanguage();
+		targetTrack = requestedLanguage ? permittedTracks.find(track => this.audioTrackMatchesLanguage(track, requestedLanguage)) : null;
+
+		if (!targetTrack && (blockAutoDubbing || keepOriginal)) {
+			targetTrack = this.findOriginalAudioTrack(permittedTracks) || this.findOriginalAudioTrack(tracks);
+		}
 	}
 
 	const currentTrack = player.getAudioTrack?.();
@@ -3181,6 +3223,96 @@ ImprovedTube.selectDubbedLanguage = function () {
 			clearInterval(interval);
 		}
 	}, 300);
+};
+/*------------------------------------------------------------------------------
+# KEEP ORIGINAL AUDIO TRACK
+------------------------------------------------------------------------------*/
+ImprovedTube.keepOriginalAudioTrack = function () {
+	if (this.storage.keep_original_audio_track !== true) return;
+
+	ImprovedTube.initManualAudioTrackOverrideListener();
+
+	const getPlayer = () => {
+		return (document.documentElement?.dataset?.pageType === 'shorts' && this.elements.shorts_player)
+			? this.elements.shorts_player
+			: (this.elements.player || document.querySelector?.('#movie_player, #shorts-player'));
+	};
+
+	const action = () => {
+		if (this.storage.keep_original_audio_track !== true) return 'stop';
+		const player = getPlayer();
+		if (!player?.getAvailableAudioTracks) return false;
+
+		const tracks = player.getAvailableAudioTracks();
+		if (!tracks?.length) return false;
+
+		if (!this.manualAudioTrackOverride) {
+			this.selectPermittedAudioTrack(player);
+		}
+
+		const video = player.querySelector?.('video') || this.elements.video;
+		if (video && !video._itKeepOriginalAttached) {
+			video._itKeepOriginalAttached = true;
+			video.addEventListener?.('loadedmetadata', function () {
+				if (ImprovedTube.storage.keep_original_audio_track === true && !ImprovedTube.manualAudioTrackOverride) {
+					setTimeout(function () {
+						const curPlayer = getPlayer();
+						if (curPlayer?.getAvailableAudioTracks) {
+							ImprovedTube.selectPermittedAudioTrack(curPlayer);
+						}
+					}, 0);
+				}
+			});
+		}
+
+		return true;
+	};
+
+	if (typeof this.retryPlayerAction === 'function') {
+		this.retryPlayerAction(action);
+	} else {
+		action();
+	}
+};
+
+ImprovedTube.initManualAudioTrackOverrideListener = function () {
+	if (this._manualAudioOverrideListenerAttached) return;
+	if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
+
+	this._manualAudioOverrideListenerAttached = true;
+
+	document.addEventListener('click', function (event) {
+		const item = event.target?.closest?.('.ytp-menuitem');
+		if (!item || item.classList?.contains?.('ytp-menuitem-section-header')) return;
+
+		// Игнорируем клики вне меню настроек (и проверяем, что это именно панель аудиодорожек, а не субтитры)
+		const panel = item.closest?.('.ytp-panel');
+		const panelTitle = ImprovedTube.normalizeAudioTrackText(
+			panel?.querySelector?.('.ytp-panel-title')?.textContent
+		);
+		if (panelTitle && !/audio|аудио|звук|ton|son|audio/i.test(panelTitle)) return;
+
+		const player = (document.documentElement?.dataset?.pageType === 'shorts' && ImprovedTube.elements.shorts_player)
+			? ImprovedTube.elements.shorts_player
+			: (ImprovedTube.elements.player || document.querySelector?.('#movie_player, #shorts-player'));
+		const tracks = player?.getAvailableAudioTracks?.();
+		if (!tracks?.length) return;
+
+		const itemText = ImprovedTube.normalizeAudioTrackText(item.textContent);
+		if (!itemText) return;
+
+		const isAudioTrackItem = tracks.some(track => {
+			const info = ImprovedTube.getAudioTrackInfo(track);
+			const names = [info.name, info.displayName, info.languageName, track?.name, track?.displayName, track?.languageName]
+				.map(ImprovedTube.normalizeAudioTrackText)
+				.filter(Boolean);
+			return names.some(name => itemText === name || itemText.includes(name));
+		});
+
+		if (isAudioTrackItem) {
+			ImprovedTube.manualAudioTrackOverride = true;
+		}
+	}, true);
 };
 /*------------------------------------------------------------------------------
 # JUMP TO THE NEXT KEY SCENE

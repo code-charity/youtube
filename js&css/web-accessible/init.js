@@ -258,6 +258,10 @@ document.addEventListener('yt-navigate-finish', function () {
 	ImprovedTube.commentsSidebar();
 	ImprovedTube.categoryRefreshButton();
 	ImprovedTube.playerAutoContinueWatching();
+	ImprovedTube.manualAudioTrackOverride = false;
+	if (ImprovedTube.storage.keep_original_audio_track === true) {
+		ImprovedTube.keepOriginalAudioTrack();
+	}
 	try { if (ImprovedTube.lastWatchedOverlay) ImprovedTube.lastWatchedOverlay(); } catch (e) { console.error('[LWO] nav-finish error', e); }
 
 	// Cleanup playlist handlers when navigating away from playlist pages

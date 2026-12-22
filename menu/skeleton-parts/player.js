@@ -1357,6 +1357,11 @@ extension.skeleton.main.layers.section.player.on.click = {
 				}
 			}
 		},
+		keep_original_audio_track: {
+			component: 'switch',
+			text: 'keepOriginalAudioTrack',
+			tags: 'audio track original language dubbing'
+		},
 		disable_auto_dubbing: {
 			component: 'switch',
 			text: 'disableAutoDubbing'

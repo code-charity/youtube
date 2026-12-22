@@ -681,6 +681,9 @@
   "keepCreatorAvatar": {
     "message": "⤷ Keep the creator's avatar visible"
   },
+  "keepOriginalAudioTrack": {
+    "message": "Keep original audio track"
+  },
   "hideCommentImages": {
     "message": "Hide images and GIFs in comments"
   },
