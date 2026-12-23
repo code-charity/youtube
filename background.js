@@ -257,7 +257,7 @@ chrome.windows.onFocusChanged.addListener(function (wId) {
 	});
 });
 /*--------------------------------------------------------------
-# EXTENSION API SCRIPT INJECTION (for Safari)
+# EXTENSION API SCRIPT INJECTION (for Chromium-based browsers)
 --------------------------------------------------------------*/
 async function injectFilesInMainWorld(tabId, frameId, files) {
 	if (!chrome.scripting?.insertCSS || !chrome.scripting?.executeScript) {
@@ -334,7 +334,7 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 					sendResponse({ ok: true });
 				})
 				.catch(function (error) {
-					const message = error?.message || 'Safari main-world injection failed';
+					const message = error?.message || 'Main-world injection failed';
 					console.error(message, error);
 					sendResponse({
 						ok: false,
