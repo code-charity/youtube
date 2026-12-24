@@ -13,6 +13,18 @@
 /*--------------------------------------------------------------
 # SIDEBAR AUTO SIZING
 --------------------------------------------------------------*/
+html:is([it-hide-sidebar='true'], [it-related-videos='hidden']):not([it-transcript='true']) ytd-watch-flexy[is-two-columns_] #columns > #secondary:not(:has(
+	#playlist:not([hidden]):not(html[it-hide-playlist='true'] *),
+	ytd-live-chat-frame:not([hidden]):not(html[it-livechat='hidden'] *),
+	#comments,
+	[visibility='ENGAGEMENT_PANEL_VISIBILITY_EXPANDED'],
+	#inline-panels:not([hidden]) > *,
+	#persistent-panel-container > *,
+	#donation-shelf > :not(html[it-hide-sidebar='true'] *)
+)) {
+	display: none !important;
+}
+
 html[it-hide-sidebar='true'] ytd-watch-flexy[flexy] #secondary.ytd-watch-flexy {
 	width: auto !important;
 	min-width: unset !important;
@@ -227,6 +239,25 @@ html[it-livechat='collapsed'] #chat-container[it-activated]::before {
 	background-color: #272727 !important;
 	border-radius: 8px !important;
 	cursor: pointer;
+}
+
+/* #4542 - Hide author avatars in live chat. The content script also runs in the
+   live chat iframe, so these rules apply inside it. The channel owner's avatar
+   is hidden too, unless "keep the creator's avatar visible" is on. */
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-text-message-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-paid-message-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-paid-sticker-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-membership-item-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-item-list-renderer:not([author-type='owner']) #author-photo,
+html[it-hide-livechat-author-avatars='true'] yt-live-chat-ticker-paid-message-item-renderer #author-photo,
+html[it-hide-livechat-author-avatars='true'] ytd-sponsorships-live-chat-gift-purchase-announcement-renderer #author-photo,
+html[it-hide-livechat-author-avatars='true'] ytd-sponsorships-live-chat-gift-redemption-announcement-renderer #author-photo,
+html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) yt-live-chat-text-message-renderer[author-type='owner'] #author-photo,
+html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) yt-live-chat-paid-message-renderer[author-type='owner'] #author-photo,
+html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) yt-live-chat-paid-sticker-renderer[author-type='owner'] #author-photo,
+html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) yt-live-chat-membership-item-renderer[author-type='owner'] #author-photo,
+html[it-hide-livechat-author-avatars='true']:not([it-keep-livechat-creator-avatar='true']) yt-live-chat-item-list-renderer[author-type='owner'] #author-photo {
+	display: none !important;
 }
 
 

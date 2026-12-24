@@ -18,7 +18,7 @@ html[it-comments='hidden'] ytd-comments ytd-item-section-renderer#sections #cont
 html[it-hide-comment-images='true'] ytw-comment-image-attachment-view-model,
 /*AVATARS-*/
 html[it-hide-author-avatars='true'] ytd-comments #author-thumbnail,
-html[it-hide-author-avatars='true'] ytd-comments #creator-thumbnail,
+html[it-hide-author-avatars='true']:not([it-keep-creator-avatar='true']) ytd-comments #creator-thumbnail,
 html[it-hide-author-avatars='true'] ytd-comments #hearted-thumbnail
 {display: none !important;}
 
