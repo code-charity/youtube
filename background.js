@@ -257,7 +257,7 @@ chrome.windows.onFocusChanged.addListener(function (wId) {
 	});
 });
 /*--------------------------------------------------------------
-# EXTENSION API SCRIPT INJECTION (for Chromium-based browsers)
+# EXTENSION API SCRIPT INJECTION
 --------------------------------------------------------------*/
 async function injectFilesInMainWorld(tabId, frameId, files) {
 	if (!chrome.scripting?.insertCSS || !chrome.scripting?.executeScript) {
