@@ -265,7 +265,8 @@ ImprovedTube.playerRemainingDuration = function () {
 	const liveBadge = document.querySelector('button.ytp-live-badge.ytp-button.ytp-live-badge-is-livehead');
 	if (liveBadge) return;
 
-	const durationEl = document.querySelector('.ytp-time-duration');
+	// Starting a queue opens the miniplayer, which adds its own (hidden on the watch page) duration before the control bar's.
+	const durationEl = Array.from(document.querySelectorAll('.ytp-time-duration')).find(element => !element.closest('.ytp-miniplayer-ui'));
 	if (!durationEl) return;
 
 	const player = ImprovedTube.elements.player;
