@@ -698,6 +698,16 @@ ImprovedTube.shortcutCinemaMode = function () {
 	ImprovedTube.cinemaModeSetVisible(ImprovedTube.cinemaModeActive);
 }
 /*------------------------------------------------------------------------------
+4.7.31.1 TOGGLE FULLSCREEN CLOCK (#4578)
+------------------------------------------------------------------------------*/
+ImprovedTube.shortcutToggleFullscreenClock = function () {
+	if (typeof ImprovedTube.fullscreenClockVisible !== 'boolean') {
+		ImprovedTube.fullscreenClockVisible = ImprovedTube.storage.player_fullscreen_clock === true;
+	}
+	ImprovedTube.fullscreenClockVisible = !ImprovedTube.fullscreenClockVisible;
+	ImprovedTube.fullscreenClockRender();
+};
+/*------------------------------------------------------------------------------
 4.7.32 REFRESH CATEGORIES
 ------------------------------------------------------------------------------*/
 ImprovedTube.shortcutRefreshCategories = function () {

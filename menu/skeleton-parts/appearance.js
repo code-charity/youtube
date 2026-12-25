@@ -425,6 +425,12 @@ extension.skeleton.main.layers.section.appearance.on.click.player = {
 					text: "durationWithSpeed",
 					value: false
 				},
+				player_fullscreen_clock: {
+					component: "switch",
+					text: "fullscreenClock",
+					value: false,
+					tags: "time,clock"
+				},
 				player_hd_thumbnail: {
 					component: "switch",
 					text: "hdThumbnail",

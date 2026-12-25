@@ -612,6 +612,9 @@
   "playlistQuality": {
     "message": "Playlist quality"
   },
+  "fullscreenClock": {
+    "message": "Show the time in fullscreen"
+  },
   "fullscreenReturn": {
     "message": "Fullscreen return"
   },
@@ -1592,6 +1595,9 @@
   },
   "toggleCards": {
     "message": "Toggle cards"
+  },
+  "toggleFullscreenClock": {
+    "message": "Toggle the clock in fullscreen"
   },
   "toggleControls": {
     "message": "Toggle player controls Hiding"

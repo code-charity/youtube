@@ -289,6 +289,52 @@ ImprovedTube.playerRemainingDuration = function () {
 	}
 	remainingEl.textContent = '  (-' + rTime + ')';
 };
+/*------------------------------------------------------------------------------
+ FULLSCREEN CLOCK (#4578)
+------------------------------------------------------------------------------*/
+ImprovedTube.fullscreenClockFormat = function (date) {
+	return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+};
+
+ImprovedTube.fullscreenClockRemove = function () {
+	clearInterval(ImprovedTube.fullscreenClockInterval);
+	ImprovedTube.fullscreenClockInterval = null;
+	document.getElementById('it-fullscreen-clock')?.remove();
+};
+
+ImprovedTube.fullscreenClockTick = function () {
+	const player = ImprovedTube.elements.player || document.getElementById('movie_player');
+	if (!player) return;
+
+	let clock = document.getElementById('it-fullscreen-clock');
+	// YouTube can rebuild the player, so re-attach when our node got detached
+	if (!clock || !player.contains(clock)) {
+		clock?.remove();
+		clock = document.createElement('div');
+		clock.id = 'it-fullscreen-clock';
+		clock.setAttribute('aria-hidden', 'true');
+		player.appendChild(clock);
+	}
+	// player.css keeps it hidden outside fullscreen; text only changes once a minute
+	const time = ImprovedTube.fullscreenClockFormat(new Date());
+	if (clock.textContent !== time) clock.textContent = time;
+};
+
+ImprovedTube.fullscreenClockRender = function () {
+	if (ImprovedTube.fullscreenClockVisible !== true) {
+		ImprovedTube.fullscreenClockRemove();
+		return;
+	}
+	ImprovedTube.fullscreenClockTick();
+	if (!ImprovedTube.fullscreenClockInterval) {
+		ImprovedTube.fullscreenClockInterval = setInterval(ImprovedTube.fullscreenClockTick, 1000);
+	}
+};
+
+ImprovedTube.playerFullscreenClock = function () {
+	ImprovedTube.fullscreenClockVisible = ImprovedTube.storage.player_fullscreen_clock === true;
+	ImprovedTube.fullscreenClockRender();
+};
 
 
 /*------------------------------------------------------------------------------
