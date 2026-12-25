@@ -859,5 +859,1100 @@
     },
     "youtubeLimitsVideoQualityTo1080pForH264Codec": {
         "message": "h.264 يحد اليوتيوب من جودة الفيديو الى ١٠٨٠ لـ الترميز"
+    },
+    "dontShortenTitles": {
+        "message": "عناوين الفيديو كاملة (بدون اختصار)"
+    },
+    "preferredDubbingLanguage": {
+        "message": "لغة الدبلجة التلقائية المفضلة"
+    },
+    "hideSuggestedAction": {
+        "message": "إخفاء الإجراء المقترح «عرض المنتجات»"
+    },
+    "hideMerchShelf": {
+        "message": "إخفاء «رف البضائع»"
+    },
+    "activateFitToWindow": {
+        "message": "ملء النافذة"
+    },
+    "Allow_auto_generate": {
+        "message": "السماح بالإنشاء التلقائي"
+    },
+    "allYourSettingsWillBeErasedAndCanTBeRecovered": {
+        "message": "ستُمسح كل إعداداتك ولن يمكن استعادتها"
+    },
+    "allYourShortcutsWillBeErasedAndCanTBeRecovered": {
+        "message": "ستُمسح كل اختصاراتك ولن يمكن استعادتها"
+    },
+    "always": {
+        "message": "دائمًا"
+    },
+    "ambientLighting": {
+        "message": "إضاءة محيطة"
+    },
+    "analytics": {
+        "message": "التحليلات"
+    },
+    "animations": {
+        "message": "الحركات"
+    },
+    "areYouSureYouWantToExportTheData": {
+        "message": "هل أنت متأكد أنك تريد تصدير البيانات؟"
+    },
+    "areYouSureYouWantToSyncTheData": {
+        "message": "هل أنت متأكد أنك تريد مزامنة الإعدادات الحالية؟"
+    },
+    "ask": {
+        "message": "اسأل"
+    },
+    "atHistory": {
+        "message": "في «السجل»"
+    },
+    "atSubscriptions": {
+        "message": "في «الاشتراكات»"
+    },
+    "removeSubscriptionsLiveStreams": {
+        "message": "إخفاء البث المباشر في «الاشتراكات»"
+    },
+    "atTrending": {
+        "message": "في «الرائج»"
+    },
+    "Auto_PiP_picture_in_picture": {
+        "message": "صورة داخل صورة تلقائيًا (PiP)"
+    },
+    "autoPictureInPicture": {
+        "message": "صورة داخل صورة تلقائية"
+    },
+    "autoplayDisable": {
+        "message": "إجبار التشغيل التلقائي على الإيقاف"
+    },
+    "autoContinueWatching": {
+        "message": "قبول «متابعة المشاهدة؟» تلقائيًا"
+    },
+    "autoPlayNextShort": {
+        "message": "تشغيل الشورت التالي تلقائيًا"
+    },
+    "avoidAv1": {
+        "message": "تجنّب AV1"
+    },
+    "avoidAv1Vp8Vp9": {
+        "message": "تجنّب AV1 وVP8 وVP9"
+    },
+    "avoidAv1Vp9": {
+        "message": "تجنّب AV1 وVP9"
+    },
+    "avoidCpuRenderingWhenPossible": {
+        "message": "تجنّب العرض عبر المعالج عندما يكون ممكنًا"
+    },
+    "backgroundColor": {
+        "message": "لون الخلفية"
+    },
+    "backgroundOpacity": {
+        "message": "عتامة الخلفية"
+    },
+    "bitness": {
+        "message": "بنية النظام (32/64 بت)"
+    },
+    "block_Codec_Alert_h264": {
+        "message": "تحتاج إلى تفعيل H.264 أو VP9 لكي يشغّل YouTube الفيديوهات."
+    },
+    "block_Codec_Alert_VP9": {
+        "message": "تحتاج إلى تفعيل VP9 أو H.264 لكي يشغّل YouTube الفيديوهات."
+    },
+    "blockAv1": {
+        "message": "حجب AV1"
+    },
+    "blockH264": {
+        "message": "حجب H.264"
+    },
+    "blockMusic": {
+        "message": "تخطّي الإعلانات أثناء تشغيل الموسيقى"
+    },
+    "blockOpus": {
+        "message": "حجب Opus"
+    },
+    "blockVp8": {
+        "message": "حجب VP8"
+    },
+    "blockVp9": {
+        "message": "حجب VP9"
+    },
+    "bulkDeleteByProgress": {
+        "message": "حذف الفيديوهات دفعة واحدة حسب نسبة المشاهدة"
+    },
+    "buttons": {
+        "message": "الأزرار"
+    },
+    "categoryRefreshButton": {
+        "message": "إضافة زر تحديث الفئة"
+    },
+    "changeThumbnailsPerRow": {
+        "message": "عدد الصور المصغّرة في الصف"
+    },
+    "channelPlaybackSpeed": {
+        "message": "سرعة التشغيل لكل قناة"
+    },
+    "channelPlaybackSpeedAdd": {
+        "message": "إضافة قناة"
+    },
+    "channelPlaybackSpeedPrompt": {
+        "message": "أدخل اسم القناة:"
+    },
+    "channelPlaybackSpeedSpeedPrompt": {
+        "message": "أدخل سرعة التشغيل (مثل 1.25 أو 1.5 أو 2.0):"
+    },
+    "chapters": {
+        "message": "الفصول"
+    },
+    "chapterTitle": {
+        "message": "عنوان الفصل"
+    },
+    "characterEdgeStyle": {
+        "message": "نمط حدود الأحرف"
+    },
+    "cinemaMode": {
+        "message": "وضع السينما"
+    },
+    "clickableLinksInDescription": {
+        "message": "انقر بالزر الأيمن لنسخ الروابط في أوصاف الفيديوهات"
+    },
+    "clip": {
+        "message": "مقطع"
+    },
+    "codecs": {
+        "message": "الترميزات"
+    },
+    "columns": {
+        "message": "عمود إضافي في الشريط الجانبي (دون تحريك الفيديوهات ذات الصلة، إذا كانت النافذة عريضة بما يكفي)"
+    },
+    "compact_spacing": {
+        "message": "تباعد مضغوط"
+    },
+    "compactTheme": {
+        "message": "سمة مضغوطة"
+    },
+    "copyVideoId": {
+        "message": "📋 نسخ معرّف الفيديو"
+    },
+    "copyVideoUrl": {
+        "message": "نسخ رابط الفيديو الكامل"
+    },
+    "copyTranscript": {
+        "message": "📋 نسخ النص المكتوب"
+    },
+    "downloadTranscript": {
+        "message": "📜📥 تنزيل النص المكتوب (.txt)"
+    },
+    "FetchingTranscript": {
+        "message": "جارٍ الجلب..."
+    },
+    "TranscriptError": {
+        "message": "خطأ"
+    },
+    "Currently_requiring_a_YouTube_API_key": {
+        "message": "(يتطلب حاليًا مفتاح YouTube API: )"
+    },
+    "cursorLighting": {
+        "message": "تعتيم صفحات YouTube إلا ما يمرّ عليه مؤشر الفأرة!"
+    },
+    "custom": {
+        "message": "مخصص"
+    },
+    "default": {
+        "message": "افتراضي"
+    },
+    "default_CC": {
+        "message": "افتراضي"
+    },
+    "default_theme": {
+        "message": "افتراضي"
+    },
+    "defaultContentCountry": {
+        "message": "الدولة (سفر افتراضي)"
+    },
+    "defaultPlaybackSpeed": {
+        "message": "سرعة التشغيل الافتراضية"
+    },
+    "deleteWatchedVideos": {
+        "message": "حذف الفيديوهات المشاهدة"
+    },
+    "depressed": {
+        "message": "غامق"
+    },
+    "description": {
+        "message": "الوصف"
+    },
+    "disableSidebarScroll": {
+        "message": "تعطيل تمرير الشريط الجانبي"
+    },
+    "description_ext": {
+        "message": "YouTube أنيق وذكي؟ قوِّ YouTube! ميزات قوية، وفلترة للفيديوهات التي تريدها فقط، ومظهر تختاره بالضبط"
+    },
+    "disableAutoDubbing": {
+        "message": "تعطيل الدبلجة التلقائية"
+    },
+    "hideAutoDubbedOptions": {
+        "message": "إخفاء خيارات الدبلجة التلقائية من القائمة"
+    },
+    "disableLikesAnimation": {
+        "message": "تعطيل حركة الإعجابات"
+    },
+    "disableThumbnailPlayback": {
+        "message": "تعطيل تشغيل الفيديو عند المرور عليه"
+    },
+    "muteThumbnailPreviews": {
+        "message": "كتم معاينات الصور المصغّرة"
+    },
+    "dislikingAVideoAddsItToBlocklist": {
+        "message": "عدم الإعجاب بفيديو يضيفه إلى قائمة الحجب"
+    },
+    "hideBlockedVideosCompletely": {
+        "message": "إخفاء الفيديوهات المحجوبة تمامًا"
+    },
+    "displayDayOfTheWeak": {
+        "message": "عرض يوم الأسبوع"
+    },
+    "download": {
+        "message": "تنزيل"
+    },
+    "dropShadow": {
+        "message": "ظل"
+    },
+    "durationWithSpeed": {
+        "message": "إظهار الوقت المتبقي وفق سرعة التشغيل"
+    },
+    "embedded_Hide_Share": {
+        "message": "إخفاء المشاركة في الفيديو المضمّن"
+    },
+    "Embedded_YouTube": {
+        "message": "YouTube المضمّن"
+    },
+    "enterPassword": {
+        "message": "يُرجى إدخال الرمز المكوّن من 4 أرقام."
+    },
+    "excludeShortsInPlayAll": {
+        "message": "استبعاد الشورت عند استخدام «تشغيل الكل»"
+    },
+    "extraButtonsBelowThePlayer": {
+        "message": "أزرار إضافية أسفل المشغّل"
+    },
+    "extraRightControlButtons": {
+        "message": "أزرار إضافية داخل المشغّل"
+    },
+    "Feature_not_yet_available": {
+        "message": "الميزة غير متاحة بعد"
+    },
+    "fontColor": {
+        "message": "لون الخط"
+    },
+    "fontFamily": {
+        "message": "عائلة الخط"
+    },
+    "fontOpacity": {
+        "message": "عتامة الخط"
+    },
+    "fontSize": {
+        "message": "حجم الخط"
+    },
+    "forcedPlaybackSpeedMusic": {
+        "message": "(إجبار سرعة التشغيل حتى للموسيقى؟)"
+    },
+    "fullScreenQuality": {
+        "message": "جودة ملء الشاشة"
+    },
+    "playlistQuality": {
+        "message": "جودة قائمة التشغيل"
+    },
+    "fullscreenReturn": {
+        "message": "العودة من ملء الشاشة"
+    },
+    "geoPreference": {
+        "message": "تفضيل الموقع الجغرافي"
+    },
+    "googleApiKey": {
+        "message": "مفتاح Google API"
+    },
+    "GPUnotindatabase": {
+        "message": "كرت الرسوميات غير موجود في قاعدة البيانات"
+    },
+    "grey": {
+        "message": "رمادي"
+    },
+    "halfTransparent": {
+        "message": "باهت/نصف شفاف"
+    },
+    "Hamburger_Menu": {
+        "message": "القائمة المنسدلة"
+    },
+    "hardwareInformation": {
+        "message": "معلومات العتاد"
+    },
+    "hd": {
+        "message": "HD"
+    },
+    "hdrBadge": {
+        "message": "إظهار شارة HDR بجوار عنوان الفيديو"
+    },
+    "hide_author_avatars": {
+        "message": "إخفاء صور المؤلفين"
+    },
+    "hide_livechat_author_avatars": {
+        "message": "إخفاء صور المؤلفين في الدردشة المباشرة"
+    },
+    "keepCreatorAvatar": {
+        "message": "⤷ إبقاء صورة المنشئ ظاهرة"
+    },
+    "hideCommentImages": {
+        "message": "إخفاء الصور وصور GIF في التعليقات"
+    },
+    "blurCommentImages": {
+        "message": "تمويه الصور وصور GIF في التعليقات"
+    },
+    "hide_labels": {
+        "message": "إخفاء الأسماء"
+    },
+    "Hide_Pause_Overlay": {
+        "message": "إخفاء طبقة الإيقاف المؤقت"
+    },
+    "Hide_Shorts_remixing_this_video": {
+        "message": "إخفاء الشورت التي تعيد مزج هذا الفيديو"
+    },
+    "Hide_sidebar": {
+        "message": "إخفاء الشريط الجانبي"
+    },
+    "Hide_the_tabs_only": {
+        "message": "إخفاء التبويبات فقط"
+    },
+    "Hide_YouTube_Logo": {
+        "message": "إخفاء شعار YouTube"
+    },
+    "hideAISummary": {
+        "message": "إخفاء ملخصات الذكاء الاصطناعي"
+    },
+    "hideBannerAds": {
+        "message": "إخفاء إعلانات البانر (قد يمنع YouTube ذلك)"
+    },
+    "hideCategories": {
+        "message": "إخفاء الفئات"
+    },
+    "hideCommentsCount": {
+        "message": "إخفاء عدد التعليقات"
+    },
+    "hideCommunityPostsOnHome": {
+        "message": "إخفاء منشورات المجتمع في الصفحة الرئيسية"
+    },
+    "hideCountryCode": {
+        "message": "إخفاء رمز الدولة"
+    },
+    "hideDate": {
+        "message": "إخفاء التاريخ"
+    },
+    "hideDetailButton": {
+        "message": "الأزرار (أسفل المشغّل)"
+    },
+    "hideLastframe": {
+        "message": "إخفاء الفيديو المنتهي (الإطار الأخير)"
+    },
+    "hideIncludesPaidPromotion": {
+        "message": "إخفاء «يتضمن ترويجًا مدفوعًا»"
+    },
+    "hideLogo": {
+        "message": "الشعار: إخفاء!"
+    },
+    "hideMore": {
+        "message": "إخفاء «...»"
+    },
+    "hidePlayerControlsBar": {
+        "message": "إخفاء شريط أدوات المشغّل"
+    },
+    "hidePlayerControlsBarOptions": {
+        "message": "إخفاء خيارات شريط أدوات المشغّل"
+    },
+    "hideProgressBarPreview": {
+        "message": "إخفاء معاينة شريط التقدم"
+    },
+    "hideReport": {
+        "message": "إخفاء «إبلاغ»"
+    },
+    "hideSkipOverlay": {
+        "message": "إخفاء حركة التخطي 5 ثوانٍ"
+    },
+    "hideSponsoredVideosOnHome": {
+        "message": "إخفاء الفيديوهات المدعومة في الصفحة الرئيسية"
+    },
+    "hidePauseOverlay": {
+        "message": "إخفاء طبقة الإيقاف المؤقت"
+    },
+    "hideThumbnailDots": {
+        "message": "إخفاء «⫶» (المزيد من الإجراءات) على الصور المصغّرة"
+    },
+    "hideThumbnailIcon": {
+        "message": "إخفاء أيقونة الصورة المصغّرة"
+    },
+    "hideThumbnailOverlay": {
+        "message": "إخفاء الأزرار على الصور المصغّرة"
+    },
+    "hideThumbnails": {
+        "message": "إخفاء الصور المصغّرة"
+    },
+    "hideTopLoadingBar": {
+        "message": "إخفاء شريط التحميل العلوي"
+    },
+    "hideVideoTitleFullScreen": {
+        "message": "إخفاء عنوان الفيديو في ملء الشاشة"
+    },
+    "hideVoiceSearchButton": {
+        "message": "إخفاء زر البحث الصوتي"
+    },
+    "hideWatchedVideos": {
+        "message": "إخفاء الفيديوهات المشاهدة"
+    },
+    "high": {
+        "message": "مرتفع"
+    },
+    "homeScreen": {
+        "message": "الشاشة الرئيسية"
+    },
+    "improvedtubeButtons": {
+        "message": "أزرار ImprovedTube"
+    },
+    "improvedTubeSidePanel": {
+        "message": "ImprovedTube: الشريط الجانبي للمتصفح"
+    },
+    "join": {
+        "message": "انضمام"
+    },
+    "keyScene": {
+        "message": "⚡الانتقال إلى المشهد الأكثر إعادة"
+    },
+    "language": {
+        "message": "اللغة"
+    },
+    "language_closed_caption": {
+        "message": "اللغة الافتراضية - الترجمة النصية"
+    },
+    "layerAnimationScale": {
+        "message": "مقياس حركة الطبقات"
+    },
+    "layout": {
+        "message": "التخطيط"
+    },
+    "Left_Side_Menu": {
+        "message": "القائمة اليسرى"
+    },
+    "library": {
+        "message": "المكتبة"
+    },
+    "liked": {
+        "message": "أعجبني"
+    },
+    "likes": {
+        "message": "الإعجابات"
+    },
+    "limitPageWidth": {
+        "message": "تحديد عرض الصفحة"
+    },
+    "location": {
+        "message": "الموقع"
+    },
+    "loop": {
+        "message": "🔁 تكرار"
+    },
+    "low": {
+        "message": "منخفض"
+    },
+    "medium": {
+        "message": "متوسط"
+    },
+    "more": {
+        "message": "المزيد"
+    },
+    "mostViewedChannels": {
+        "message": "القنوات الأكثر مشاهدة"
+    },
+    "moveSidebarLeft": {
+        "message": "إلى اليسار!"
+    },
+    "moveThumbnailsRight": {
+        "message": "الصور المصغّرة إلى اليمين!"
+    },
+    "My_specs": {
+        "message": "مواصفات جهازي"
+    },
+    "nightMode": {
+        "message": "الوضع الليلي"
+    },
+    "Not_optimal": {
+        "message": "غير مثالي"
+    },
+    "off": {
+        "message": "إيقاف"
+    },
+    "ok": {
+        "message": "حسنًا"
+    },
+    "onSmallCreators": {
+        "message": "إيقاف، عدا القنوات الصغيرة"
+    },
+    "openNewTab": {
+        "message": "فتح في تبويب جديد"
+    },
+    "openPopupPlayer": {
+        "message": "فتح الفيديو/قائمة التشغيل في نافذة جديدة"
+    },
+    "Optimal": {
+        "message": "مثالي"
+    },
+    "optimizeCodecForHardwareAcceleration": {
+        "message": "تحسين الترميز لتسريع العتاد"
+    },
+    "outline": {
+        "message": "إطار"
+    },
+    "overlay": {
+        "message": "طبقة علوية"
+    },
+    "passwordOptions": {
+        "message": "خيارات كلمة المرور"
+    },
+    "pauseWhileIAmTypingOnYouTube": {
+        "message": "الإيقاف المؤقت عندما أكتب على YouTube"
+    },
+    "pauseWhileIUnplugTheCharger": {
+        "message": "الإيقاف المؤقت عند فصل الشاحن"
+    },
+    "PipRequiresUserInteraction": {
+        "message": "تتطلب PiP تفاعلًا حديثًا من المستخدم مع الصفحة المصدر. هذا قيد في واجهة الصورة داخل صورة في Chrome ولا يمكننا تجاوزه. تعمل بشكل أفضل مع تعطيل التشغيل التلقائي والتحكم اليدوي بالتشغيل، أو بالنقر عمدًا في مكان ما بالصفحة قبل تبديل التبويبات."
+    },
+    "playAllButton": {
+        "message": "زر «تشغيل الكل»"
+    },
+    "playbackSpeedButton": {
+        "message": "زر سرعة التشغيل"
+    },
+    "preferredSpeed": {
+        "message": "السرعة المفضلة"
+    },
+    "playbackSpeedStep": {
+        "message": "خطوة سرعة التشغيل"
+    },
+    "playbackSpeedHotkey": {
+        "message": "اختصارات سرعة التشغيل"
+    },
+    "player_auto_cinema_mode": {
+        "message": "وضع السينما التلقائي"
+    },
+    "player_auto_hide_cinema_mode_when_paused": {
+        "message": "إخفاء وضع السينما تلقائيًا عند الإيقاف المؤقت"
+    },
+    "player_cinema_mode_button": {
+        "message": "وضع السينما"
+    },
+    "player_dont_speed_education": {
+        "message": "عدم تسريع فئة «التعليم» (النادرة)"
+    },
+    "player_fit_to_win_button": {
+        "message": "ملء النافذة"
+    },
+    "player_rewind_and_forward_buttons": {
+        "message": "أزرار الإرجاع/التقديم"
+    },
+    "player_rotate_button": {
+        "message": "تدوير الفيديو"
+    },
+    "player_volume_boost_button": {
+        "message": "زر تعزيز الصوت"
+    },
+    "playerAutoPipOutside": {
+        "message": "الصورة داخل صورة تلقائيًا خارج تبويب المصدر فقط"
+    },
+    "playerIncreaseDecreaseSpeedButtons": {
+        "message": "أزرار زيادة/خفض السرعة"
+    },
+    "playerPlaybackSpeedStep": {
+        "message": "خطوة سرعة التشغيل"
+    },
+    "popupAd": {
+        "message": "الإعلان المنبثق: إخفاء"
+    },
+    "popupWindowButtons": {
+        "message": "إضافة زر مشغّل منبثق لكل صورة مصغّرة"
+    },
+    "watchLaterButtons": {
+        "message": "إضافة زر «المشاهدة لاحقًا» إلى الصور المصغّرة"
+    },
+    "preventShortVideoAutoloop": {
+        "message": "منع تكرار الفيديوهات القصيرة تلقائيًا"
+    },
+    "pullSyncSettings": {
+        "message": "سحب"
+    },
+    "purchase": {
+        "message": "شراء"
+    },
+    "pushSyncSettings": {
+        "message": "دفع"
+    },
+    "qualityWhenRunningOnBattery": {
+        "message": "الجودة عند العمل على البطارية"
+    },
+    "quickDeleteShortcut": {
+        "message": "أزرار حذف سريع"
+    },
+    "raised": {
+        "message": "بارز"
+    },
+    "rateMe": {
+        "message": "قيّم الإضافة"
+    },
+    "refreshCategories": {
+        "message": "تحديث الفئات"
+    },
+    "remote": {
+        "message": "تشغيل على التلفاز"
+    },
+    "returnYoutubeDislike": {
+        "message": "Return YouTube Dislike"
+    },
+    "returnYoutubeDislikeDescription": {
+        "message": "عرض عدد عدم الإعجابات باستخدام واجهة Return YouTube Dislike"
+    },
+    "Remove": {
+        "message": "إزالة"
+    },
+    "removeBlackBars": {
+        "message": "إزالة الأشرطة السوداء في ملء الشاشة"
+    },
+    "removeContextButtons": {
+        "message": "إزالة أزرار السياق في الشورت"
+    },
+    "removeIcons": {
+        "message": "إزالة الأيقونات"
+    },
+    "removeMemberOnly": {
+        "message": "إزالة فيديوهات الأعضاء فقط"
+    },
+    "removeName": {
+        "message": "إزالة الاسم"
+    },
+    "removeNames": {
+        "message": "إزالة الأسماء"
+    },
+    "removePlaylistParam": {
+        "message": "تخطّي قائمة التشغيل عند فتح الفيديوهات في تبويب جديد"
+    },
+    "removePlayables": {
+        "message": "إخفاء الألعاب القابلة للتشغيل"
+    },
+    "removeTopLiveGames": {
+        "message": "إخفاء «أهم الألعاب المباشرة» في الصفحة الرئيسية"
+    },
+    "removeSubscriptionsMostRelevant": {
+        "message": "إخفاء قسم «الأكثر صلة» في صفحة الاشتراكات"
+    },
+    "subscriptionsListLayout": {
+        "message": "تخطيط قائمة في صفحة الاشتراكات"
+    },
+    "RemoveSubtitlesForLyrics": {
+        "message": "إزالة الترجمة النصية في الكلمات"
+    },
+    "report": {
+        "message": "إبلاغ"
+    },
+    "requirePassword": {
+        "message": "طلب كلمة مرور لتغيير إعدادات ImprovedTube"
+    },
+    "revertTheaterModeButtonSizes": {
+        "message": "إعادة أحجام أزرار وضع المسرح"
+    },
+    "volumeBoost": {
+        "message": "تعزيز الصوت"
+    },
+    "scrollBar": {
+        "message": "شريط التمرير"
+    },
+    "sd": {
+        "message": "SD"
+    },
+    "secondaryColor": {
+        "message": "اللون الثانوي"
+    },
+    "share": {
+        "message": "مشاركة"
+    },
+    "shortcut_chapters": {
+        "message": "الفصول (الشريط الجانبي) تشغيل/إيقاف"
+    },
+    "shortcut_screenshot": {
+        "message": "لقطة شاشة"
+    },
+    "shortcut_transcript": {
+        "message": "النص المكتوب (الشريط الجانبي) تشغيل/إيقاف"
+    },
+    "ShortsForceTheStandardPlayer": {
+        "message": "الشورت: إجبار استخدام المشغّل القياسي"
+    },
+    "shortsAlwaysShowButtons": {
+        "message": "إظهار أزرار التحكم في الشورت دائمًا"
+    },
+    "shortsAlwaysShowCaptions": {
+        "message": "زر الترجمة النصية"
+    },
+    "shortsAlwaysShowFullscreen": {
+        "message": "زر ملء الشاشة"
+    },
+    "ccIndicator": {
+        "message": "إعادة مؤشر الترجمة النصية (CC) في صفحة فيديوهات القناة"
+    },
+    "showExactDate": {
+        "message": "إظهار التاريخ الدقيق"
+    },
+    "showLess": {
+        "message": "عرض أقل"
+    },
+    "showMore": {
+        "message": "عرض المزيد"
+    },
+    "showRemainingDuration": {
+        "message": "إظهار المدة المتبقية للفيديو"
+    },
+    "showWatchedSectionsOnSeekBar": {
+        "message": "إظهار المقاطع المشاهدة على شريط التقدم"
+    },
+    "showVersion": {
+        "message": "إظهار الإصدار"
+    },
+    "Sidebar_simple_alternative": {
+        "message": "الشريط الجانبي (بديل بسيط)"
+    },
+    "sidePanels": {
+        "message": "الألواح الجانبية (المشاهدة لاحقًا، في هذا الفيديو، ...)"
+    },
+    "sidePanelsOnlyOneExpanded": {
+        "message": "لوح واحد مفتوح في كل مرة"
+    },
+    "smartSpeed": {
+        "message": "تسريع المقاطع الأقل مشاهدة"
+    },
+    "softwareInformation": {
+        "message": "معلومات البرنامج"
+    },
+    "squaredThumbnails": {
+        "message": "صور مصغّرة مربعة"
+    },
+    "blurThumbnails": {
+        "message": "تمويه الصور المصغّرة"
+    },
+    "stickyNavigation": {
+        "message": "شريط تنقل ثابت"
+    },
+    "subscribe": {
+        "message": "اشتراك"
+    },
+    "Subtitle_Capture_including_the_current_words": {
+        "message": "الترجمة النصية (التقاط يشمل الكلمات الحالية)"
+    },
+    "subtitleLine": {
+        "message": "إخفاء الخط الأحمر للترجمة النصية"
+    },
+    "thanks": {
+        "message": "شكرًا"
+    },
+    "thisWillRemoveAllWatchedVideos": {
+        "message": "سيؤدي هذا إلى حذف كل الفيديوهات المشاهدة."
+    },
+    "thumbnailGrayscale": {
+        "message": "تدرّج رمادي للصور المصغّرة"
+    },
+    "thumbnailSize": {
+        "message": "حجم الصورة المصغّرة"
+    },
+    "largerThumbnailMetadata": {
+        "message": "بيانات وصفية أكبر للصور المصغّرة (القناة، المشاهدات، العمر)"
+    },
+    "classicThumbnailMetadata": {
+        "message": "بيانات وصفية كلاسيكية للصور المصغّرة (X مشاهدة · منذ Y أشهر)"
+    },
+    "thumbnailsQuality": {
+        "message": "جودة الصور المصغّرة"
+    },
+    "To_the_side_No_page_margin": {
+        "message": "إلى الجانب! (بدون هامش للصفحة)"
+    },
+    "toggleAutoplay": {
+        "message": "تبديل التشغيل التلقائي"
+    },
+    "trackWatchedVideos": {
+        "message": "تتبّع الفيديوهات المشاهدة"
+    },
+    "Transcript": {
+        "message": "النص المكتوب"
+    },
+    "transparentBackgroundAlternative": {
+        "message": "بديل الخلفية الشفافة"
+    },
+    "undoTheNewSidebar": {
+        "message": "تراجع عن الشريط الجانبي الجديد!"
+    },
+    "viewMode": {
+        "message": "وضع العرض"
+    },
+    "watchedVideos": {
+        "message": "الفيديوهات المشاهدة"
+    },
+    "whenBatteryIslowDecreaseQuality": {
+        "message": "بطارية منخفضة: خفض الجودة"
+    },
+    "whenPaused": {
+        "message": "عند الإيقاف المؤقت"
+    },
+    "windowColor": {
+        "message": "لون النافذة"
+    },
+    "windowOpacity": {
+        "message": "عتامة النافذة"
+    },
+    "with_scrollbars": {
+        "message": "مع أشرطة التمرير؟"
+    },
+    "withoutVideos": {
+        "message": "«فارغ»، بدون معاينات فيديو"
+    },
+    "videoFilters": {
+        "message": "مرشّحات الفيديو"
+    },
+    "videoFiltersButton": {
+        "message": "زر مرشّحات الفيديو"
+    },
+    "preset": {
+        "message": "إعداد مسبق"
+    },
+    "vivid": {
+        "message": "زاهي"
+    },
+    "cinema": {
+        "message": "سينما"
+    },
+    "warm": {
+        "message": "دافئ"
+    },
+    "cool": {
+        "message": "بارد"
+    },
+    "contrast": {
+        "message": "التباين"
+    },
+    "saturation": {
+        "message": "التشبع"
+    },
+    "hue": {
+        "message": "درجة اللون"
+    },
+    "sharpness": {
+        "message": "الحدة"
+    },
+    "gamma": {
+        "message": "جاما"
+    },
+    "Youtube_Search": {
+        "message": "بحث YouTube"
+    },
+    "youTubeButtons": {
+        "message": "أزرار YouTube"
+    },
+    "youtubesDark": {
+        "message": "الوضع الداكن من YouTube"
+    },
+    "youtubesLight": {
+        "message": "الوضع الفاتح من YouTube"
+    },
+    "smartSpeedEngine": {
+        "message": "محرّك السرعة الذكية"
+    },
+    "smartSpeedEnable": {
+        "message": "تفعيل السرعة الذكية"
+    },
+    "smartSpeedIndicator": {
+        "message": "إظهار مؤشر على الشاشة"
+    },
+    "smartSpeedMin": {
+        "message": "أدنى سرعة (القمم)"
+    },
+    "smartSpeedMax": {
+        "message": "أعلى سرعة (القيعان)"
+    },
+    "smartSpeedSensitivity": {
+        "message": "الحساسية"
+    },
+    "smartSpeedTargetToggle": {
+        "message": "تفعيل المدة المستهدفة"
+    },
+    "smartSpeedTargetMinutes": {
+        "message": "المدة المستهدفة (دقائق)"
+    },
+    "smartSpeedProfiles": {
+        "message": "ملفات الفئات والقنوات"
+    },
+    "smartSpeedAddProfile": {
+        "message": "إضافة ملف قناة"
+    },
+    "smartSpeedWhitelisted": {
+        "message": "القناة في القائمة المسموحة للسرعة الذكية!"
+    },
+    "autoVideoRecovery": {
+        "message": "استعادة الفيديو تلقائيًا"
+    },
+    "hideWatchLaterVideos": {
+        "message": "إخفاء فيديوهات «المشاهدة لاحقًا»"
+    },
+    "maxWidthWithinPage": {
+        "message": "أقصى عرض داخل الصفحة"
+    },
+    "smartSpeedSelectYouTubeCategory": {
+        "message": "1. اختر فئة YouTube"
+    },
+    "smartSpeedSelectCategory": {
+        "message": "اختر الفئة..."
+    },
+    "categoryEntertainment": {
+        "message": "ترفيه"
+    },
+    "categoryMusic": {
+        "message": "موسيقى"
+    },
+    "categoryGaming": {
+        "message": "ألعاب"
+    },
+    "categoryPeopleBlogs": {
+        "message": "أشخاص ومدونات"
+    },
+    "categoryComedy": {
+        "message": "كوميديا"
+    },
+    "categoryHowtoStyle": {
+        "message": "إرشادات وأسلوب"
+    },
+    "categoryFilmAnimation": {
+        "message": "أفلام ورسوم متحركة"
+    },
+    "categoryEducation": {
+        "message": "تعليم"
+    },
+    "categoryScienceTechnology": {
+        "message": "علوم وتقنية"
+    },
+    "categorySports": {
+        "message": "رياضة"
+    },
+    "categoryNewsPolitics": {
+        "message": "أخبار وسياسة"
+    },
+    "categoryAutosVehicles": {
+        "message": "سيارات ومركبات"
+    },
+    "categoryTravelEvents": {
+        "message": "سفر وفعاليات"
+    },
+    "categoryPetsAnimals": {
+        "message": "حيوانات أليفة"
+    },
+    "categoryNonprofitsActivism": {
+        "message": "منظمات غير ربحية ونشاط"
+    },
+    "smartSpeedAddSelectedCategory": {
+        "message": "➕ إضافة الفئة المحددة"
+    },
+    "smartSpeedEnterAddChannelName": {
+        "message": "➕ أدخل اسم القناة وأضفها"
+    },
+    "smartSpeedChannelPrompt": {
+        "message": "أدخل معرّف القناة (مثل @MrBeast) أو اسمها:"
+    },
+    "smartSpeedWhitelistDisable": {
+        "message": "القائمة المسموحة (تعطيل التسريع)"
+    },
+    "smartSpeedMaxProfileSpeed": {
+        "message": "أعلى سرعة"
+    },
+    "smartSpeedMinProfileSpeed": {
+        "message": "أدنى سرعة"
+    },
+    "smartSpeedDeleteProfile": {
+        "message": "🗑️ حذف الملف"
+    },
+    "smartSpeedCaptionsEnable": {
+        "message": "تفعيل تحليل النص المكتوب"
+    },
+    "smartSpeedCaptionWeight": {
+        "message": "وزن النص المكتوب"
+    },
+    "smartSpeedSpeechLeadSeconds": {
+        "message": "بداية الكلام (ثوانٍ)"
+    },
+    "smartSpeedSpeechReleaseSeconds": {
+        "message": "نهاية الكلام (ثوانٍ)"
+    },
+    "smartSpeedSponsorBlockEnable": {
+        "message": "تكامل SponsorBlock"
+    },
+    "smartSpeedIntroOutroEnable": {
+        "message": "كشف المقدمة/الخاتمة"
+    },
+    "smartSpeedIntroOutroMax": {
+        "message": "أعلى سرعة للمقدمة/الخاتمة"
+    },
+    "smartSpeedSkipIntroButton": {
+        "message": "إظهار زر «تخطّي المقدمة»"
+    },
+    "smartSpeedSkipSponsorButton": {
+        "message": "إظهار زر «تخطّي الراعي»"
+    },
+    "smartSpeedNoHeatmapFallbackMode": {
+        "message": "الوضع البديل (بدون خريطة حرارية)"
+    },
+    "smartSpeedFallbackCaptions": {
+        "message": "النص المكتوب / كشف الكلام"
+    },
+    "smartSpeedFallbackDefaultSpeed": {
+        "message": "سرعة عادية (1.0x)"
+    },
+    "smartSpeedFallbackFixedSpeed": {
+        "message": "سرعة ثابتة"
+    },
+    "smartSpeedNoHeatmapFixedSpeed": {
+        "message": "سرعة ثابتة للوضع البديل"
+    },
+    "smartSpeedWhitelistShorts": {
+        "message": "تعطيل للشورت"
+    },
+    "smartSpeedShortVideoThreshold": {
+        "message": "حد الفيديو القصير (ثوانٍ)"
+    },
+    "smartSpeedWhitelistLive": {
+        "message": "تعطيل للبث المباشر"
+    },
+    "smartSpeedRulePriority": {
+        "message": "أولوية تقييم القواعد"
+    },
+    "smartSpeedPriorityChannelCategoryLanguage": {
+        "message": "القناة > الفئة > اللغة"
+    },
+    "smartSpeedPriorityChannelLanguageCategory": {
+        "message": "القناة > اللغة > الفئة"
+    },
+    "smartSpeedPriorityLanguageChannelCategory": {
+        "message": "اللغة > القناة > الفئة"
+    },
+    "smartSpeedPriorityCategoryChannelLanguage": {
+        "message": "الفئة > القناة > اللغة"
+    },
+    "smartSpeedSelectLanguage": {
+        "message": "2. اختر لغة الصوت"
+    },
+    "smartSpeedSelectLanguagePlaceholder": {
+        "message": "اختر اللغة..."
+    },
+    "smartSpeedAddSelectedLanguage": {
+        "message": "➕ إضافة اللغة المحددة"
     }
 }
