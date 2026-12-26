@@ -517,6 +517,32 @@ ImprovedTube.initPlayer = function () {
 	}
 };
 
+/*--------------------------------------------------------------
+# PLAYER READY INIT
+--------------------------------------------------------------*/
+// On a fresh load (e.g. "Open link in new tab") the #movie_player element can
+// exist before YouTube attaches its API (setPlaybackRate, playVideo, ...). Both
+// init() and yt-navigate-finish may fire inside that gap, so wait briefly for the
+// API to ensure this video's setup (buttons, quality, playback state) runs now
+// instead of being skipped until the next navigation. #1851
+ImprovedTube.initPlayerWhenReady = function () {
+	var url = location.href,
+		attempt = 0;
+
+	var check = function () {
+		if (location.href !== url) { return; } // a newer navigation took over
+
+		if (ImprovedTube.elements.player && ImprovedTube.elements.player.setPlaybackRate) {
+			ImprovedTube.videoPageUpdate();
+			ImprovedTube.initPlayer();
+		} else if (++attempt < 40) {
+			setTimeout(check, 250);
+		}
+	};
+
+	check();
+};
+
 
 var timeUpdateInterval = null;
 var noTimeUpdate = null;
