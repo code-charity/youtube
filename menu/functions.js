@@ -230,6 +230,77 @@ extension.importSettings = function () {
 # sync SETTINGS
 --------------------------------------------------------------*/
 
+// browsers reject storage.sync items larger than 8192 bytes, so bigger settings are split up
+extension.syncChunkBytes = 8000;
+
+/**
+ * Split settings into storage.sync items: 'settings', 'settings_1', 'settings_2'...
+ * Settings that fit in one item keep the original format: { settings: json }
+ */
+extension.toSyncItems = function (json) {
+	const encoder = new TextEncoder(),
+		items = {};
+	let count = 0,
+		chunk = '',
+		bytes = 0;
+
+	const flush = () => {
+		items[count ? 'settings_' + count : 'settings'] = chunk;
+		count++;
+		chunk = '';
+		bytes = 0;
+	};
+
+	for (const character of json) {
+		// the browser counts the size after encoding the value as JSON (without its quotes here)
+		const size = encoder.encode(JSON.stringify(character)).length - 2;
+
+		if (bytes + size > extension.syncChunkBytes) flush();
+		chunk += character;
+		bytes += size;
+	}
+	flush();
+
+	if (count > 1) items.settings_count = count;
+
+	return items;
+};
+
+/**
+ * Rebuild the settings from storage.sync items, throws when they are missing or incomplete
+ */
+extension.fromSyncItems = function (items) {
+	let json = '';
+
+	for (let i = 0; i < (items.settings_count || 1); i++) {
+		const chunk = items[i ? 'settings_' + i : 'settings'];
+
+		if (typeof chunk !== 'string') throw new Error('synced settings are missing or incomplete');
+		json += chunk;
+	}
+
+	return JSON.parse(json);
+};
+
+extension.showSyncMessage = function (content) {
+	satus.render({
+		component: 'modal',
+		variant: 'confirm',
+		content: content,
+		buttons: {
+			ok: {
+				component: 'button',
+				text: 'ok',
+				on: {
+					click: function () {
+						this.modalProvider.close();
+					}
+				}
+			}
+		}
+	}, extension.skeleton.rendered);
+};
+
 extension.pushSettings = function () {
 	satus.render({
 		component: 'modal',
@@ -250,13 +321,21 @@ extension.pushSettings = function () {
 				text: 'ok',
 				on: {
 					click: function () {
-						try {
-							chrome.storage.sync.clear();
-							var blob = JSON.stringify(satus.storage.data);
-							chrome.storage.sync.set({settings: blob});
-						} catch (error) {
-							console.error(error);
-						}
+						const items = extension.toSyncItems(JSON.stringify(satus.storage.data));
+
+						// save first, so a rejected push doesn't delete the previous one
+						chrome.storage.sync.set(items, function () {
+							if (chrome.runtime.lastError) {
+								console.error(chrome.runtime.lastError.message);
+								extension.showSyncMessage('syncPushFailed');
+								return;
+							}
+
+							chrome.storage.sync.get(null, function (stored) {
+								chrome.storage.sync.remove(Object.keys(stored).filter(key => !(key in items)));
+								extension.showSyncMessage('syncPushDone');
+							});
+						});
 						this.modalProvider.close();
 					}
 				}
@@ -286,11 +365,20 @@ extension.pullSettings = function () {
 				text: 'ok',
 				on: {
 					click: function () {
-						chrome.storage.sync.get('settings', function (r) {
-							var data = JSON.parse(r['settings']);
-							for (var key in data) {
+						chrome.storage.sync.get(null, function (items) {
+							let data;
+
+							try {
+								data = extension.fromSyncItems(items);
+							} catch (error) {
+								console.error(error);
+								extension.showSyncMessage('syncPullFailed');
+								return;
+							}
+							for (const key in data) {
 								satus.storage.set(key, data[key]);
 							}
+							extension.showSyncMessage('syncPullDone');
 						});
 						this.modalProvider.close();
 					}

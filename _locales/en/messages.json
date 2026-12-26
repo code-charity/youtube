@@ -1524,6 +1524,18 @@
   "sunsetToSunrise": {
     "message": "Sunset to sunrise"
   },
+  "syncPullDone": {
+    "message": "Settings pulled from your browser account."
+  },
+  "syncPullFailed": {
+    "message": "No complete settings found in your browser account. Push them first."
+  },
+  "syncPushDone": {
+    "message": "Settings pushed to your browser account."
+  },
+  "syncPushFailed": {
+    "message": "Your browser did not save the settings, they might be too large to sync. Your last push was kept."
+  },
   "systemPeferenceDark": {
     "message": "System preference: dark"
   },
