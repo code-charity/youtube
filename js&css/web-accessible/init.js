@@ -204,10 +204,7 @@ ImprovedTube.init = function () {
 	this.YouTubeExperiments();
 	this.channelCompactTheme();
 	this.categoryRefreshButton();
-	if (ImprovedTube.elements.player && ImprovedTube.elements.player.setPlaybackRate) {
-		ImprovedTube.videoPageUpdate();
-		ImprovedTube.initPlayer();
-	}
+	ImprovedTube.initPlayerWhenReady();
 	if (ImprovedTube.elements.shorts_player) {
 		if (ImprovedTube.storage.prevent_shorts_autoloop) {
 			ImprovedTube.stop_shorts_autoloop();
@@ -277,11 +274,8 @@ document.addEventListener('yt-navigate-finish', function () {
 		} catch (e) { console.error('[RYD] error', e); }
 	}
 
-	if (ImprovedTube.elements.player && ImprovedTube.elements.player.setPlaybackRate) {
-		ImprovedTube.videoPageUpdate();
-		ImprovedTube.initPlayer();
-		try { if (ImprovedTube.videoFilters) ImprovedTube.videoFilters(); } catch (e) {}
-	}
+	ImprovedTube.initPlayerWhenReady();
+	try { if (ImprovedTube.videoFilters) ImprovedTube.videoFilters(); } catch (e) {}
 	if (ImprovedTube.elements.shorts_player) {
 		ImprovedTube.redirectShortsToWatch();
 		if (ImprovedTube.storage.prevent_shorts_autoloop) {

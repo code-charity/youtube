@@ -585,6 +585,10 @@ ImprovedTube.playerQuality = function (quality = this.storage.player_quality) {
 		&& player && player.getAvailableQualityLevels
 		&& (!player.dataset.defaultQuality || player.dataset.defaultQuality != quality)) {
 		let available_quality_levels = player.getAvailableQualityLevels();
+		// A freshly created player reports no quality levels yet; resolving a
+		// target against an empty list yields undefined. Skip until a later call
+		// (playback start / retry) runs with the levels available. #1851
+		if (!available_quality_levels || !available_quality_levels.length) { return; }
 		try {
 			const hasTrue1080pOrHigher = available_quality_levels.some(q =>
 				['hd1080', 'hd1440', 'hd2160', 'hd2880', 'highres'].includes(q)
@@ -2252,7 +2256,7 @@ ImprovedTube.playerRewindAndForwardButtons = function(){
 	   ImprovedTube.elements.player.seekTo(ImprovedTube.elements.player.getCurrentTime() + 5);
 	  },
 	  title: 'forward 5 seconds',
-	 }).classList.remove('it-player-button');
+	 })?.classList.remove('it-player-button');
 	 this.createPlayerButton({
 	  id: 'it-rewind-player-button',
 	  opacity: 0.85,
@@ -2263,7 +2267,7 @@ ImprovedTube.playerRewindAndForwardButtons = function(){
 	   ImprovedTube.elements.player.seekTo(ImprovedTube.elements.player.getCurrentTime() - 5);
 	  },
 	  title: 'rewind 5 seconds',
-	 }).classList.remove('it-player-button');
+	 })?.classList.remove('it-player-button');
 	}
    }
 
@@ -2358,7 +2362,7 @@ ImprovedTube.playerIncreaseDecreaseSpeedButtons = function () {
                 ImprovedTube.showStatus(appliedSpeed + 'x');
             },
             title: `increase speed by ${ImprovedTube.storage.player_custom_playback_speed_step || 0.25}x`,
-        }).classList.remove('it-player-button');
+        })?.classList.remove('it-player-button');
 
         this.createPlayerButton({
             id: 'it-1x-speed-button',
@@ -2370,7 +2374,7 @@ ImprovedTube.playerIncreaseDecreaseSpeedButtons = function () {
                 ImprovedTube.showStatus('1x');
             },
             title: 'set speed to 1x',
-        }).classList.remove('it-player-button');
+        })?.classList.remove('it-player-button');
 
         this.createPlayerButton({
             id: 'it-decrease-speed-button',
@@ -2385,7 +2389,7 @@ ImprovedTube.playerIncreaseDecreaseSpeedButtons = function () {
                 ImprovedTube.showStatus(appliedSpeed + 'x');
             },
             title: `decrease speed by ${ImprovedTube.storage.player_custom_playback_speed_step || 0.25}x`,
-        }).classList.remove('it-player-button');
+        })?.classList.remove('it-player-button');
     }
 }
 
