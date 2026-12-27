@@ -32,7 +32,7 @@ var ImprovedTube = {
 	},
 	regex: {
 		channel: /\/(@|c\/@?|channel\/|user\/)(?<name>[^/]+)/,
-		channel_home_page: /\/@|((channel|user|c)\/)[^/]+(\/featured)?\/?$/,
+		channel_home_page: /^\/(@|(channel|user|c)\/)[^/]+(\/featured)?\/?$/,
 		channel_home_page_postfix: /\/(featured)?\/?$/,
 		thumbnail_quality: /(default\.jpg|mqdefault\.jpg|hqdefault\.jpg|hq720\.jpg|sddefault\.jpg|maxresdefault\.jpg)+/,
 		video_id: /(?:[?&]v=|embed\/|shorts\/)([^&?]{11})/,
