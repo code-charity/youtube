@@ -2,15 +2,33 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// Returns the source of `signature = function (...) { ... };`, found by
+// matching braces from the function's opening brace, so it does not depend
+// on how the body is formatted. The functions read here have no braces
+// inside strings, comments or regular expressions.
 function extractFunction (source, signature) {
 	const start = source.indexOf(signature);
-	const end = source.indexOf('\n};', start);
+	const open = start < 0 ? -1 : source.indexOf('{', start);
 
-	if (start < 0 || end < 0) {
+	if (open < 0) {
 		throw new Error(signature + ' was not found');
 	}
 
-	return source.slice(start, end + 3);
+	let depth = 0;
+
+	for (let i = open; i < source.length; i++) {
+		if (source[i] === '{') {
+			depth++;
+		} else if (source[i] === '}') {
+			depth--;
+
+			if (depth === 0) {
+				return source.slice(start, i + 1) + ';';
+			}
+		}
+	}
+
+	throw new Error(signature + ' has no closing brace');
 }
 
 function timeOptions (hour12) {
@@ -45,6 +63,8 @@ function scheduleAt (hour, from, to) {
 		schedule_time_to: to
 	};
 	const context = {
+		// Intentionally minimal: schedule() only calls new Date().getHours().
+		// Extend this stub if schedule() starts using other Date methods.
 		Date: class {
 			getHours () {
 				return hour;
@@ -99,5 +119,17 @@ describe('Night mode schedule time picker', () => {
 		expect(scheduleAt(3, from, to)).toBe(false);
 		expect(scheduleAt(12, from, to)).toBe(false);
 		expect(scheduleAt(20, from, to)).toBe(true);
+	});
+
+	test('a 7 pm to 11 pm schedule starts at 7 pm and ends at 11 pm', () => {
+		const values = Object.fromEntries(timeOptions(true).map(option => [option.text, option.value]));
+		const from = values['07:00 pm'];
+		const to = values['11:00 pm'];
+
+		// The start hour is included and the end hour is not.
+		expect(scheduleAt(18, from, to)).toBe(false);
+		expect(scheduleAt(19, from, to)).toBe(true);
+		expect(scheduleAt(22, from, to)).toBe(true);
+		expect(scheduleAt(23, from, to)).toBe(false);
 	});
 });

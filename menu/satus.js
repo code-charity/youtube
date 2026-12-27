@@ -1678,6 +1678,8 @@ satus.components.time = function (component, skeleton) {
 			hour = i % 12 || 12;
 		}
 
+		// hour is the shown label (12- or 24-hour), value is the stored
+		// 24-hour HH, so each is padded on its own.
 		if (hour < 10) {
 			hour = '0' + hour;
 		}
