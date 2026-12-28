@@ -662,8 +662,15 @@ html[data-page-type='video'][it-player-size='custom'] ytd-app:not([player-fullsc
 --------------------------------------------------------------*/
 
 html[it-player-hide-skip-overlay=true] .ytp-doubletap-ui,
-html[it-player-hide-skip-overlay=true] .ytp-doubletap-ui-legacy {
+html[it-player-hide-skip-overlay=true] .ytp-doubletap-ui-legacy,
+html[it-player-hide-skip-overlay=true] .ytp-seek-overlay,
+html[it-player-hide-skip-overlay=true] .ytp-unified-seek-wrapper {
     visibility: hidden;
+}
+
+/* The unified seek animation otherwise makes the timestamp controls transparent. */
+html[it-player-hide-skip-overlay=true] .ytp-unified-seek-hide-controls .ytp-chrome-controls {
+    opacity: 1;
 }
 
 /*--------------------------------------------------------------
