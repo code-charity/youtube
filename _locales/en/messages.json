@@ -1224,6 +1224,9 @@
   "quality": {
     "message": "Quality"
   },
+  "quality60fps": {
+    "message": "Quality (60fps videos)"
+  },
   "qualityWhenRunningOnBattery": {
     "message": "Quality, when running on battery"
   },

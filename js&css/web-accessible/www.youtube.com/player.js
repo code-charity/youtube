@@ -570,7 +570,29 @@ ImprovedTube.playerAutofullscreen = function () {
 /*------------------------------------------------------------------------------
 QUALITY
 ------------------------------------------------------------------------------*/
-ImprovedTube.playerQuality = function (quality = this.storage.player_quality) {
+ImprovedTube.defaultQuality = function () {
+	const quality60fps = this.storage.player_quality_60fps;
+	// labels only include the frame rate above 30 fps ("1080p", "2160p60")
+	if (quality60fps && quality60fps !== 'disabled'
+		&& this.elements.player?.getAvailableQualityData?.()?.some(level => /p\d/.test(level.qualityLabel))) {
+		this.quality60fpsApplied = true;
+		return quality60fps;
+	}
+	const quality = this.storage.player_quality;
+	// YouTube keeps the quality for the next video, so reset it if there is no regular one
+	if (this.quality60fpsApplied && (!quality || quality === 'disabled')) {
+		this.quality60fpsApplied = false;
+		return 'auto';
+	}
+	return quality;
+};
+
+// called when the setting changes
+ImprovedTube.playerQuality60fps = function () {
+	ImprovedTube.playerQuality();
+};
+
+ImprovedTube.playerQuality = function (quality = this.defaultQuality()) {
   var playlistQ = this.storage.player_quality_playlist;
   var isPlaylist = !!(
     new URLSearchParams(location.search).has('list') ||
@@ -682,7 +704,7 @@ ImprovedTube.playerQualityFullScreen = function () {
     );
     var finalTarget = isFs ? fsq
         : (isPlaylist && playlistQ && playlistQ !== 'disabled') ? playlistQ
-        : ImprovedTube.storage.player_quality;
+        : ImprovedTube.defaultQuality();
     var desired = map[finalTarget] || finalTarget;
 
     var player = ImprovedTube.elements && ImprovedTube.elements.player;
