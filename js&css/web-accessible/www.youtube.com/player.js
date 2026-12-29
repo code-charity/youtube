@@ -3297,6 +3297,7 @@ ImprovedTube.redirectShortsToWatch = function () {
             // (sessionStorage) and per video, and let the same Short play instead
             // if it comes straight back within the guard window. A different
             // video, or the same one after the window, is still redirected.
+            // Stored value shape in sessionStorage: { videoId: string, at: number } (epoch ms).
             const redirectKey = 'it-shorts-redirected';
             const redirectGuardMs = 10000; // how long YouTube may take to bounce /watch back to /shorts
             const now = Date.now();

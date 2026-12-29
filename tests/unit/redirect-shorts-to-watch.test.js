@@ -87,6 +87,17 @@ describe('redirectShortsToWatch', () => {
 		expect(replaced).toHaveLength(1);
 	});
 
+	test('redirects the same Short again at the exact guard boundary (now - lastAt === redirectGuardMs)', () => {
+		const now = { value: 1000 };
+		const { context, replaced } = createContext(now);
+
+		context.ImprovedTube.redirectShortsToWatch();
+		now.value = 11000;
+		context.ImprovedTube.redirectShortsToWatch();
+
+		expect(replaced).toHaveLength(2);
+	});
+
 	test('redirects the same Short again once the guard has expired', () => {
 		const now = { value: 1000 };
 		const { context, replaced } = createContext(now);
