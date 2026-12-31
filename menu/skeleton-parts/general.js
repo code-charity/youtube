@@ -95,6 +95,18 @@ extension.skeleton.main.layers.section.general = {
 					component: 'switch',
 					text: 'hideCommunityPostsOnHome'
 				},
+				hide_mixes: {
+					component: 'switch',
+					text: 'hideMixes',
+					id: 'hide-mixes',
+					tags: 'radio block'
+				},
+				hide_playlists_podcasts: {
+					component: 'switch',
+					text: 'hidePlaylistsPodcasts',
+					id: 'hide-playlists-podcasts',
+					tags: 'block'
+				},
 				remove_playables: {
 					component: 'switch',
 					text: 'removePlayables',

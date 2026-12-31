@@ -230,6 +230,16 @@ html[it-pathname='/'][it-remove-playables="true"] ytd-rich-section-renderer:has(
 	display: none !important;
 }
 /*--------------------------------------------------------------
+# HIDE MIXES / PLAYLISTS & PODCASTS (home feed and list next to player)
+# Mix IDs start with "RD". Podcasts are playlists too, only their translated badge differs.
+--------------------------------------------------------------*/
+html[it-pathname='/'][it-hide-mixes="true"] ytd-rich-item-renderer:has([class*="content-id-RD"] yt-collection-thumbnail-view-model),
+html[it-hide-mixes="true"] ytd-watch-next-secondary-results-renderer yt-lockup-view-model:has([class*="content-id-RD"] yt-collection-thumbnail-view-model),
+html[it-pathname='/'][it-hide-playlists-podcasts="true"] ytd-rich-item-renderer:has([class*="content-id-"]:not([class*="content-id-RD"]) yt-collection-thumbnail-view-model),
+html[it-hide-playlists-podcasts="true"] ytd-watch-next-secondary-results-renderer yt-lockup-view-model:has([class*="content-id-"]:not([class*="content-id-RD"]) yt-collection-thumbnail-view-model) {
+	display: none !important;
+}
+/*--------------------------------------------------------------
 # REMOVE TOP LIVE GAMES
 --------------------------------------------------------------*/
 html[it-pathname='/'][it-remove-top-live-games="true"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-gaming]),

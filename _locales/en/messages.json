@@ -765,6 +765,9 @@
   "hideLogo": {
     "message": "Logo: Hide!"
   },
+  "hideMixes": {
+    "message": "Hide mixes on Home and in related videos"
+  },
   "hideMore": {
     "message": "Hide '...'"
   },
@@ -779,6 +782,9 @@
   },
   "hidePlaylist": {
     "message": "Hide playlist"
+  },
+  "hidePlaylistsPodcasts": {
+    "message": "Hide playlists and podcasts on Home and in related videos"
   },
   "hideProgressBarPreview": {
     "message": "Hide progress bar preview"
