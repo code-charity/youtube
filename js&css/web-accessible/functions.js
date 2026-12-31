@@ -136,7 +136,6 @@ ImprovedTube.ytElementsHandler = function (node) {
 		|| name === 'YT-SUBSCRIBE-BUTTON-VIEW-MODEL'
 		|| (name === 'YTD-BUTTON-RENDERER' && node.classList.contains('ytd-c4-tabbed-header-renderer'))) {
 		ImprovedTube.blocklistChannel(node);
-		ImprovedTube.elements.subscribe_button = node;
 		ImprovedTube.improvedtubeYoutubeButtonsUnderPlayer();
 	} else if (id === 'chat-messages') {
 		var chatRoot = node.closest('yt-live-chat-renderer, ytd-live-chat-frame, #chat-container');
