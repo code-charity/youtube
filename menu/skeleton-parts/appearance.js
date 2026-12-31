@@ -227,6 +227,11 @@ extension.skeleton.main.layers.section.appearance.on.click.player = {
 					component: "switch",
 					text: "hideEndscreen"
 				},
+				player_classic_endscreen: {
+					component: "switch",
+					text: "classicEndscreen",
+					tags: "end,suggestions,recommendations,videowall,grid,12"
+				},
 				player_hide_lastframe: {
 					component: "switch",
 					text: "hideLastframe"
