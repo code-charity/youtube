@@ -744,6 +744,9 @@
   "hideEndscreen": {
     "message": "Hide endcards"
   },
+  "showMoreEndscreenVideos": {
+	  "message": "Show 12 end screen videos"
+  },
   "hideLastframe": {
     "message": "Hide ended video (last frame)"
   },
