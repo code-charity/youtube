@@ -852,7 +852,7 @@ extension.skeleton.main.layers.section.appearance.on.click.hide_detail_button = 
 						text: "hidden",
 						value: "hidden"
 					}],
-					tags: "hide,remove"
+					tags: "hide,remove,ask,gemini,ai,sidebar"
 				},
 				hide_download_button: {
 					component: "select",
@@ -1213,7 +1213,8 @@ extension.skeleton.main.layers.section.appearance.on.click.sidebar = {
 			},
 			hide_sidebar: {
 				component: "switch",
-				text: 'Hide_sidebar'
+				text: 'Hide_sidebar',
+				tags: "hide,remove,right,panel,sidebar"
 			},
 			side_panels: {
 				component: "select",
