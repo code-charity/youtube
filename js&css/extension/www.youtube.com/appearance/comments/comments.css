@@ -40,6 +40,46 @@ html[it-blur-comment-images='true'] ytw-comment-image-attachment-view-model:hove
 	filter: blur(0) !important;
 }
 /*--------------------------------------------------------------
+# VOICE REPLIES
+--------------------------------------------------------------*/
+html[it-play-voice-replies='true'] .it-voice-reply-unavailable,
+html[it-voice-replies='true'] .it-voice-reply-unavailable,
+html[it-comment-voice-replies='true'] .it-voice-reply-unavailable {
+	display: none !important;
+}
+
+.it-voice-reply-player {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 0;
+}
+
+.it-voice-reply-player .it-voice-reply-play-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--yt-spec-10-percent-layer, rgba(128, 128, 128, .2));
+	color: var(--yt-spec-text-primary, currentColor);
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.it-voice-reply-player .it-voice-reply-play-button:hover {
+	background: var(--yt-spec-20-percent-layer, rgba(128, 128, 128, .35));
+}
+
+.it-voice-reply-player .it-voice-reply-audio {
+	height: 32px;
+	max-width: 320px;
+}
+/*--------------------------------------------------------------
 # SQUARED USER IMAGES
 --------------------------------------------------------------*/
 html[it-squared-user-images='true'] #avatar.ytd-shelf-renderer,
