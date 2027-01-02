@@ -73,6 +73,17 @@ html[it-hide-ask-button='hidden'] tp-yt-paper-listbox tp-yt-paper-item:has(svg p
 html[it-hide-ask-button='icons_only'] #menu button:has(svg path[d^="M480-80q0-83-31.5"]) div:nth-child(2),
 html[it-hide-ask-button='icons_only'] #menu button:has(svg path[d^="M480-80q0-83-31.5"]) .yt-spec-button-shape-next__button-text-content,
 html[it-hide-ask-button='icons_only'] tp-yt-paper-listbox tp-yt-paper-item:has(svg path[d^="M480-80q0-83-31.5"])  yt-formatted-string,
+	/*------# HIDE ASK BUTTON EVERYWHERE ELSE (issue #4616) ------*/
+	/* New watch page layout: the right sidebar has a chip bar (#chips) holding
+	   Related/Comments/Description and the Gemini "Ask" entry. */
+html[it-hide-ask-button='hidden'] #secondary #chips :is(yt-chip-cloud-chip-renderer, chip-view-model, yt-button-view-model, button-view-model, yt-button-shape):has(svg path[d^="M480-80q0-83-31.5"]),
+html[it-hide-ask-button='hidden'] #secondary #chips :is(yt-chip-cloud-chip-renderer, chip-view-model, yt-button-view-model, button-view-model, yt-button-shape):has([aria-label="Ask" i], [aria-label^="Ask about" i], [aria-label="Ask YouTube" i], [title="Ask" i]),
+html[it-hide-ask-button='icons_only'] #secondary #chips :is(yt-chip-cloud-chip-renderer, chip-view-model, yt-button-view-model, button-view-model, yt-button-shape):has(svg path[d^="M480-80q0-83-31.5"]) :is(.yt-core-attributed-string, yt-formatted-string, .yt-spec-button-shape-next__button-text-content),
+	/* The Ask panel itself (opened by that chip/button). */
+html[it-hide-ask-button='hidden'] ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"],
+html[it-hide-ask-button='hidden'] yt-video-description-youchat-section-view-model,
+html[it-hide-ask-button='hidden'] yt-player-quick-action-buttons > *:has(> button[aria-label="Ask" i]),
+html[it-hide-ask-button='hidden'] yt-searchbox [client-ve-type="307188"],
 	/*------# HIDE DOWNLOAD BUTTON------*/ /*TODO: UPDATE FOR NEW UI*/
 html[it-hide-download-button='hidden']	ytd-download-button-renderer,
 html[it-hide-download-button='icons_only'] ytd-download-button-renderer #text,
