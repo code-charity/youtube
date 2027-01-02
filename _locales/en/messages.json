@@ -741,6 +741,9 @@
   "hideDetails": {
     "message": "Hide details"
   },
+  "classicEndscreen": {
+    "message": "Classic end screen (up to 12 suggestions instead of 3)"
+  },
   "hideEndscreen": {
     "message": "Hide endcards"
   },

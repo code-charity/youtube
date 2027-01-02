@@ -6,6 +6,7 @@
 # Transparent background
 # Hide annotations
 # Hide endscreen
+# Classic endscreen
 # Hide cards
 # Hide "Includes Paid Promotion"
 # Show cards on mouse hover
@@ -282,6 +283,18 @@ html[it-player-show-cards-on-mouse-hover='true'] .html5-video-player:hover .ytp-
 html[it-player-show-cards-on-mouse-hover='true'] .html5-video-player:hover .ytp-cards-button,
 html[it-player-show-cards-on-mouse-hover='true'] .html5-video-player:hover .ytp-cards-teaser {
 	display: block !important;
+}
+
+/*--------------------------------------------------------------
+# CLASSIC ENDSCREEN
+  YouTube still fills its old video wall, but hides it behind a grid of 3.
+  (Not while the wall is empty, closed or replaced by the autoplay countdown.)
+--------------------------------------------------------------*/
+html[it-player-classic-endscreen='true']:not([it-player-hide-endscreen='true']) .html5-video-player.ended-mode .videowall-endscreen:not(.ytp-endscreen-takeover):not([style*='display: none']):has(.ytp-videowall-still) {
+	display: block !important;
+}
+html[it-player-classic-endscreen='true']:not([it-player-hide-endscreen='true']) .html5-video-player.ended-mode:has(.videowall-endscreen:not(.ytp-endscreen-takeover):not([style*='display: none']) .ytp-videowall-still) .ytp-fullscreen-grid {
+	display: none !important;
 }
 
 /*--------------------------------------------------------------
