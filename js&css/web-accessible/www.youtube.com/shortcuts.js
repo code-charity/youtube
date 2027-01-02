@@ -565,11 +565,8 @@ ImprovedTube.shortcutReport = function () {
 4.7.24 SUBSCRIBE
 ------------------------------------------------------------------------------*/
 ImprovedTube.shortcutSubscribe = function () {
-	// YouTube keeps hidden pages in the DOM, so only look at the video page being shown
 	const container = document.querySelector('ytd-watch-flexy[role="main"] ytd-watch-metadata #subscribe-button');
-	// once subscribed, the first button is an invisible "Unsubscribe", the visible one opens the notification menu
 	const button = container?.querySelector('[subscribed] #notification-preference-button button') || container?.querySelector('button');
-	// the click has to land on the inner <button>, its wrapper ignores it
 	button?.click();
 };
 /*------------------------------------------------------------------------------
