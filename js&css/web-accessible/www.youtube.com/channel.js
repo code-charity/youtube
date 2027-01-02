@@ -10,8 +10,8 @@ ImprovedTube.channelDefaultTab = function (a) {
 	var option = this.storage.channel_default_tab;
 
 	if (option && option !== '/' && a && a.parentNode && a.parentNode.id !== 'contenteditable-root') {
-		if (this.regex.channel_home_page.test(a.href) && !a.href.endsWith(option)) {
-			a.href = a.href.replace(this.regex.channel_home_page_postfix, '') + option;
+		if (this.regex.channel_home_page.test(a.pathname) && !a.pathname.endsWith(option)) {
+			a.pathname = a.pathname.replace(this.regex.channel_home_page_postfix, '') + option;
 
 			a.addEventListener('click', function (event) {
 				event.stopPropagation();
