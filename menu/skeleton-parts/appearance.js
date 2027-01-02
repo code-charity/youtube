@@ -972,6 +972,12 @@ extension.skeleton.main.layers.section.appearance.on.click.comments = {
 					value: "hidden"
 				}]
 			},
+			play_voice_replies: {
+				component: "switch",
+				text: "playVoiceReplies",
+				value: false,
+				tags: "voice,audio,reply,comment"
+			},
 			comments_sidebar: {
 				component: "switch",
 				text: "sidebar",
