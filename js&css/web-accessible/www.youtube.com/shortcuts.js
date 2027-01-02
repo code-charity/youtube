@@ -69,6 +69,11 @@ ImprovedTube.shortcutsInit = function () {
 				if (document.hidden) resetPressedKeys();
 			});
 			document.addEventListener('yt-navigate-start', resetPressedKeys);
+			// Entering or leaving fullscreen can swallow the keyup of the key that
+			// triggered it (e.g. "f" or a fullscreen shortcut), leaving that key
+			// stuck in pressed.keys and disabling every shortcut.
+			document.addEventListener('fullscreenchange', resetPressedKeys);
+			document.addEventListener('webkitfullscreenchange', resetPressedKeys);
 		}
 	} else {
 		// no shortcuts means we dont need 'listeners', uninstall all
@@ -189,6 +194,7 @@ ImprovedTube.shortcutsListeners = {
 },
 	'improvedtube-blur': function () {
 		ImprovedTube.input.pressed.keys.clear();
+		ImprovedTube.input.cancelled.clear();
 		ImprovedTube.input.pressed.wheel = 0
 		ImprovedTube.input.pressed.alt = false;
 		ImprovedTube.input.pressed.ctrl = false;
