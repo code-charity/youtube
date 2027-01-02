@@ -280,13 +280,13 @@ ImprovedTube.blocklistObserver = new MutationObserver(function (mutationList) {
 				|| ((video && mutation.target?.classList.contains('ytd-video-preview')) ? ImprovedTube.elements.observerList.find(a => a.id == 'thumbnail' && a.href?.match(ImprovedTube.regex.video_id)?.[1] === video)?.parentNode?.__dataHost?.__data?.data?.shortBylineText?.runs?.[0]?.navigationEndpoint?.commandMetadata?.webCommandMetadata?.url?.match(ImprovedTube.regex.channel)?.groups?.name : null),
 			blockedElement = ImprovedTube.blocklistElementTypeHelper(mutation.target);
 
-		if (!blockedElement) return; // unknown thumbnail cell type, bail out
+		if (!blockedElement) continue;
 
 		if (!video) {
 			// no video ID means monitored thumbnail/video-preview node went inactive
 			blockedElement.classList.remove('it-blocklisted-video');
 			blockedElement.classList.remove('it-blocklisted-channel');
-			return;
+			continue;
 		}
 
 		if (ImprovedTube.storage.blocklist?.videos[video]) {
@@ -294,7 +294,7 @@ ImprovedTube.blocklistObserver = new MutationObserver(function (mutationList) {
 		} else {
 			blockedElement.classList.remove('it-blocklisted-video');
 		}
-		if (!channel) return;
+		if (!channel) continue;
 		if (ImprovedTube.storage.blocklist?.channels[channel]) {
 			blockedElement.classList.add('it-blocklisted-channel');
 		} else {
@@ -320,7 +320,7 @@ ImprovedTube.blocklistElementTypeHelper = function (node) {
 	if (node.classList.contains('ytLockupViewModelContentImage')) {
 		return node.closest('ytd-rich-item-renderer') || node.closest('yt-lockup-view-model');
 	}
-	switch (node.parentNode.className.replace('style-scope ', '')) {
+	switch (node.parentNode?.className?.replace('style-scope ', '')) {
 		case 'ytd-compact-video-renderer':
 			// list next to player
 			// node.parentNode.__dataHost.$.dismissible;
@@ -343,7 +343,7 @@ ImprovedTube.blocklistElementTypeHelper = function (node) {
 			// search results
 		case 'ytd-video-preview':
 			// subscriptions/search thumbnail video-preview
-			return node.parentNode.parentNode.parentNode;
+			return node.parentNode.parentNode?.parentNode;
 
 		case 'ytd-grid-video-renderer':
 			// channel home screen grid
