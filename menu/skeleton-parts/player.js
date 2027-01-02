@@ -1958,6 +1958,19 @@ extension.skeleton.main.layers.section.player.on.click = {
 				}
 			}
 		},
+		player_quality_60fps: {
+			component: 'select',
+			text: 'quality60fps',
+			id: 'player_quality_60fps',
+			options: function () {
+				return extension.skeleton.main.layers.section.player.on.click.section_1.player_quality.options;
+			},
+			on: {
+				render: function () {
+					extension.skeleton.main.layers.section.player.on.click.section_1.player_quality.on.render.call(this);
+				}
+			}
+		},
 		player_quality_without_focus: {
 			component: 'select',
 			text: 'qualityWithoutFocus',
@@ -2171,6 +2184,7 @@ extension.skeleton.main.layers.section.player.on.click = {
 						document.getElementById('player_quality').dispatchEvent(new CustomEvent('render'));
 						document.getElementById('player_codecs').dispatchEvent(new CustomEvent('render'));
 						document.getElementById('optimize_codec_for_hardware_acceleration').dispatchEvent(new CustomEvent('render'));
+						document.getElementById('player_quality_60fps')?.dispatchEvent(new CustomEvent('render'));
 						document.getElementById('player_quality_without_focus').dispatchEvent(new CustomEvent('render'));
 						document.getElementById('full_screen_quality')?.dispatchEvent(new CustomEvent('render'));
 						document.getElementById('player_quality_playlist')?.dispatchEvent(new CustomEvent('render'))
