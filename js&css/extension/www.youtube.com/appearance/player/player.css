@@ -283,6 +283,20 @@ html[it-player-show-cards-on-mouse-hover='true'] .html5-video-player:hover .ytp-
 html[it-player-show-cards-on-mouse-hover='true'] .html5-video-player:hover .ytp-cards-teaser {
 	display: block !important;
 }
+/*--------------------------------------------------------------
+# SHOW MORE ENDSCREEN VIDEOS
+--------------------------------------------------------------*/
+html[it-player-endscreen-grid='true'] .html5-video-player {
+	container: it-player / size;
+}
+@container it-player (min-height: 500px) and (min-width: 450px) {
+	html[it-player-endscreen-grid='true'] .ytp-fullscreen-grid-stills-container {
+		grid-template-columns: repeat(6, 1fr) !important;
+	}
+	html[it-player-endscreen-grid='true'] .ytp-fullscreen-grid-stills-container .ytp-modern-videowall-still {
+		display: flex !important;
+	}
+}
 
 /*--------------------------------------------------------------
 # HIDE "SCROLL FOR DETAILS"
