@@ -1094,44 +1094,81 @@ extension.features.clickableLinksInVideoDescriptions = function () {
 /*--------------------------------------------------------------
 # CHANGE THE NUMBER OF THUMBNAILS PER ROW
 --------------------------------------------------------------*/
-extension.features.changeThumbnailsPerRow = async function () {
-	var value = await extension.storage.get('change_thumbnails_per_row');
+extension.features.changeThumbnailsPerRow = function () {
+	const feature = extension.features.changeThumbnailsPerRow,
+		isSet = (value) => !(!value || value === 'null' || value === 'default');
 
-	if (!value || value === 'null' || value === 'default')
-		return;
+	// YouTube keeps visited pages in the DOM, so decide for each grid instead of by the current URL
+	const getValue = (element) => {
+		const general = extension.storage.get('change_thumbnails_per_row'),
+			channel = extension.storage.get('channel_thumbnails_per_row');
 
-	const applyGridLayout = () => {
-		//Check if we are on the subscriptions page
-		if (location.href.indexOf('feed/subscriptions') !== -1) {
-			document.querySelectorAll('[style]').forEach(el => {
-				if (el.style.getPropertyValue('--ytd-rich-grid-items-per-row')) {
-					el.style.setProperty('--ytd-rich-grid-items-per-row', value);
-					el.style.setProperty('--ytd-rich-grid-item-min-width', '220px');
-					el.style.setProperty('--ytd-rich-grid-item-max-width', '1fr');
-				}
-			});
-		} else {
-			const grid = document.querySelector('ytd-rich-grid-renderer');
-			if (grid) {
-				// Apply custom values
-				grid.style.setProperty('--ytd-rich-grid-items-per-row', value);
-				grid.style.setProperty('--ytd-rich-grid-item-min-width', '220px');
-				grid.style.setProperty('--ytd-rich-grid-item-max-width', '1fr');
-			}
-			const shelf = document.querySelector('ytd-rich-shelf-renderer');
-			if (shelf) {
-				// Apply custom values
-				shelf.style.setProperty('--ytd-rich-grid-items-per-row', value);
-			}
+		if (channel && channel !== 'null' && channel !== 'general' && element.closest('ytd-browse[page-subtype="channels"]')) {
+			return channel;
+		}
+
+		return general;
+	};
+
+	// Only write real changes, because the observer below also watches the style of the grids
+	const setProperty = (element, name, value) => {
+		if (element.style.getPropertyValue(name) !== value) {
+			element.style.setProperty(name, value);
 		}
 	};
 
-	// Apply initially
-	applyGridLayout();
+	const setColumns = (element, value) => {
+		setProperty(element, '--ytd-rich-grid-items-per-row', value);
+		setProperty(element, '--ytd-rich-grid-item-min-width', '220px');
+		setProperty(element, '--ytd-rich-grid-item-max-width', '1fr');
+	};
 
-	// Reapply when YouTube replaces content
-	const observer = new MutationObserver(applyGridLayout);
-	observer.observe(document.body, { childList: true, subtree: true });
+	const applyGridLayout = () => {
+		document.querySelectorAll('ytd-rich-grid-renderer').forEach((grid) => {
+			const value = getValue(grid);
+
+			// styles.css combines this attribute with "Thumbnail size"
+			grid.toggleAttribute('it-thumbnails-per-row', isSet(value));
+
+			if (isSet(value)) {
+				const shelf = grid.querySelector('ytd-rich-shelf-renderer');
+
+				setColumns(grid, value);
+
+				if (shelf) {
+					setProperty(shelf, '--ytd-rich-grid-items-per-row', value);
+				}
+
+				// YouTube resets the columns on resize and when returning to a page (observing a grid again is a no-op)
+				feature.observer.observe(grid, { attributes: true, attributeFilter: ['style'] });
+			}
+		});
+
+		// The subscriptions page also sets the columns on other elements
+		if (location.href.indexOf('feed/subscriptions') !== -1) {
+			document.querySelectorAll('[style]').forEach((element) => {
+				const value = getValue(element);
+
+				if (isSet(value) && element.style.getPropertyValue('--ytd-rich-grid-items-per-row')) {
+					setColumns(element, value);
+				}
+			});
+		}
+	};
+
+	// Reapply when YouTube replaces content (one observer, it always reads the current settings)
+	if (!feature.observer
+		&& (isSet(extension.storage.get('change_thumbnails_per_row')) || isSet(extension.storage.get('channel_thumbnails_per_row')))) {
+		feature.observer = new MutationObserver(applyGridLayout);
+		feature.observer.observe(document.body, { childList: true, subtree: true });
+	}
+
+	applyGridLayout();
+};
+
+// Called by the storage listener when the channel setting changes
+extension.features.channelThumbnailsPerRow = function () {
+	extension.features.changeThumbnailsPerRow();
 };
 
 /*--------------------------------------------------------------

@@ -1722,6 +1722,9 @@
   "contrast": {
     "message": "Contrast"
   },
+  "sameAsGeneral": {
+    "message": "Same as General"
+  },
   "saturation": {
     "message": "Saturation"
   },

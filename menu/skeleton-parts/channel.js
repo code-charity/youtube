@@ -46,6 +46,54 @@ extension.skeleton.main.layers.section.channel = {
 					value: '/releases'
 				}]
 			},
+			channel_thumbnails_per_row: {
+				component: 'select',
+				text: 'changeThumbnailsPerRow',
+				options: [{
+					text: 'sameAsGeneral',
+					value: 'general'
+				}, {
+					text: 'default',
+					value: 'default'
+				}, {
+					text: '1',
+					value: '1'
+				}, {
+					text: '2',
+					value: '2'
+				}, {
+					text: '3',
+					value: '3'
+				}, {
+					text: '4',
+					value: '4'
+				}, {
+					text: '5',
+					value: '5'
+				}, {
+					text: '6',
+					value: '6'
+				}, {
+					text: '7',
+					value: '7'
+				}, {
+					text: '8',
+					value: '8'
+				}, {
+					text: '9',
+					value: '9'
+				}, {
+					text: '10',
+					value: '10'
+				}, {
+					text: '11 (experimental)',
+					value: '11'
+				}, {
+					text: '12 (experimental)',
+					value: '12'
+				}],
+				tags: 'channel change thumbnails videos per row columns'
+			},
 			channel_trailer_autoplay: {
 				component: 'switch',
 				text: 'trailerAutoplay',
