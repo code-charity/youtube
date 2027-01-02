@@ -605,6 +605,10 @@ ImprovedTube.playerHideProgressPreview = function () {
 };
 
 ImprovedTube.playerOnEnded = function (event) {
+	const player = ImprovedTube.elements.player || event?.target?.closest?.('.html5-video-player, #movie_player');
+	if (!player || !player.classList.contains('ad-showing')) {
+		ImprovedTube.user_interacted = false;
+	}
 	ImprovedTube.playlistUpNextAutoplay(event);
 
 	ImprovedTube.messages.send({
