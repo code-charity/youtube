@@ -83,6 +83,28 @@ describe('Issue #3986: shortcut stuck-key recovery', () => {
 		expect(improvedTube.input.pressed.keys.size).toBe(0);
 	});
 
+	test('fullscreenchange clears the stuck key', () => {
+		const { improvedTube, doc } = loadShortcuts();
+		improvedTube.input.pressed.keys.add(70);
+		doc.dispatchEvent(new Event('fullscreenchange'));
+		expect(improvedTube.input.pressed.keys.size).toBe(0);
+	});
+
+	test('webkitfullscreenchange clears the stuck key', () => {
+		const { improvedTube, doc } = loadShortcuts();
+		improvedTube.input.pressed.keys.add(70);
+		doc.dispatchEvent(new Event('webkitfullscreenchange'));
+		expect(improvedTube.input.pressed.keys.size).toBe(0);
+	});
+
+	test('recovery also clears stale cancelled keyup state', () => {
+		const { improvedTube, win } = loadShortcuts();
+		improvedTube.input.pressed.keys.add(70);
+		improvedTube.input.cancelled.add(70);
+		win.dispatchEvent(new Event('blur'));
+		expect(improvedTube.input.cancelled.size).toBe(0);
+	});
+
 	test('visibilitychange while still visible does NOT clear (only on hide)', () => {
 		const { improvedTube, doc } = loadShortcuts();
 		improvedTube.input.pressed.keys.add(70);
