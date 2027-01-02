@@ -356,7 +356,10 @@ SUBTITLES LANGUAGE
 ------------------------------------------------------------------------------*/
 ImprovedTube.subtitlesLanguage = function () {
 	const option = this.storage.subtitles_language;
-	if (!option) return;
+	const target = this.storage.subtitles_translation_language;
+	const preferTrack = option && option !== 'default';
+	const translate = target && target !== 'off';
+	if (!preferTrack && !translate) return;
 
 	this.retryPlayerAction(() => {
 		const player = this.elements.player;
@@ -365,7 +368,18 @@ ImprovedTube.subtitlesLanguage = function () {
 		const tracklist = player.getOption('captions', 'tracklist', {includeAsr: true});
 		if (!tracklist?.length) return false;
 
-		const matchedTrack = tracklist.find(track => track.languageCode.includes(option) && (!track.vss_id.includes("a.") || this.storage.auto_generate));
+		const eligible = track => !track.vss_id.includes("a.") || this.storage.auto_generate;
+		let matchedTrack = preferTrack && tracklist.find(track => track.languageCode.includes(option) && eligible(track));
+		if (!matchedTrack && translate) {
+			matchedTrack = tracklist.find(track =>
+				(track.languageCode === target || track.languageCode.startsWith(target + '-')) && eligible(track));
+			if (!matchedTrack) {
+				const source = tracklist.find(eligible);
+				const languages = player.getOption('captions', 'translationLanguages');
+				const translationLanguage = languages?.find(language => language.languageCode === target);
+				if (source && translationLanguage) matchedTrack = {...source, translationLanguage};
+			}
+		}
 		if (!matchedTrack) return 'stop';
 
 		const subtitlesState = player.isSubtitlesOn();

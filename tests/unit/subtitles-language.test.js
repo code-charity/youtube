@@ -18,13 +18,14 @@ function loadSubtitlesLanguage(context) {
 	vm.runInContext(source.slice(start, end), context);
 }
 
-function createContext(tracklist) {
+function createContext(tracklist, translationLanguages = []) {
 	let subtitlesOn = false;
 	const selectedTracks = [];
 	const pendingRetries = [];
 	const player = {
 		tracklist,
-		getOption: (module, option) => module === 'captions' && option === 'tracklist' ? player.tracklist : undefined,
+		translationLanguages,
+		getOption: (module, option) => module === 'captions' ? player[option] : undefined,
 		setOption: (module, option, value) => {
 			selectedTracks.push(value);
 			// YouTube turns subtitles on whenever a caption track is set.
@@ -55,6 +56,55 @@ const english = {languageCode: 'en', vss_id: '.en'};
 const french = {languageCode: 'fr', vss_id: '.fr'};
 
 describe('subtitles language', () => {
+	const frenchAsr = {languageCode: 'fr', vss_id: 'a.fr'};
+	const target = {languageCode: 'en', languageName: 'English'};
+
+	test('translates French auto-generated captions while preserving the off state', () => {
+		const {context, selectedTracks, subtitlesOn} = createContext([frenchAsr], [target]);
+		context.ImprovedTube.storage = {subtitles_language: 'default', subtitles_translation_language: 'en', auto_generate: true};
+
+		context.ImprovedTube.subtitlesLanguage();
+
+		expect(selectedTracks).toEqual([{...frenchAsr, translationLanguage: target}]);
+		expect(frenchAsr).not.toHaveProperty('translationLanguage');
+		expect(subtitlesOn()).toBe(false);
+	});
+
+	test.each([
+		['alone', [english], 'default'],
+		['after French', [french, english], undefined],
+		['with a regional code', [french, {languageCode: 'en-GB', vss_id: '.en-GB'}], 'de']
+	])('selects the native English track %s without translation', (_, tracks, preference) => {
+		const {context, selectedTracks} = createContext(tracks, [target]);
+		context.ImprovedTube.storage = {subtitles_language: preference, subtitles_translation_language: 'en'};
+
+		context.ImprovedTube.subtitlesLanguage();
+
+		expect(selectedTracks).toEqual([tracks[tracks.length - 1]]);
+	});
+
+	test('selects the preferred track before translating', () => {
+		const {context, selectedTracks} = createContext([english, french], [target]);
+		context.ImprovedTube.storage = {subtitles_language: 'fr', subtitles_translation_language: 'en'};
+
+		context.ImprovedTube.subtitlesLanguage();
+
+		expect(selectedTracks).toEqual([french]);
+	});
+
+	test.each([
+		['the target is unavailable', 'de', true],
+		['translation is off', 'off', true],
+		['auto-generated tracks are disabled', 'en', false]
+	])('skips translation when %s', (_, language, autoGenerate) => {
+		const {context, selectedTracks} = createContext([frenchAsr], [target]);
+		context.ImprovedTube.storage = {subtitles_language: 'default', subtitles_translation_language: language, auto_generate: autoGenerate};
+
+		context.ImprovedTube.subtitlesLanguage();
+
+		expect(selectedTracks).toEqual([]);
+	});
+
 	test('retries until the caption tracklist loads after SPA navigation (#4407)', () => {
 		const {context, player, selectedTracks, pendingRetries, subtitlesOn} = createContext([]);
 
