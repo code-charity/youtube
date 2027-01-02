@@ -1183,6 +1183,63 @@ extension.features.removeMemberOnly = function () {
 };
 
 /*--------------------------------------------------------------
+# FILTER FEED VIDEOS BY AGE
+--------------------------------------------------------------*/
+extension.features.feedVideoMaxAge = function () {
+	const feature = extension.features.feedVideoMaxAge;
+	const cutoff = Number(extension.storage.get('feed_video_max_age'));
+	const renderers = 'ytd-rich-item-renderer, ytd-grid-video-renderer, ytd-video-renderer';
+	const cardSelector = renderers + ', yt-lockup-view-model:not(:is(' + renderers + ') *)';
+	const hiddenClass = 'it-feed-video-age-hidden';
+	const units = { d: 1, w: 7, m: 30, y: 365 };
+	const ageLabel = /^(?:(?:streamed|premiered)\s+)?(\d+)\s*(d(?:ays?)?|w(?:eeks?)?|mo(?:nths?)?|y(?:ears?)?)\s+ago$/i;
+
+	feature.observer?.disconnect();
+	feature.observer = undefined;
+	if (!Number.isFinite(cutoff) || cutoff <= 0 ||
+		(location.pathname !== '/' && location.pathname !== '/feed/subscriptions')) {
+		document.querySelectorAll('.' + hiddenClass).forEach(card => card.classList.remove(hiddenClass));
+		return;
+	}
+
+	function update(card) {
+		const metadata = card.querySelectorAll(
+			'#metadata-line > span, ' +
+			'.ytContentMetadataViewModelDelimiter + .ytContentMetadataViewModelMetadataText, ' +
+			'.yt-content-metadata-view-model-wiz__delimiter + .yt-content-metadata-view-model-wiz__metadata-text'
+		);
+		const tooOld = card.querySelector('a[href^="/watch?v="]') && Array.from(metadata).some(label => {
+			const match = (label.getAttribute('aria-label') || label.textContent).trim().match(ageLabel);
+			return match && Number(match[1]) * units[match[2][0].toLowerCase()] >= cutoff;
+		});
+		card.classList.toggle(hiddenClass, Boolean(tooOld));
+	}
+
+	document.querySelectorAll(cardSelector).forEach(update);
+	feature.observer = new MutationObserver(records => {
+		const cards = new Set();
+		for (const record of records) {
+			const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+			const card = target?.closest(cardSelector);
+			if (card) cards.add(card);
+			for (const node of record.addedNodes) {
+				if (node.nodeType !== Node.ELEMENT_NODE) continue;
+				if (node.matches(cardSelector)) cards.add(node);
+				node.querySelectorAll(cardSelector).forEach(child => cards.add(child));
+			}
+		}
+		cards.forEach(update);
+	});
+	feature.observer.observe(document.documentElement, {
+		subtree: true,
+		childList: true,
+		characterData: true,
+		attributes: true,
+		attributeFilter: ['aria-label', 'href']
+	});
+};
+
+/*--------------------------------------------------------------
 # HIDE 'WATCH LATER' VIDEOS
 --------------------------------------------------------------*/
 extension.features.hideWatchLater = function () {

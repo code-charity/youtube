@@ -11,6 +11,7 @@ window.addEventListener('yt-navigate-finish', function () {
 	extension.features.trackWatchedVideos();
 	extension.features.thumbnailsQuality();
 	extension.features.stickyNavigation();
+	extension.features.feedVideoMaxAge();
 	extension.features.hideSponsoredVideosOnHome?.();
 });
 
@@ -54,6 +55,7 @@ extension.events.on('init', function () {
 	extension.features.openNewTab();
 	extension.features.removeListParamOnNewTab();
 	extension.features.removeMemberOnly();
+	extension.features.feedVideoMaxAge();
 	if (extension.storage.get('auto_video_recovery') === true) { extension.features.autoVideoRecovery(); }
 	if ( extension.storage.get('watch_later_buttons') && extension.storage.get('watch_later_buttons') !== 'disabled' ) { 	extension.features.watchLaterButtons(); }
 	// extension.features.hideSponsoredVideosOnHome?.();
