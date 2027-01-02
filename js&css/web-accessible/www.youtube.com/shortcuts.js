@@ -565,7 +565,9 @@ ImprovedTube.shortcutReport = function () {
 4.7.24 SUBSCRIBE
 ------------------------------------------------------------------------------*/
 ImprovedTube.shortcutSubscribe = function () {
-	this.elements.subscribe_button?.click();
+	const container = document.querySelector('ytd-watch-flexy[role="main"] ytd-watch-metadata #subscribe-button');
+	const button = container?.querySelector('[subscribed] #notification-preference-button button') || container?.querySelector('button');
+	button?.click();
 };
 /*------------------------------------------------------------------------------
 4.7.25 DARK THEME
