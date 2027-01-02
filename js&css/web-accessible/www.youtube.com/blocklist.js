@@ -307,10 +307,14 @@ ImprovedTube.blocklistObserver = new MutationObserver(function (mutationList) {
 ImprovedTube.blocklistLockupChannel = function (node, video) {
 	if (!video || !node.classList?.contains('ytLockupViewModelContentImage')) return;
 
-	const lockup = node.closest('ytd-rich-item-renderer')?.data?.content?.lockupViewModel
-		|| node.closest('ytd-item-section-renderer')?.data?.contents?.find(item => item.lockupViewModel?.contentId === video)?.lockupViewModel;
+	// playlist cards use the playlist ID as contentId, not the video ID (Mixes have no single owner)
+	const list = new URL(node.href).searchParams.get('list'),
+		ids = list && !list.startsWith('RD') ? [video, list] : [video];
 
-	if (lockup?.contentId !== video) return; // reused cell whose data is not updated yet
+	const lockup = node.closest('ytd-rich-item-renderer')?.data?.content?.lockupViewModel
+		|| node.closest('ytd-item-section-renderer')?.data?.contents?.find(item => ids.includes(item.lockupViewModel?.contentId))?.lockupViewModel;
+
+	if (!ids.includes(lockup?.contentId)) return; // reused cell whose data is not updated yet
 
 	return JSON.stringify(lockup).match(/"canonicalBaseUrl":"([^"]+)"/)?.[1]?.match(ImprovedTube.regex.channel)?.groups?.name;
 };
