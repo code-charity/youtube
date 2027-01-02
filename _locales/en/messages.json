@@ -51,6 +51,9 @@
   "Allow_auto_generate": {
     "message": "Allow auto generation"
   },
+  "autoTranslateSubtitlesTo": {
+    "message": "Auto-translate subtitles to"
+  },
   "allow60fps": {
     "message": "Allow 60fps"
   },

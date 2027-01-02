@@ -1183,6 +1183,14 @@ extension.skeleton.main.layers.section.player.on.click = {
 							text: 'Zulu'
 						}]
 					},
+					subtitles_translation_language: {
+						component: 'select',
+						text: 'autoTranslateSubtitlesTo',
+						options: function () {
+							const languages = extension.skeleton.main.layers.section.player.on.click.section_1.subtitles.on.click.subtitles_language.options;
+							return [{value: 'off', text: 'off'}, ...languages.slice(1)];
+						}
+					},
 					auto_generate: {
 						component: 'switch',
 						text: 'Allow_auto_generate'
