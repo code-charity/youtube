@@ -6,13 +6,13 @@
         "message": "Shorts 总是显示控制按钮"
     },
     "shortsAlwaysShowCaptions": {
-        "message": "字母按钮"
+        "message": "字幕按钮"
     },
     "shortsAlwaysShowFullscreen": {
         "message": "全屏按钮"
     },
     "accept": {
-        "message": "接收"
+        "message": "接受"
     },
     "activate": {
         "message": "启用"
@@ -99,13 +99,13 @@
         "message": "询问 Gemini"
     },
     "atHistory": {
-        "message": "“历史”页也如此"
+        "message": "同时应用于“历史记录”页"
     },
     "atSubscriptions": {
-        "message": "“订阅”页也如此"
+        "message": "同时应用于“订阅”页"
     },
     "atTrending": {
-        "message": "“时下流行”页也如此"
+        "message": "同时应用于“时下流行”页"
     },
     "audio": {
         "message": "音频"
@@ -288,7 +288,7 @@
         "message": "折叠订阅栏目"
     },
     "columns": {
-        "message": "额外侧边栏纵列（如果窗口足够宽，避免移动有关视频）"
+        "message": "额外的侧边栏列（如果窗口足够宽，无需移动相关视频）"
     },
     "comments": {
         "message": "评论"
@@ -373,7 +373,7 @@
     },
     "defaultContentCountry": {
         "description": "首页默认显示内容的位置（国家/地区）",
-        "message": "首页内容国家/地区设置（虚拟旅行）"
+        "message": "国家/地区（虚拟旅行）"
     },
     "defaultPlaybackSpeed": {
         "message": "默认播放速度"
@@ -488,10 +488,10 @@
         "message": "播放器下方额外按钮"
     },
     "extraRightControlButtons": {
-        "message": "播放器内部二外按钮"
+        "message": "播放器内部额外按钮"
     },
     "Feature_not_yet_available": {
-        "message": "特性暂不可用"
+        "message": "功能尚不可用"
     },
     "file": {
         "message": "文件"
@@ -704,7 +704,7 @@
         "message": "隐藏“滚动查看详情”提示"
     },
     "hideSkipOverlay": {
-        "message": "隐藏跳过按钮"
+        "message": "隐藏 5 秒跳过动画"
     },
     "hideSponsoredVideosOnHome": {
         "message": "隐藏首页上受赞助视频"
@@ -953,10 +953,10 @@
         "message": "仅在 YouTube 上启用"
     },
     "onlyOnePlayerInstancePlaying": {
-        "message": "只允许一个播放器实例"
+        "message": "观看第二个视频时暂停"
     },
     "onSmallCreators": {
-        "message": "除小众YouTube频道外，拦截所有"
+        "message": "除小众 YouTube 频道外，拦截所有"
     },
     "onSubscribedChannels": {
         "message": "除已订阅频道外，拦截所有"
@@ -986,13 +986,13 @@
         "message": "遮罩"
     },
     "passwordOptions": {
-        "message": "Password options"
+        "message": "密码选项"
     },
     "pauseWhileIAmTypingOnYouTube": {
-        "message": "Pause when I'm typing on YouTube"
+        "message": "在 YouTube 上输入时暂停"
     },
     "pauseWhileIUnplugTheCharger": {
-        "message": "Pause when I unplug the charger"
+        "message": "拔下充电器时暂停"
     },
     "permissions": {
         "message": "权限"
@@ -1091,7 +1091,7 @@
         "message": "按任意键或使用鼠标滚轮"
     },
     "preventShortVideoAutoloop": {
-        "message": "避免短的视频自动循环"
+        "message": "防止短视频自动循环"
     },
     "previousVideo": {
         "message": "上一个视频"
@@ -1346,7 +1346,7 @@
         "message": "订阅"
     },
     "Subtitle_Capture_including_the_current_words": {
-        "message": "字母（截取当前文字）"
+        "message": "字幕（包含当前词语）"
     },
     "subtitleLine": {
         "message": "隐藏字幕红线"
@@ -1451,7 +1451,7 @@
         "message": "透明背景变种"
     },
     "transparentColor": {
-        "message": "Transparent"
+        "message": "透明"
     },
     "trending": {
         "message": "时下流行"
