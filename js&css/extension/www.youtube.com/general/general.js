@@ -220,7 +220,12 @@ extension.features.addScrollToTop = function (event) {
 
 extension.features.confirmationBeforeClosing = function () {
 	window.onbeforeunload = function () {
-		if (extension.storage.get('confirmation_before_closing') === true) {
+		if (extension.storage.get('confirmation_before_closing') !== true) {
+			return;
+		}
+
+		var video = document.querySelector('#movie_player video');
+		if (!video || !video.ended) {
 			return 'You have attempted to leave this page. Are you sure?';
 		}
 	};
